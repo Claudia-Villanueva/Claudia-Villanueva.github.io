@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "What did people in the EU use generative AI for?",
+    "anchor": "start",
+    "subtitle": "People aged 16–74, 2026. Source: Eurostat.",
+    "fontSize": "14",
+    "subtitleFontSize": "12",
+    "color": "#000000",
+    "subtitleColor": "#000000"
+  },
+  "height": "150",
+  "width": "container",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "background": "#ffffff",
+  "view": {
+    "fill": "#ffffff",
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/Claudia-Villanueva/Claudia-Villanueva.github.io/main/ai-use-by-purpose%20%281%29.json",
+    "format": {
+      "type": "json"
+    }
+  },
+ "mark": {
+  "type": "bar",
+  "color": "#4c78a8",
+  "height": 22
+},
+  "encoding": {
+    "x": {
+      "field": "share_percent",
+      "type": "quantitative",
+      "axis": {
+        "title": "Share of people (%)",
+        "titleColor": "#122B39",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "purpose",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+        "title": "Purpose",
+        "titleColor": "#122B39",
+        "grid": false
+      }
+    }
+  }
+}
