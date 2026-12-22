@@ -109,8 +109,7 @@
         vegaEmbed('#chart1', chart) // We're using the vegaEmbed function to put a graph in the element with id figure_1
         fetch("https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json").then(response => response.json()).then(({ views }) => vegaEmbed("#chart2", { ...views[0].spec, title: { text: "Global surface temperature change", subtitle: "1880–2025. Source: NASA GISS (GISTEMP v4)" }, width: 420, data: { url: "https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv" } }));
 
-        vegaEmbed('#chart3', 'wk1_chart1.json')
-        vegaEmbed('#chart4', 'charts/wk1_chart2.json')
+
         // Do you want to add more graphs?
         // try defining a new variable for figure_3_spec, adding VegaEmbed for Location3, and adding a new section in the HTML
         // e.g. 
