@@ -1,0 +1,31 @@
+{
+  "title": {
+    "text": "Why businesses held back on AI",
+    "subtitle": "EU businesses that considered AI but did not use it, 2026. Source: Eurostat.",
+    "anchor": "start"
+  },
+  "width": 380,
+  "height": 150,
+  "data": {
+    "values": [
+      {"reason": "Lack of expertise", "share": 67.4},
+      {"reason": "Data privacy concerns", "share": 55.0},
+      {"reason": "Unclear legal consequences", "share": 54.4}
+    ]
+  },
+  "mark": {"type": "bar", "color": "#4c78a8", "height": 22},
+  "encoding": {
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "scale": {"domain": [0, 100]},
+      "axis": {"title": "Businesses citing each reason (%)"}
+    },
+    "y": {
+      "field": "reason",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {"title": null}
+    }
+  }
+}
