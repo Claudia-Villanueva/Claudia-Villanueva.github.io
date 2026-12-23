@@ -1,63 +1,53 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "What did people in the EU use generative AI for?",
+    "text": "Personal use was the most common",
+    "subtitle": [
+      "Generative AI use in the EU, ages 16–74, 2026. Source: Eurostat.",
+      "Each square is about 1 percentage point. People could report several purposes."
+    ],
     "anchor": "start",
-    "subtitle": "People aged 16–74, 2026. Source: Eurostat.",
-    "fontSize": "14",
-    "subtitleFontSize": "12",
-    "color": "#000000",
-    "subtitleColor": "#000000"
-  },
-  "height": 220,
-  "width": 510,
- "config": {
-    "axis": {
-      "labelFontSize": 13,
-      "titleFontSize": 14
-    }
-  },
-
-  
-  "autosize": {
-    "type": "fit",
-    "contains": "padding"
-  },
-  "background": "#ffffff",
-  "view": {
-    "fill": "#ffffff",
-    "strokeOpacity": 0
+    "fontSize": 17,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 6,
+    "offset": 24
   },
   "data": {
-  "url": "https://claudia-villanueva.github.io/ai-use-by-purpose.json",
-    "format": {
-      "type": "json"
+    "url": "https://claudia-villanueva.github.io/ai-use-by-purpose.json",
+    "format": {"type": "json"}
+  },
+  "transform": [
+    {"calculate": "datum.purpose + ' · ' + format(datum.share_percent, '.1f') + '%'", "as": "panel"},
+    {"calculate": "sequence(0, 100)", "as": "squares"},
+    {"flatten": ["squares"], "as": ["square"]},
+    {"calculate": "datum.square % 10", "as": "column"},
+    {"calculate": "floor(datum.square / 10)", "as": "row"}
+  ],
+  "facet": {
+    "field": "panel",
+    "type": "nominal",
+    "sort": ["Personal use · 41.0%", "Work · 22.6%", "Formal education · 11.6%"],
+    "header": {
+      "title": null,
+      "labelFontSize": 13,
+      "labelFontWeight": "bold",
+      "labelPadding": 12,
+      "labelColor": "#122B39"
     }
   },
- "mark": {
-  "type": "bar",
-  "color": "#4c78a8",
-  "height": 22
-},
-  "encoding": {
-    "x": {
-      "field": "share_percent",
-      "type": "quantitative",
-      "axis": {
-        "title": "Share of people (%)",
-        "titleColor": "#122B39",
-        "grid": false
-      }
-    },
-    "y": {
-      "field": "purpose",
-      "type": "nominal",
-      "sort": "-x",
-      "axis": {
-        "title": "Purpose",
-        "titleColor": "#122B39",
-        "grid": false
+  "columns": 3,
+  "spacing": 24,
+  "spec": {
+    "width": {"step": 14},
+    "height": {"step": 14},
+    "mark": {"type": "square", "filled": true, "size": 108, "opacity": 1},
+    "encoding": {
+      "x": {"field": "column", "type": "ordinal", "axis": null},
+      "y": {"field": "row", "type": "ordinal", "axis": null},
+      "color": {
+        "condition": {"test": "datum.square < round(datum.share_percent)", "value": "#345A84"},
+        "value": "#E4E9EF"
       }
     }
-  }
+  },
+  "config": {"view": {"stroke": null}}
 }
