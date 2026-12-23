@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Ranked bars compare HM Treasury’s Budget 2025 projections by category and highlight education and debt interest.",
+  "background": "#ffffff",
+  "width": "container",
+  "height": 340,
+  "padding": 8,
+  "title": {
+    "text": [
+      "Debt interest nearly matched",
+      "education spending in the forecast"
+    ],
+    "subtitle": "UK public sector, 2026–27 · Budget 2025 forecast",
+    "anchor": "start",
+    "fontSize": 20,
+    "subtitleFontSize": 13,
+    "subtitlePadding": 8,
+    "offset": 20
+  },
+  "data": {
+    "values": [
+      {
+        "category": "Social protection",
+        "amount": 400
+      },
+      {
+        "category": "Personal social services",
+        "amount": 54
+      },
+      {
+        "category": "Health",
+        "amount": 294
+      },
+      {
+        "category": "Transport",
+        "amount": 69
+      },
+      {
+        "category": "Education",
+        "amount": 145
+      },
+      {
+        "category": "Defence",
+        "amount": 90
+      },
+      {
+        "category": "Industry, agriculture and employment",
+        "amount": 56
+      },
+      {
+        "category": "Housing and environment",
+        "amount": 51
+      },
+      {
+        "category": "Public order and safety",
+        "amount": 62
+      },
+      {
+        "category": "Other",
+        "amount": 60
+      },
+      {
+        "category": "Debt interest",
+        "amount": 135
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "datum.category === 'Industry, agriculture and employment' ? 'Industry, agriculture|and employment' : datum.category",
+      "as": "categoryLabel"
+    },
+    {
+      "calculate": "'£' + datum.amount + 'bn'",
+      "as": "amountLabel"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "categoryLabel",
+      "type": "nominal",
+      "sort": {
+        "field": "amount",
+        "order": "descending"
+      },
+      "scale": {
+        "paddingInner": 0.27
+      },
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 12,
+        "labelPadding": 8,
+        "labelExpr": "split(datum.label, '|')",
+        "labelLimit": 195
+      }
+    },
+    "x": {
+      "field": "amount",
+      "type": "quantitative",
+      "stack": null,
+      "scale": {
+        "domain": [
+          0,
+          460
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": null,
+        "values": [
+          0,
+          100,
+          200,
+          300,
+          400
+        ],
+        "labelExpr": "'£' + datum.value + 'bn'",
+        "domain": false,
+        "ticks": false,
+        "gridColor": "#e5e7eb"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.category === 'Education' || datum.category === 'Debt interest'",
+            "value": "#7453B8"
+          },
+          "value": "#C9CED6"
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "title": "Spending category"
+          },
+          {
+            "field": "amount",
+            "type": "quantitative",
+            "title": "£ billion"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 12,
+        "baseline": "middle",
+        "color": "#2b2633"
+      },
+      "encoding": {
+        "text": {
+          "field": "amountLabel"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    }
+  }
+}

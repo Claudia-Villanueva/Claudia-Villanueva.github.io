@@ -1,0 +1,319 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Vega-Lite recreation of HM Treasury Budget 2025 Chart D.2 using the published amounts.",
+  "background": "#ffffff",
+  "width": 645,
+  "height": 330,
+  "padding": 10,
+  "data": {
+    "values": [
+      {
+        "category": "Social protection",
+        "amount": 400,
+        "colour": "#AC2132",
+        "label": "Social protection: £400 billion",
+        "order": 0,
+        "x": 442,
+        "y": 95,
+        "side": "right"
+      },
+      {
+        "category": "Personal social services",
+        "amount": 54,
+        "colour": "#777777",
+        "label": "Personal social|services: £54 billion",
+        "order": 1,
+        "x": 458,
+        "y": 201,
+        "side": "right"
+      },
+      {
+        "category": "Health",
+        "amount": 294,
+        "colour": "#B54145",
+        "label": "Health: £294 billion",
+        "order": 2,
+        "x": 391,
+        "y": 277,
+        "side": "right"
+      },
+      {
+        "category": "Transport",
+        "amount": 69,
+        "colour": "#A8A8A8",
+        "label": "Transport: £69 billion",
+        "order": 3,
+        "x": 278,
+        "y": 282,
+        "side": "left"
+      },
+      {
+        "category": "Education",
+        "amount": 145,
+        "colour": "#C86E6B",
+        "label": "Education: £145 billion",
+        "order": 4,
+        "x": 230,
+        "y": 245,
+        "side": "left"
+      },
+      {
+        "category": "Defence",
+        "amount": 90,
+        "colour": "#CDCDCD",
+        "label": "Defence: £90 billion",
+        "order": 5,
+        "x": 204,
+        "y": 190,
+        "side": "left"
+      },
+      {
+        "category": "Industry, agriculture and employment",
+        "amount": 56,
+        "colour": "#231F20",
+        "label": "Industry, agriculture|and employment: £56 billion",
+        "order": 6,
+        "x": 197,
+        "y": 148,
+        "side": "left"
+      },
+      {
+        "category": "Housing and environment",
+        "amount": 51,
+        "colour": "#DD8A81",
+        "label": "Housing and|environment: £51 billion",
+        "order": 7,
+        "x": 201,
+        "y": 112,
+        "side": "left"
+      },
+      {
+        "category": "Public order and safety",
+        "amount": 62,
+        "colour": "#F0C6BF",
+        "label": "Public order and safety: £62 billion",
+        "order": 8,
+        "x": 211,
+        "y": 87,
+        "side": "left"
+      },
+      {
+        "category": "Other",
+        "amount": 60,
+        "colour": "#FFFFFF",
+        "label": "Other: £60 billion",
+        "order": 9,
+        "x": 233,
+        "y": 60,
+        "side": "left"
+      },
+      {
+        "category": "Debt interest",
+        "amount": 135,
+        "colour": "#4C4A4A",
+        "label": "Debt interest: £135 billion",
+        "order": 10,
+        "x": 282,
+        "y": 42,
+        "side": "left"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "heading": "Chart D.2: Public sector spending 2026–27"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 17,
+        "fontWeight": "bold",
+        "color": "#AC2132"
+      },
+      "encoding": {
+        "x": {
+          "value": 10
+        },
+        "y": {
+          "value": 8
+        },
+        "text": {
+          "field": "heading"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "arc",
+        "outerRadius": 120,
+        "stroke": "#2B2929",
+        "strokeWidth": 0.85
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              645
+            ],
+            "nice": false,
+            "reverse": false
+          },
+          "axis": null,
+          "datum": 323
+        },
+        "y": {
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              315
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null,
+          "datum": 155
+        },
+        "theta": {
+          "field": "amount",
+          "type": "quantitative",
+          "stack": true
+        },
+        "order": {
+          "field": "order",
+          "type": "ordinal",
+          "sort": "ascending"
+        },
+        "color": {
+          "field": "colour",
+          "type": "nominal",
+          "scale": null,
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "title": "Spending category"
+          },
+          {
+            "field": "amount",
+            "type": "quantitative",
+            "title": "£ billion"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.side === 'left'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "lineBreak": "|",
+        "lineHeight": 14,
+        "fontSize": 12,
+        "fill": "#4b4b4b"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              645
+            ],
+            "nice": false,
+            "reverse": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              315
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.side === 'right'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "lineBreak": "|",
+        "lineHeight": 14,
+        "fontSize": 12,
+        "fill": "#4b4b4b"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              645
+            ],
+            "nice": false,
+            "reverse": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              315
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": "#AC2132"
+    }
+  },
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  }
+}
