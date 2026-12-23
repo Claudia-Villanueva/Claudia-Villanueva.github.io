@@ -95,7 +95,33 @@
 <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
 <p>The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
     </section>
+<section>
+    <div class="chart-description">
+        <h2>CC4: Replicating and improving a chart</h2>
+        <p>How do basic digital skills vary by age and sex across the EU?</p>
+    </div>
 
+    <h3>Original chart</h3>
+    <figure style="max-width: 720px;">
+        <img src="cc4-original.png" style="display: block; width: 100%; height: auto;"
+             alt="Eurostat’s blue-and-gold bar chart comparing basic digital skills by age and sex in the EU in 2025.">
+    </figure>
+    <p class="chart-source"><small>Original chart: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Skills for the digital age, Figure 3</a>.</small></p>
+
+    <h3>Vega-Lite replica</h3>
+    <figure id="chart7" style="width: 100%; max-width: 720px;"></figure>
+    <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Figure 3</a>.</small></p>
+
+    <h3>Improved chart</h3>
+    <figure id="chart8" style="width: 100%; max-width: 720px;"></figure>
+    <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Figure 3</a>.</small></p>
+    <p>I switched to horizontal bars, labelled each percentage, and used light and dark slate blue to distinguish women and men.</p>
+</section>
+
+<script>
+    vegaEmbed('#chart7', 'cc4-replica.json');
+    vegaEmbed('#chart8', 'cc4-improved.json');
+</script>
     <!-- Do you want to add more sections? -->
         <!-- Try copying pasting the section above -->
         <!-- You'll need to change the id of the figure "<figure id="Location3"... -->
