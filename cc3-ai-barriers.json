@@ -1,31 +1,62 @@
 {
   "title": {
-    "text": "Why businesses held back on AI",
-    "subtitle": "EU businesses that considered AI but did not use it, 2026. Source: Eurostat.",
-    "anchor": "start"
+    "text": "Expertise was the top barrier to AI use",
+    "subtitle": [
+      "EU businesses that considered AI but did not use it, 2026.",
+      "Source: Eurostat. Multiple responses allowed."
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 5,
+    "offset": 16
   },
-  "width": 380,
-  "height": 150,
+  "width": 350,
+  "height": 265,
   "data": {
     "values": [
-      {"reason": "Lack of expertise", "share": 67.4},
-      {"reason": "Data privacy concerns", "share": 55.0},
-      {"reason": "Unclear legal consequences", "share": 54.4}
+      {"reason": "Lack of expertise", "share": 67.4, "label": "67.4%"},
+      {"reason": "Privacy concerns", "share": 55, "label": "55.0%"},
+      {"reason": "Unclear legal consequences", "share": 54.4, "label": "54.4%"},
+      {"reason": "Incompatible systems", "share": 42.6, "label": "42.6%"},
+      {"reason": "Data availability or quality", "share": 40.5, "label": "40.5%"},
+      {"reason": "Costs too high", "share": 40.2, "label": "40.2%"},
+      {"reason": "Ethical concerns", "share": 27.9, "label": "27.9%"},
+      {"reason": "AI considered not useful", "share": 20.7, "label": "20.7%"}
     ]
   },
-  "mark": {"type": "bar", "color": "#4c78a8", "height": 22},
   "encoding": {
     "x": {
       "field": "share",
       "type": "quantitative",
       "scale": {"domain": [0, 100]},
-      "axis": {"title": "Businesses citing each reason (%)"}
+      "axis": {
+        "title": "Businesses citing each reason (%)",
+        "values": [0, 20, 40, 60, 80, 100],
+        "grid": false
+      }
     },
     "y": {
       "field": "reason",
       "type": "nominal",
-      "sort": "-x",
-      "axis": {"title": null}
+      "sort": {"field": "share", "order": "descending"},
+      "axis": {"title": null, "labelFontSize": 12, "labelLimit": 200}
+    },
+    "color": {
+      "condition": {"test": "datum.reason === 'Lack of expertise'", "value": "#087F73"},
+      "value": "#69727D"
     }
-  }
+  },
+  "layer": [
+    {
+      "mark": {"type": "rule", "strokeWidth": 2, "opacity": 0.45},
+      "encoding": {"x2": {"datum": 0}}
+    },
+    {"mark": {"type": "point", "filled": true, "size": 95, "opacity": 1}},
+    {
+      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12},
+      "encoding": {"text": {"field": "label"}}
+    }
+  ],
+  "config": {"view": {"stroke": null}}
 }
