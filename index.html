@@ -98,29 +98,29 @@
 <section>
     <div class="chart-description">
         <h2>CC4: Replicating and improving a chart</h2>
-        <p>How do basic digital skills vary by age and sex across the EU?</p>
+        <p>How did the UK’s Budget 2025 forecast allocate public spending for 2026–27?</p>
     </div>
 
     <h3>Original chart</h3>
     <figure style="max-width: 720px;">
-        <img src="cc4-original.png" style="display: block; width: 100%; height: auto;"
-             alt="Eurostat’s blue-and-gold bar chart comparing basic digital skills by age and sex in the EU in 2025.">
+        <img src="cc4-budget-original.png" style="display: block; width: 100%; height: auto;"
+             alt="HM Treasury pie chart showing forecast UK public spending by category in 2026–27.">
     </figure>
-    <p class="chart-source"><small>Original chart: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Skills for the digital age, Figure 3</a>.</small></p>
+    <p class="chart-source"><small>Original chart: <a href="https://assets.publishing.service.gov.uk/media/6929b367b3b9afff34e9621c/Final_print_HMT_Budget_2025_TEXT_PRINT_NEW.pdf#page=152">HM Treasury, Budget 2025, Chart D.2</a>. Crown copyright.</small></p>
 
     <h3>Vega-Lite replica</h3>
-    <figure id="chart7" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Figure 3</a>.</small></p>
+    <figure id="chart7" style="max-width: 720px; overflow-x: auto;"></figure>
+    <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
 
     <h3>Improved chart</h3>
     <figure id="chart8" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Skills_for_the_digital_age">Eurostat, Figure 3</a>.</small></p>
-  <p>I switched to horizontal bars, labelled each percentage, and used teal and orange to make the two groups easier to distinguish.</p>
+    <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+    <p>I ranked spending categories on a common scale and highlighted education and debt interest to make the £10 billion gap visible.</p>
 </section>
 
 <script>
-    vegaEmbed('#chart7', 'cc4-replica.json');
-    vegaEmbed('#chart8', 'cc4-improved.json');
+    vegaEmbed('#chart7', 'cc4-budget-replica.json');
+    vegaEmbed('#chart8', 'cc4-budget-improved.json');
 </script>
     <!-- Do you want to add more sections? -->
         <!-- Try copying pasting the section above -->
