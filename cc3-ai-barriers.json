@@ -44,14 +44,14 @@
     },
     "color": {
       "condition": {"test": "datum.reason === 'Lack of expertise'", "value": "#087F73"},
-      "value": "#69727D"
+      "value": "#89939D"
     }
   },
   "layer": [
     {"mark": {"type": "bar", "height": 15, "cornerRadiusEnd": 2}},
     {
       "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12},
-      "encoding": {"text": {"field": "label"}}
+   "encoding": {"text": {"field": "label"}, "color": {"value": "#394554"}}
     }
   ],
   "config": {"view": {"stroke": null}}
