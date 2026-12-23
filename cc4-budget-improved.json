@@ -6,10 +6,7 @@
   "height": 340,
   "padding": 8,
   "title": {
-    "text": [
-      "Debt interest nearly matched",
-      "education spending in the forecast"
-    ],
+   "text": "Debt interest vs education",
     "subtitle": "UK public sector, 2026–27 · Budget 2025 forecast",
     "anchor": "start",
     "fontSize": 20,
