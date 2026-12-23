@@ -105,7 +105,12 @@ The first chart shows UK work absences during the COVID-19 pandemic, using a cha
 
         let chart = "https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json"; // We're storing the URL of the graph we want to display in a variable
                                                                                                                     // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json
-        vegaEmbed('#chart1', chart) // We're using the vegaEmbed function to put a graph in the element with id figure_1
+       fetch(chart)
+    .then(response => response.json())
+    .then(spec => vegaEmbed('#chart1', {
+        ...spec,
+        title: 'UK work absences during the COVID-19 pandemic'
+    }));
         fetch("https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json").then(response => response.json()).then(({ views }) => vegaEmbed("#chart2", { ...views[0].spec, title: { text: "Global surface temperature change", subtitle: "1880–2025. Source: NASA GISS (GISTEMP v4)" }, width: 420, data: { url: "https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv" } }));
 
 
