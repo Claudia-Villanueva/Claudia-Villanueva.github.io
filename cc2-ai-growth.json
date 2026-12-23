@@ -1,30 +1,81 @@
 {
   "title": {
-    "text": "Where did generative AI use grow most?",
-    "subtitle": "EU countries, 2025–2026. Source: Eurostat.",
+    "text": "Generative AI use rose in all 27 EU countries",
+    "subtitle": [
+      "Open dots: 2025. Filled dots: 2026. Countries ranked by growth.",
+      "Share of people aged 16–74. Source: Eurostat."
+    ],
     "anchor": "start",
-    "fontSize": 14,
-    "subtitleFontSize": 12
+    "fontSize": 17,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 5,
+    "offset": 16
   },
-  "width": 420,
-  "height": 650,
+  "width": 460,
+  "height": 605,
   "data": {
     "url": "https://raw.githubusercontent.com/Claudia-Villanueva/Claudia-Villanueva.github.io/main/ai-use-by-country.json",
     "format": {"type": "json"}
   },
-  "mark": {"type": "bar", "color": "#4c78a8", "height": 14},
   "encoding": {
-    "x": {
-      "field": "change_percentage_points",
-      "type": "quantitative",
-      "axis": {"title": "Change (percentage points)", "grid": false}
-    },
     "y": {
       "field": "country",
       "type": "nominal",
-      "sort": "-x",
-      "axis": {"title": "Country"}
-    }
+      "sort": {"field": "change_percentage_points", "op": "max", "order": "descending"},
+      "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 8}
+    },
+    "x": {
+      "field": "use_2025_percent",
+      "type": "quantitative",
+      "scale": {"domain": [0, 75]},
+      "axis": {
+        "title": "Share of people using generative AI (%)",
+        "values": [0, 10, 20, 30, 40, 50, 60, 70],
+        "gridColor": "#e5e7eb"
+      }
+    },
+    "tooltip": [
+      {"field": "country", "title": "Country"},
+      {"field": "use_2025_percent", "type": "quantitative", "title": "2025 (%)", "format": ".1f"},
+      {"field": "use_2026_percent", "type": "quantitative", "title": "2026 (%)", "format": ".1f"},
+      {"field": "change_percentage_points", "type": "quantitative", "title": "Change (percentage points)", "format": ".1f"}
+    ]
   },
-  "config": {"view": {"stroke": null}}
+  "layer": [
+    {
+      "mark": {"type": "rule", "strokeWidth": 2},
+      "encoding": {
+        "x2": {"field": "use_2026_percent"},
+        "color": {
+          "condition": {"test": "datum.country === 'Czechia'", "value": "#087F73"},
+          "value": "#B8C5D4"
+        }
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true, "fill": "white", "stroke": "#56759B", "strokeWidth": 1.7, "size": 54, "opacity": 1}
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 66, "opacity": 1},
+      "encoding": {
+        "x": {"field": "use_2026_percent", "type": "quantitative"},
+        "color": {
+          "condition": {"test": "datum.country === 'Czechia'", "value": "#087F73"},
+          "value": "#345A84"
+        }
+      }
+    },
+    {
+      "transform": [{"filter": "datum.country === 'Czechia'"}],
+      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12, "fontWeight": "bold", "color": "#087F73"},
+      "encoding": {
+        "x": {"field": "use_2026_percent", "type": "quantitative"},
+        "text": {"value": "+27.4 pp"}
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 12, "titleFontSize": 13}
+  }
 }
