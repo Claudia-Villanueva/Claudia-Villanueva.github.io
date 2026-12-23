@@ -103,35 +103,7 @@
 
 
     <!-- This is a script, it's a way to run JavaScript code on the page -->
-    <script>
-        // This is a comment in JavaScript - it's a different language to HTML and CSS
 
-        let chart = "https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json"; // We're storing the URL of the graph we want to display in a variable
-                                                                                                                    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json
-       fetch(chart)
-    .then(response => response.json())
-    .then(spec => vegaEmbed('#chart1', {
-        ...spec,
-      title: {
-    text: 'UK work absences during the COVID-19 pandemic',
-    subtitle: '2020–2021. Source: Economics Observatory.'
-      }
-    }));
-        fetch("https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json").then(response => response.json()).then(({ views }) => vegaEmbed("#chart2", { ...views[0].spec, title: { text: "Global surface temperature change", subtitle: "1880–2025. Source: NASA GISS (GISTEMP v4)" }, width: 420, data: { url: "https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv" } }));
-
-
-        // Do you want to add more graphs?
-        // try defining a new variable for figure_3_spec, adding VegaEmbed for Location3, and adding a new section in the HTML
-        // e.g. 
-        // let figure_3_spec = ...
-        // vegaEmbed('#Location3', figure_3_spec)
-
-     vegaEmbed('#chart3', 'cc2-ai-growth.json');
-
-     vegaEmbed('#chart4', 'cc2-ai-purpose.json?version=3');
-vegaEmbed('#chart5', 'cc3-ai-adoption.json?version=2');
-vegaEmbed('#chart6', 'cc3-ai-barriers.json?style=bars');
-    </script>
 <script>
     async function drawPortfolioChart(target, source, titleOverride) {
         const spec = typeof source === 'string'
