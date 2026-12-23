@@ -1,0 +1,206 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "white",
+  "data": {
+    "values": [
+      {
+        "age": "16–74",
+        "sex": "Men",
+        "share": 62
+      },
+      {
+        "age": "16–74",
+        "sex": "Women",
+        "share": 59
+      },
+      {
+        "age": "16–24",
+        "sex": "Men",
+        "share": 73
+      },
+      {
+        "age": "16–24",
+        "sex": "Women",
+        "share": 76
+      },
+      {
+        "age": "25–34",
+        "sex": "Men",
+        "share": 74
+      },
+      {
+        "age": "25–34",
+        "sex": "Women",
+        "share": 75
+      },
+      {
+        "age": "35–44",
+        "sex": "Men",
+        "share": 70
+      },
+      {
+        "age": "35–44",
+        "sex": "Women",
+        "share": 70
+      },
+      {
+        "age": "45–54",
+        "sex": "Men",
+        "share": 62
+      },
+      {
+        "age": "45–54",
+        "sex": "Women",
+        "share": 62
+      },
+      {
+        "age": "55–64",
+        "sex": "Men",
+        "share": 52
+      },
+      {
+        "age": "55–64",
+        "sex": "Women",
+        "share": 48
+      },
+      {
+        "age": "65–74",
+        "sex": "Men",
+        "share": 38
+      },
+      {
+        "age": "65–74",
+        "sex": "Women",
+        "share": 29
+      }
+    ]
+  },
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    }
+  },
+  "description": "Vega-Lite replication of Eurostat Figure 3 using rounded percentages.",
+  "title": {
+    "text": [
+      "Individuals with at least basic digital skills,",
+      "by sex and age, EU, 2025"
+    ],
+    "subtitle": "(% of individuals)",
+    "anchor": "start",
+    "fontSize": 19,
+    "subtitleFontSize": 16,
+    "offset": 16
+  },
+  "height": 245,
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "x": {
+      "field": "age",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "16–74",
+          "",
+          "16–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65–74"
+        ],
+        "paddingInner": 0.36,
+        "paddingOuter": 0.12
+      },
+      "axis": {
+        "title": null,
+        "labelAngle": -58,
+        "labelFontSize": 11,
+        "labelPadding": 7,
+        "labelExpr": "datum.label ? datum.label + ' years old' : ''"
+      }
+    },
+    "xOffset": {
+      "field": "sex",
+      "sort": [
+        "Men",
+        "Women"
+      ],
+      "scale": {
+        "paddingInner": 0.2
+      }
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          80
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": null,
+        "values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "labelExpr": "datum.value + '%'",
+        "labelFontSize": 12,
+        "gridDash": [
+          2,
+          2
+        ],
+        "gridColor": "#bdbdbd",
+        "ticks": false,
+        "domain": false
+      }
+    },
+    "color": {
+      "field": "sex",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Men",
+          "Women"
+        ],
+        "range": [
+          "#2644a7",
+          "#b09120"
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "bottom",
+        "direction": "horizontal",
+        "labelFontSize": 13
+      }
+    },
+    "tooltip": [
+      {
+        "field": "age",
+        "title": "Age range"
+      },
+      {
+        "field": "sex",
+        "title": "Group"
+      },
+      {
+        "field": "share",
+        "title": "Share (%)"
+      }
+    ]
+  }
+}

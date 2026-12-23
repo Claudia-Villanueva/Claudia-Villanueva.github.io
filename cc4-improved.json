@@ -1,0 +1,229 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "white",
+  "data": {
+    "values": [
+      {
+        "age": "16–74",
+        "sex": "Men",
+        "share": 62
+      },
+      {
+        "age": "16–74",
+        "sex": "Women",
+        "share": 59
+      },
+      {
+        "age": "16–24",
+        "sex": "Men",
+        "share": 73
+      },
+      {
+        "age": "16–24",
+        "sex": "Women",
+        "share": 76
+      },
+      {
+        "age": "25–34",
+        "sex": "Men",
+        "share": 74
+      },
+      {
+        "age": "25–34",
+        "sex": "Women",
+        "share": 75
+      },
+      {
+        "age": "35–44",
+        "sex": "Men",
+        "share": 70
+      },
+      {
+        "age": "35–44",
+        "sex": "Women",
+        "share": 70
+      },
+      {
+        "age": "45–54",
+        "sex": "Men",
+        "share": 62
+      },
+      {
+        "age": "45–54",
+        "sex": "Women",
+        "share": 62
+      },
+      {
+        "age": "55–64",
+        "sex": "Men",
+        "share": 52
+      },
+      {
+        "age": "55–64",
+        "sex": "Women",
+        "share": 48
+      },
+      {
+        "age": "65–74",
+        "sex": "Men",
+        "share": 38
+      },
+      {
+        "age": "65–74",
+        "sex": "Women",
+        "share": 29
+      }
+    ]
+  },
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    }
+  },
+  "description": "Redesign of Eurostat Figure 3 with horizontal grouped bars and direct percentage labels.",
+  "title": {
+    "text": [
+      "The digital skills gap between women and men",
+      "was widest at ages 65–74"
+    ],
+    "subtitle": [
+      "Share with at least basic digital skills in the EU, 2025",
+      "All ages covers people aged 16–74."
+    ],
+    "anchor": "start",
+    "fontSize": 19,
+    "subtitleFontSize": 13,
+    "subtitlePadding": 8,
+    "subtitleLineHeight": 17,
+    "offset": 17
+  },
+  "height": 310,
+  "encoding": {
+    "y": {
+      "field": "age",
+      "type": "nominal",
+      "sort": [
+        "16–24",
+        "25–34",
+        "35–44",
+        "45–54",
+        "55–64",
+        "65–74",
+        "16–74"
+      ],
+      "scale": {
+        "paddingInner": 0.25
+      },
+      "axis": {
+        "title": null,
+        "labelFontSize": 13,
+        "labelPadding": 8,
+        "ticks": false,
+        "domain": false,
+        "labelExpr": "datum.label === '16–74' ? 'All ages' : datum.label"
+      }
+    },
+    "yOffset": {
+      "field": "sex",
+      "sort": [
+        "Men",
+        "Women"
+      ],
+      "scale": {
+        "paddingInner": 0.18
+      }
+    },
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          85
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": null,
+        "values": [
+          0,
+          20,
+          40,
+          60,
+          80
+        ],
+        "labelExpr": "datum.value + '%'",
+        "gridColor": "#e6eaec",
+        "labelFontSize": 11,
+        "ticks": false,
+        "domain": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar"
+      },
+      "encoding": {
+        "color": {
+          "field": "sex",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Men",
+              "Women"
+            ],
+            "range": [
+              "#2F4358",
+              "#8194A8"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "direction": "horizontal",
+            "labelFontSize": 13
+          }
+        },
+        "tooltip": [
+          {
+            "field": "age",
+            "title": "Age range"
+          },
+          {
+            "field": "sex",
+            "title": "Group"
+          },
+          {
+            "field": "share",
+            "title": "Share (%)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.share + '%'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#27333d"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}
