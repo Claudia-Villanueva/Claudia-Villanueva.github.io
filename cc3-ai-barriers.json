@@ -9,7 +9,7 @@
     "fontSize": 17,
     "subtitleFontSize": 12,
     "subtitlePadding": 5,
-    "offset": 16
+    "offset": 24
   },
   "width": 350,
   "height": 265,
@@ -39,7 +39,7 @@
     "y": {
       "field": "reason",
       "type": "nominal",
-      "sort": {"field": "share", "order": "descending"},
+      "sort": {"field": "share", "op": "max", "order": "descending"},
       "axis": {"title": null, "labelFontSize": 12, "labelLimit": 200}
     },
     "color": {
@@ -48,11 +48,7 @@
     }
   },
   "layer": [
-    {
-      "mark": {"type": "rule", "strokeWidth": 2, "opacity": 0.45},
-      "encoding": {"x2": {"datum": 0}}
-    },
-    {"mark": {"type": "point", "filled": true, "size": 95, "opacity": 1}},
+    {"mark": {"type": "bar", "height": 15, "cornerRadiusEnd": 2}},
     {
       "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12},
       "encoding": {"text": {"field": "label"}}
