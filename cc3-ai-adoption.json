@@ -1,11 +1,15 @@
 {
   "title": {
-    "text": "AI use rose, but small firms fell further behind",
+    "text": "The AI adoption gap widened",
     "subtitle": [
       "EU businesses using AI, 2025–2026. Source: Eurostat.",
-      "The gap between small and large firms widened from 38 to 42 percentage points."
+      "Small–large gap: 38 to 42 percentage points."
     ],
-    "anchor": "start"
+    "anchor": "start",
+    "fontSize": 17,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 5,
+    "offset": 16
   },
   "width": 460,
   "height": 250,
@@ -33,8 +37,13 @@
       "axis": {"title": "Businesses using AI (%)", "values": [0, 20, 40, 60, 80], "gridColor": "#e5e7eb"}
     },
     "color": {
-      "condition": {"test": "datum.size === 'Small'", "value": "#087F73"},
-      "value": "#626B76"
+      "field": "size",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Small", "Medium", "Large"],
+        "range": ["#087F73", "#A54828", "#64558B"]
+      },
+      "legend": null
     }
   },
   "layer": [
