@@ -65,3 +65,34 @@ img {
   max-width: 100%;
   height: auto;
 }
+.portfolio-page section > .chart-description > p,
+.portfolio-page section > p:not(.chart-source) {
+  color: #27333d;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.portfolio-page section {
+  margin-bottom: 4rem;
+}
+
+.portfolio-page section > figure {
+  margin: 2rem 0 0.5rem;
+}
+
+.portfolio-page .chart-source {
+  margin: 0.5rem 0 2.5rem;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.portfolio-page .chart-source small {
+  font-size: inherit;
+}
+
+.portfolio-page .chart-source a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
