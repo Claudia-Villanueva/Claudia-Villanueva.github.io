@@ -146,13 +146,33 @@ vegaEmbed('#chart6', 'cc3-ai-barriers.json?style=bars');
         return vegaEmbed(target, {
             ...spec,
             title: {
-                ...title,
-                anchor: 'start',
-                fontSize: 20,
-                subtitleFontSize: 14,
-                subtitlePadding: 9,
-                subtitleLineHeight: 19,
-                offset: 24
+            ...title,
+anchor: 'start',
+fontSize: 20,
+subtitleFontSize: 15,
+subtitlePadding: 13,
+subtitleLineHeight: 21,
+offset: 28,
+subtitle: ({
+    '#chart1': 'United Kingdom, 2020–2021',
+    '#chart2': 'Global temperature change, 1880–2025',
+    '#chart3': [
+        'EU residents aged 16–74, 2025–2026',
+        'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
+    ],
+    '#chart4': [
+        'EU residents aged 16–74, 2026',
+        'Each square is about 1 percentage point. Purposes can overlap.'
+    ],
+    '#chart5': [
+        'EU businesses using AI, 2025–2026',
+        'Small–large firm gap: 38 to 42 percentage points.'
+    ],
+    '#chart6': [
+        'EU firms with 10–49 employees, 2026',
+        'Firms that considered AI but did not use it. Multiple responses allowed.'
+    ]
+})[target] ?? title?.subtitle   
             }
         });
     }
