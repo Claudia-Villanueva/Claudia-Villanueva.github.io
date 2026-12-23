@@ -40,7 +40,7 @@
     </style>
 </head>
 
-<body> 
+<body class="portfolio-page">
 <!-- The body tag contains the elements that visitors to our page will see. -->
     <h1 class="big" style="margin-bottom: 0px;"> <!-- We have added a class to the header called "big" which we can use to style it in the CSS -->
         <!-- This is a header, it is the largest text on the page -->
@@ -78,8 +78,11 @@ The first chart shows UK work absences during the COVID-19 pandemic, using a cha
                 I used Eurostat data to create two charts about generative AI use. The first compares how much use grew across EU countries between 2025 and 2026. The second shows the share of people aged 16–74 in the EU who used generative AI for personal use, work, or formal education in 2026. People could use it for more than one purpose.
             </p>
         </div>
-        <figure id="chart3"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-        <figure id="chart4"></figure>
+<figure id="chart3"></figure>
+<p class="chart-source"><small>Data: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by individuals</a>.</small></p>
+
+<figure id="chart4"></figure>
+<p class="chart-source"><small>Data: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
    
     </section>
 
@@ -90,7 +93,10 @@ The first chart shows UK work absences during the COVID-19 pandemic, using a cha
 <p>Should the EU subsidise practical AI training for small firms with 10–49 employees?</p>
         </div>
 <figure id="chart5"></figure>
+<p class="chart-source"><small>Data: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AITS">Eurostat, AI use by business size</a>.</small></p>
+
 <figure id="chart6"></figure>
+<p class="chart-source"><small>Data: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
 <p>The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
     </section>
 
