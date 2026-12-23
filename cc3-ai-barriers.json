@@ -1,8 +1,8 @@
 {
   "title": {
-    "text": "Expertise was the top barrier to AI use",
+    "text": "Lack of expertise was small firms’ top barrier",
     "subtitle": [
-      "EU businesses that considered AI but did not use it, 2026.",
+      "EU firms with 10–49 employees that considered AI but did not use it, 2026.",
       "Source: Eurostat. Multiple responses allowed."
     ],
     "anchor": "start",
@@ -15,14 +15,14 @@
   "height": 265,
   "data": {
     "values": [
-      {"reason": "Lack of expertise", "share": 67.4, "label": "67.4%"},
-      {"reason": "Privacy concerns", "share": 55, "label": "55.0%"},
-      {"reason": "Unclear legal consequences", "share": 54.4, "label": "54.4%"},
+      {"reason": "Lack of expertise", "share": 67, "label": "67.0%"},
+      {"reason": "Privacy concerns", "share": 54.7, "label": "54.7%"},
+      {"reason": "Unclear legal consequences", "share": 54.6, "label": "54.6%"},
       {"reason": "Incompatible systems", "share": 42.6, "label": "42.6%"},
-      {"reason": "Data availability or quality", "share": 40.5, "label": "40.5%"},
-      {"reason": "Costs too high", "share": 40.2, "label": "40.2%"},
-      {"reason": "Ethical concerns", "share": 27.9, "label": "27.9%"},
-      {"reason": "AI considered not useful", "share": 20.7, "label": "20.7%"}
+      {"reason": "Data availability or quality", "share": 40.1, "label": "40.1%"},
+      {"reason": "Costs too high", "share": 39.3, "label": "39.3%"},
+      {"reason": "Ethical concerns", "share": 28.4, "label": "28.4%"},
+      {"reason": "AI considered not useful", "share": 22.5, "label": "22.5%"}
     ]
   },
   "encoding": {
