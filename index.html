@@ -133,7 +133,58 @@
 vegaEmbed('#chart5', 'cc3-ai-adoption.json?version=2');
 vegaEmbed('#chart6', 'cc3-ai-barriers.json?style=bars');
     </script>
+<script>
+    async function drawPortfolioChart(target, source, titleOverride) {
+        const spec = typeof source === 'string'
+            ? await fetch(source).then(response => response.json())
+            : source;
 
+        const originalTitle = titleOverride ?? spec.title;
+        const title = typeof originalTitle === 'string'
+            ? { text: originalTitle }
+            : originalTitle;
+
+        return vegaEmbed(target, {
+            ...spec,
+            title: {
+                ...title,
+                anchor: 'start',
+                fontSize: 20,
+                subtitleFontSize: 14,
+                subtitlePadding: 9,
+                subtitleLineHeight: 19,
+                offset: 24
+            }
+        });
+    }
+
+    drawPortfolioChart(
+        '#chart1',
+        'https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json',
+        {
+            text: 'UK work absences during the COVID-19 pandemic',
+            subtitle: '2020–2021. Source: Economics Observatory.'
+        }
+    );
+
+    fetch('https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json')
+        .then(response => response.json())
+        .then(({ views }) => drawPortfolioChart('#chart2', {
+            ...views[0].spec,
+            width: 420,
+            data: {
+                url: 'https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv'
+            }
+        }, {
+            text: 'Global surface temperature change',
+            subtitle: '1880–2025. Source: NASA GISS (GISTEMP v4)'
+        }));
+
+    drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
+    drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=3');
+    drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2');
+    drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
+</script>
 </body>
     
 </html>
