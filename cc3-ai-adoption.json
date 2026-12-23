@@ -1,31 +1,57 @@
 {
   "title": {
-    "text": "AI use by business size",
-    "subtitle": "EU, 2026. Source: Eurostat.",
+    "text": "AI use rose, but small firms fell further behind",
+    "subtitle": [
+      "EU businesses using AI, 2025–2026. Source: Eurostat.",
+      "The gap between small and large firms widened from 38 to 42 percentage points."
+    ],
     "anchor": "start"
   },
-  "width": 380,
-  "height": 150,
+  "width": 460,
+  "height": 250,
   "data": {
     "values": [
-      {"size": "Small", "share": 28.8},
-      {"size": "Medium", "share": 46.4},
-      {"size": "Large", "share": 70.8}
+      {"year": "2025", "size": "Small", "share": 17, "label": "17.0%"},
+      {"year": "2026", "size": "Small", "share": 28.8, "label": "Small 28.8%"},
+      {"year": "2025", "size": "Medium", "share": 30.4, "label": "30.4%"},
+      {"year": "2026", "size": "Medium", "share": 46.4, "label": "Medium 46.4%"},
+      {"year": "2025", "size": "Large", "share": 55, "label": "55.0%"},
+      {"year": "2026", "size": "Large", "share": 70.8, "label": "Large 70.8%"}
     ]
   },
-  "mark": {"type": "bar", "color": "#4c78a8", "height": 22},
   "encoding": {
     "x": {
-      "field": "share",
-      "type": "quantitative",
-      "scale": {"domain": [0, 100]},
-      "axis": {"title": "Businesses using AI (%)"}
+      "field": "year",
+      "type": "ordinal",
+      "scale": {"padding": 0.75},
+      "axis": {"title": null, "labelAngle": 0, "labelFontSize": 13}
     },
     "y": {
-      "field": "size",
-      "type": "nominal",
-      "sort": ["Small", "Medium", "Large"],
-      "axis": {"title": "Business size"}
+      "field": "share",
+      "type": "quantitative",
+      "scale": {"domain": [0, 80]},
+      "axis": {"title": "Businesses using AI (%)", "values": [0, 20, 40, 60, 80], "gridColor": "#e5e7eb"}
+    },
+    "color": {
+      "condition": {"test": "datum.size === 'Small'", "value": "#087F73"},
+      "value": "#626B76"
     }
-  }
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "strokeWidth": 2.5, "point": {"filled": true, "size": 55}},
+      "encoding": {"detail": {"field": "size", "type": "nominal"}}
+    },
+    {
+      "transform": [{"filter": "datum.year === '2025'"}],
+      "mark": {"type": "text", "align": "right", "dx": -9, "fontSize": 12},
+      "encoding": {"text": {"field": "label"}}
+    },
+    {
+      "transform": [{"filter": "datum.year === '2026'"}],
+      "mark": {"type": "text", "align": "left", "dx": 9, "fontSize": 12},
+      "encoding": {"text": {"field": "label"}}
+    }
+  ],
+  "config": {"view": {"stroke": null}}
 }
