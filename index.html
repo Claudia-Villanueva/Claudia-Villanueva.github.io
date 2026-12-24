@@ -125,23 +125,16 @@
 <section id="cc5">
     <div class="chart-description">
         <h2>CC5: Accessing data</h2>
-        <p>A live look at Great Britain’s electricity mix and a longer view of UK wind generation.</p>
+<p>How much of Great Britain’s electricity comes from wind right now, and how has wind generation across the UK changed since 2009?</p>
     </div>
 
     <h3>Live API chart</h3>
     <figure id="chart9" style="width: 100%; max-width: 720px;"></figure>
     <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
-    <ul>
-        <li><strong>Base URL</strong> <code>https://api.carbonintensity.org.uk</code></li>
-        <li><strong>Request</strong> A GET request to <code>/generation</code> returns the latest half-hour. It needs no API key or query parameters.</li>
-        <li><strong>Response</strong> The API returns nested JSON with start and end times in UTC. The chart unpacks <code>generationmix</code> into one row per source, with its name and percentage share.</li>
-        <li><strong>Full URL</strong> <a href="https://api.carbonintensity.org.uk/generation">https://api.carbonintensity.org.uk/generation</a></li>
-    </ul>
-
-    <h3>Chart from scraped data</h3>
-    <figure id="chart10" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
-    <p>I scraped Wikipedia’s UK wind table, removed citation markers, excluded the combined 2008 row, and reshaped onshore and offshore data into long format.</p>
+    <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
+<p><strong>Request</strong> — Add /generation to ask for the latest half-hour of electricity data. No API key or extra settings are needed.</p>
+<p><strong>Response</strong> — The service returns JSON with the start and end times in UTC and a list of electricity sources and their percentage shares.</p>
+<p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
 </section>
 
 <script>
