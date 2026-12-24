@@ -1,0 +1,152 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "#ffffff",
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    }
+  },
+  "description": "Live snapshot of Great Britain’s electricity mix, including imports, using NESO’s Carbon Intensity API.",
+  "title": {
+    "text": "Great Britain’s electricity mix",
+    "subtitle": "Latest half-hour · hover over a point for the time in UTC",
+    "anchor": "start",
+    "fontSize": 20,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 7,
+    "offset": 16
+  },
+  "height": 270,
+  "data": {
+    "url": "https://api.carbonintensity.org.uk/generation",
+    "format": {
+      "type": "json",
+      "property": "data"
+    }
+  },
+  "transform": [
+    {
+      "flatten": [
+        "generationmix"
+      ],
+      "as": [
+        "source"
+      ]
+    },
+    {
+      "calculate": "upper(substring(datum.source.fuel, 0, 1)) + substring(datum.source.fuel, 1)",
+      "as": "fuel"
+    },
+    {
+      "calculate": "datum.source.perc",
+      "as": "percent"
+    },
+    {
+      "calculate": "format(datum.percent, '.1f') + '%'",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "percent",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          0,
+          100
+        ],
+        "nice": false
+      },
+      "axis": {
+        "title": "Share of electricity mix (%)",
+        "values": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "gridColor": "#e5ecf0",
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "fuel",
+      "type": "nominal",
+      "sort": {
+        "field": "percent",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "labelFontSize": 12,
+        "ticks": false,
+        "domain": false
+      }
+    },
+    "tooltip": [
+      {
+        "field": "fuel",
+        "type": "nominal",
+        "title": "Source"
+      },
+      {
+        "field": "percent",
+        "type": "quantitative",
+        "title": "Share (%)",
+        "format": ".1f"
+      },
+      {
+        "field": "from",
+        "type": "nominal",
+        "title": "From (UTC)"
+      },
+      {
+        "field": "to",
+        "type": "nominal",
+        "title": "To (UTC)"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#aabfc8",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x2": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "opacity": 1,
+        "color": "#257887"
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dx": 8,
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11,
+        "color": "#243640"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

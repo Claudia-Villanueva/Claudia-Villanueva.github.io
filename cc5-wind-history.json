@@ -1,0 +1,134 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "#ffffff",
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    }
+  },
+  "description": "Annual UK electricity generation from onshore and offshore wind, measured in terawatt-hours.",
+  "title": {
+    "text": "Offshore wind overtook onshore wind",
+    "subtitle": "Annual UK wind generation, 2009–2025",
+    "anchor": "start",
+    "fontSize": 20,
+    "subtitleFontSize": 12,
+    "subtitlePadding": 7,
+    "offset": 16
+  },
+  "height": 275,
+  "data": {
+    "url": "cc5-wind-generation.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "generation_twh": "number"
+      }
+    }
+  },
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.8,
+    "point": {
+      "filled": true,
+      "size": 38
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "scale": {
+        "zero": false,
+        "nice": false
+      },
+      "axis": {
+        "title": null,
+        "format": "d",
+        "tickCount": 5,
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "generation_twh",
+      "type": "quantitative",
+      "scale": {
+        "zero": true
+      },
+      "axis": {
+        "title": "Electricity generated (TWh)",
+        "gridColor": "#e5ecf0",
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "color": {
+      "field": "wind_type",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Offshore",
+          "Onshore"
+        ],
+        "range": [
+          "#5265A9",
+          "#B56331"
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top",
+        "symbolType": "stroke",
+        "labelFontSize": 12
+      }
+    },
+    "strokeDash": {
+      "field": "wind_type",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Offshore",
+          "Onshore"
+        ],
+        "range": [
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top",
+        "symbolType": "stroke",
+        "labelFontSize": 12
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "type": "quantitative",
+        "title": "Year",
+        "format": "d"
+      },
+      {
+        "field": "wind_type",
+        "type": "nominal",
+        "title": "Wind type"
+      },
+      {
+        "field": "generation_twh",
+        "type": "quantitative",
+        "title": "Electricity generated (TWh)",
+        "format": ".1f"
+      }
+    ]
+  }
+}
