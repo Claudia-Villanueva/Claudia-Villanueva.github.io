@@ -29,7 +29,7 @@
     .course { color: #55615b; font-size: 0.875rem; font-weight: 600; }
     .description { max-width: 64ch; margin: 0.75rem auto 0; font-size: 1.125rem; }
     .period-note { max-width: 68ch; margin: 0.65rem auto 0; color: #4a5753; }
-    .finding { max-width: 78ch; border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; margin: 0.9rem 0 1.15rem; background: #eef4ef; }
+    .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; padding-right: max(0.9rem, calc(100% - 78ch + 0.9rem)); margin: 0.9rem 0 1.15rem; background: #eef4ef; }
     .metric { border-top: 1px solid #cfd8d0; padding-top: 1.2rem; margin-bottom: 2.35rem; }
     .definition { color: #4a5753; }
     .chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -78,7 +78,7 @@
 
     <section class="notes" aria-labelledby="data-title">
       <h2 id="data-title">Data and method</h2>
-      <p>Quarterly, seasonally adjusted estimates from the Office for National Statistics Labour Force Survey. The left axis shows percentages. For each measure, the women’s and men’s charts use the same range: 55–85% for employment, 10–40% for economic inactivity, and 0–12% for unemployment.</p>
+     <p>Quarterly, seasonally adjusted estimates from the Office for National Statistics Labour Force Survey. The left axis shows percentages. Within each pair of charts, the women’s and men’s rates are plotted on the same scale so readers can compare them directly.</p>
       <p><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourmarketstatistics">ONS labour market time series</a> · <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc6-wales-download.ipynb">Open the download notebook in Google Colab</a></p>
     </section>
   </main>
