@@ -83,6 +83,7 @@
       "axis": {
         "title": null,
         "labelFontSize": 12,
+        "labelPadding": 10,
         "ticks": false,
         "domain": false
       }
