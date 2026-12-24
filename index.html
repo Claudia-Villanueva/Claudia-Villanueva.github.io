@@ -132,13 +132,13 @@
     <figure id="chart9" style="width: 100%; max-width: 720px;"></figure>
     <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
     <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
-<p><strong>Request</strong> — Add /generation to ask for the latest half-hour of electricity data. No API key or extra settings are needed.</p>
-<p><strong>Response</strong> — The service returns JSON with the start and end times in UTC and a list of electricity sources and their percentage shares.</p>
+<p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
+<p><strong>Response</strong> — The National Energy System Operator (NESO) provides the data in JSON. It includes each electricity source’s percentage share and the start and end times in UTC. Hover over a dot to see those times.</p>
 <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
     <h3>Chart from scraped data</h3>
     <figure id="chart10" style="width: 100%; max-width: 720px;"></figure>
     <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
-    <p>I scraped Wikipedia’s UK wind table and created one row per year and wind type so I could compare onshore and offshore electricity generation.</p>
+ <p>I scraped and cleaned Wikipedia’s UK wind data, then reorganised it to compare annual onshore and offshore electricity generation in terawatt-hours (TWh).</p>
 
 </section>
 
