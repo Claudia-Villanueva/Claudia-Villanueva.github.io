@@ -1,165 +1,216 @@
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
-
-<!-- Take a look around and make your own copy to adapt for your own use. -->
-
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
-
-<!DOCTYPE html>
-<html> 
-    <!-- HTML template notes
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
-
-<head>    
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
-
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping example1.css to another, and take a look at example1.css to see if you understand it-->
-    <link rel="stylesheet" type="text/css" href="Example3.css">
-    <title>My Portfolio</title> <!-- The title displayed in the browser tab, not on the page itself -->
-
-    <!-- This is a link to the vega-lite which we're using to make graphs -->
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Visualisation for Policy | Claudia Villanueva</title>
     <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
     <style>
-        #chartGrid {
-            display: flex;
+        :root {
+            color: #253530;
+            background: #f9f8f4;
+            font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
-        
+
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        .page { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; }
+        a { color: #146457; text-underline-offset: 0.18em; }
+        a:focus-visible { outline: 2px solid #146457; outline-offset: 4px; }
+        h1, h2 { font-family: Georgia, "Times New Roman", serif; color: #173830; }
+        h1 { margin: 0 0 0.8rem; font-size: clamp(2.55rem, 6vw, 4.1rem); line-height: 1.08; }
+        h2 { margin: 0; font-size: clamp(1.85rem, 4vw, 2.5rem); line-height: 1.13; }
+        h3 { margin: 0 0 0.65rem; color: #173830; font-size: 1.125rem; }
+        p { margin: 0 0 1rem; }
+
+        .masthead { padding: clamp(2.75rem, 7vw, 5.5rem) 0 2rem; text-align: center; }
+        .byline { margin-bottom: 0.25rem; font-size: 1.125rem; }
+        .course { margin: 0 auto 1.15rem; max-width: 55ch; color: #4a5753; }
+        .site-links { display: flex; justify-content: center; gap: 1.25rem; }
+        .challenge-nav {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 0 0 3rem;
+        }
+        .challenge-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cfd8d0;
+            border-radius: 0.35rem;
+            background: #fff;
+            text-decoration: none;
+        }
+        .challenge-nav a:hover { background: #eef4ef; text-decoration: underline; }
+        .challenge-nav strong { flex: none; color: #173830; }
+
+        .challenge { border-top: 1px solid #cfd8d0; padding-top: 1.55rem; margin-bottom: 3.75rem; scroll-margin-top: 1rem; }
+        .challenge-header { margin-bottom: 1.65rem; }
+        .challenge-label { margin-bottom: 0.35rem; color: #146457; font-size: 0.9rem; font-weight: 700; }
+        .challenge-summary { max-width: 73ch; margin: 0.6rem 0 0; color: #4a5753; font-size: 1.06rem; }
+
+        .plot-group { width: fit-content; max-width: 100%; margin: 0 auto 1.85rem; }
+        .plot-group.wide, .chart-notes, .chart-role { width: min(100%, 760px); margin-inline: auto; }
+        .plot-group figure { margin: 0; max-width: 100%; }
+        .plot-group > .chart-source { width: 0; min-width: 100%; }
+        .chart-source { margin: 0.55rem 0 0; color: #4a5753; font-size: 0.875rem; }
+        .chart-source small { font-size: inherit; }
+        .chart-notes { overflow-wrap: anywhere; }
+        .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #eef4ef; }
+        .dashboard-link { display: inline-block; font-weight: 700; }
+
+        .replica-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.85rem; }
+        .replica-pair figure { margin: 0; }
+        .replica-pair img, #chart7 .marks { display: block; width: 100%; height: auto; }
+        #chart7 .vega-embed { display: block; }
+
+        @media (max-width: 780px) {
+            .replica-pair { grid-template-columns: minmax(0, 1fr); }
+            .replica-pair > div { width: min(100%, 570px); margin-inline: auto; }
+            .plot-group figure { overflow-x: auto; }
+        }
+
+        @media (max-width: 600px) {
+            .challenge-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .challenge-nav a { padding: 0.5rem 0.55rem; font-size: 0.875rem; }
+        }
     </style>
 </head>
-
-<body class="portfolio-page">
-<!-- The body tag contains the elements that visitors to our page will see. -->
-  <h1 class="big" style="margin-bottom: 0.5rem;">Data Visualisation for Policy</h1>
-<p style="font-size: 18px; font-weight: 400; color: #27333d; margin-top: 0;">
-    Claudia Villanueva · London School of Economics<br>
-    Portfolio for PP434: Automated Data Visualisation for Policymaking
-</p>
-<p>
-    <a href="/project.html">Project</a> |
-    <a href="https://github.com/Claudia-Villanueva/Claudia-Villanueva.github.io">GitHub</a>
-</p> 
-
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    <section>
-        <div class="chart-description">
-	<h2>CC1: Hosting published charts</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-	Two published charts on UK work absences during COVID-19 and global temperature change.
-            </p>
+<body>
+<main class="page">
+    <header class="masthead">
+        <h1>Data Visualisation for Policy</h1>
+        <p class="byline">Claudia Villanueva · London School of Economics</p>
+        <p class="course">PP434 · Automated Data Visualisation for Policymaking</p>
+        <div class="site-links">
+            <a href="project.html">Project</a>
+            <a href="https://github.com/Claudia-Villanueva/Claudia-Villanueva.github.io">GitHub</a>
         </div>
-<figure id="chart1"></figure>
-<p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
+    </header>
+    <nav class="challenge-nav" aria-label="Jump to a coding challenge">
+        <a href="#cc1"><strong>CC1</strong> Hosting</a>
+        <a href="#cc2"><strong>CC2</strong> Building charts</a>
+        <a href="#cc3"><strong>CC3</strong> Policy debate</a>
+        <a href="#cc4"><strong>CC4</strong> Replication</a>
+        <a href="#cc5"><strong>CC5</strong> API and scraper</a>
+        <a href="#cc6"><strong>CC6</strong> Wales dashboard</a>
+    </nav>
 
-<figure id="chart2"></figure>
-<p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.</small></p>
+    <section class="challenge" id="cc1" aria-labelledby="cc1-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC1 · Hosting</p>
+            <h2 id="cc1-title">Work absences and global temperatures</h2>
+            <p class="challenge-summary">Two published charts on UK work absences during COVID-19 and changes in global surface temperature.</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart1"></figure>
+            <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
+        </div>
+        <div class="plot-group">
+            <figure id="chart2"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.</small></p>
+        </div>
     </section>
 
-     <section>
-        <div class="chart-description">
-     	<h2>CC2: Building charts</h2>     
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-           	How generative AI use changed across the EU, and what people used it for.
-        </p>
+    <section class="challenge" id="cc2" aria-labelledby="cc2-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC2 · Building charts</p>
+            <h2 id="cc2-title">Generative AI use across Europe</h2>
+            <p class="challenge-summary">How use changed across EU countries and what people used generative AI for.</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart3"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by individuals</a>.</small></p>
         </div>
-<figure id="chart3"></figure>
-<p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by individuals</a>.</small></p>
-
-<figure id="chart4"></figure>
-<p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
-   
+        <div class="plot-group">
+            <figure id="chart4"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
+        </div>
     </section>
 
-    
-     <section>
-        <div class="chart-description">
-<h2>CC3: Policy debate</h2>
-<p>Should the EU subsidise practical AI training for small firms with 10–49 employees?</p>
+    <section class="challenge" id="cc3" aria-labelledby="cc3-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC3 · Policy debate</p>
+            <h2 id="cc3-title">AI training for small firms</h2>
+            <p class="challenge-summary">Should the EU subsidise practical AI training for small firms with 10–49 employees?</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart5"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AITS">Eurostat, AI use by business size</a>.</small></p>
         </div>
-<figure id="chart5"></figure>
-<p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AITS">Eurostat, AI use by business size</a>.</small></p>
-
-<figure id="chart6"></figure>
-<p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
-<p>The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
+        <div class="plot-group">
+            <figure id="chart6"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
+        </div>
+        <p class="chart-notes finding">The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
     </section>
-<section>
-    <div class="chart-description">
-        <h2>CC4: Replicating and improving a chart</h2>
-        <p>How did the UK’s Budget 2025 forecast allocate public spending for 2026–27?</p>
-    </div>
 
-    <h3>Original chart</h3>
-    <figure style="max-width: 720px;">
-        <img src="cc4-budget-original.png" style="display: block; width: 100%; height: auto;"
-             alt="HM Treasury pie chart showing forecast UK public spending by category in 2026–27.">
-    </figure>
-    <p class="chart-source"><small>Original chart: <a href="https://assets.publishing.service.gov.uk/media/6929b367b3b9afff34e9621c/Final_print_HMT_Budget_2025_TEXT_PRINT_NEW.pdf#page=152">HM Treasury, Budget 2025, Chart D.2</a>. Crown copyright.</small></p>
+    <section class="challenge" id="cc4" aria-labelledby="cc4-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC4 · Replication</p>
+            <h2 id="cc4-title">How the UK planned to spend in 2026–27</h2>
+            <p class="challenge-summary">The original Budget 2025 chart, a Vega-Lite replica and a redesign for comparing spending categories.</p>
+        </header>
+        <div class="replica-pair">
+            <div>
+                <h3>Original chart</h3>
+                <figure>
+                    <img src="cc4-budget-original.png" alt="HM Treasury pie chart showing forecast UK public spending by category in 2026–27.">
+                </figure>
+                <p class="chart-source"><small>Original chart: <a href="https://assets.publishing.service.gov.uk/media/6929b367b3b9afff34e9621c/Final_print_HMT_Budget_2025_TEXT_PRINT_NEW.pdf#page=152">HM Treasury, Budget 2025, Chart D.2</a>. Crown copyright.</small></p>
+            </div>
+            <div>
+                <h3>Vega-Lite replica</h3>
+                <figure id="chart7"></figure>
+                <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+            </div>
+        </div>
+        <h3 class="chart-role">Improved chart</h3>
+        <div class="plot-group wide">
+            <figure id="chart8"></figure>
+            <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+        </div>
+        <p class="chart-notes finding">I replaced the pie chart with bars ranked by forecast spending and highlighted education and debt interest to show the £10 billion gap.</p>
+    </section>
 
-    <h3>Vega-Lite replica</h3>
-    <figure id="chart7" style="max-width: 720px; overflow-x: auto;"></figure>
-    <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+    <section class="challenge" id="cc5" aria-labelledby="cc5-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC5 · API and scraper</p>
+            <h2 id="cc5-title">Wind power in Britain</h2>
+            <p class="challenge-summary">A live snapshot of Great Britain’s electricity mix and annual UK wind generation since 2009.</p>
+        </header>
+        <h3 class="chart-role">Live API chart</h3>
+        <div class="plot-group wide">
+            <figure id="chart9"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
+        </div>
+        <div class="chart-notes">
+            <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
+            <p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
+            <p><strong>Response</strong> — The National Energy System Operator (NESO) provides the data in JSON. It includes each electricity source’s percentage share and the start and end times of the half-hour in UTC.</p>
+            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
+        </div>
+        <h3 class="chart-role">Chart from scraped data</h3>
+        <div class="plot-group wide">
+            <figure id="chart10"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
+        </div>
+        <p class="chart-notes finding">I scraped and cleaned Wikipedia’s UK wind data, then reorganised it to compare annual onshore and offshore electricity generation in terawatt-hours (TWh).</p>
+    </section>
 
-    <h3>Improved chart</h3>
-    <figure id="chart8" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
-  <p>I replaced the pie chart with bars ranked by forecast spending and highlighted education and debt interest to show the £10 billion gap.</p> 
-</section>
-
-<script>
-    vegaEmbed('#chart7', 'cc4-budget-replica.json');
-    vegaEmbed('#chart8', 'cc4-budget-improved.json');
-</script>
-<section id="cc5">
-    <div class="chart-description">
-        <h2>CC5: Accessing data</h2>
-<p>How much of Great Britain’s electricity comes from wind right now, and how has wind generation across the UK changed since 2009?</p>
-    </div>
-
-    <h3>Live API chart</h3>
-    <figure id="chart9" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
-    <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
-<p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
-<p><strong>Response</strong> — The National Energy System Operator (NESO) provides the data in JSON. It includes each electricity source’s percentage share and the start and end times of the half-hour in UTC.</p>
-<p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
-    <h3>Chart from scraped data</h3>
-    <figure id="chart10" style="width: 100%; max-width: 720px;"></figure>
-    <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
- <p>I scraped and cleaned Wikipedia’s UK wind data, then reorganised it to compare annual onshore and offshore electricity generation in terawatt-hours (TWh).</p>
-</section>
-
-<script>
-    vegaEmbed('#chart9', 'cc5-live-mix.json');
-    vegaEmbed('#chart10', 'cc5-wind-history.json');
-</script>
-<section id="cc6">
-    <div class="chart-description">
-        <h2>CC6: UK devolution dashboard</h2>
-        <p>How have employment, unemployment and economic inactivity changed for women and men in Wales since 2000?</p>
-    </div>
-    <p><a href="DevolutionDashboard.html">View the Wales devolution dashboard</a></p>
-</section>
-	
-    <!-- Do you want to add more sections? -->
-        <!-- Try copying pasting the section above -->
-        <!-- You'll need to change the id of the figure "<figure id="Location3"... -->
-        <!-- ... and add a new variable for the graph spec in the script at the bottom of the page -->
-
-
-    <!-- This is a script, it's a way to run JavaScript code on the page -->
+    <section class="challenge" id="cc6" aria-labelledby="cc6-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC6 · UK devolution dashboard</p>
+            <h2 id="cc6-title">Working life in Wales</h2>
+            <p class="challenge-summary">How have employment, unemployment and economic inactivity changed for women and men in Wales since 2000?</p>
+        </header>
+        <a class="dashboard-link" href="DevolutionDashboard.html">Explore the Wales dashboard →</a>
+    </section>
+</main>
 
 <script>
     async function drawPortfolioChart(target, source, titleOverride) {
@@ -175,33 +226,35 @@
         return vegaEmbed(target, {
             ...spec,
             title: {
-            ...title,
-anchor: 'start',
-fontSize: 20,
-subtitleFontSize: 15,
-subtitlePadding: 13,
-subtitleLineHeight: 21,
-offset: 28,
-subtitle: ({
-    '#chart1': 'United Kingdom, 2020–2021',
-    '#chart2': 'Global temperature change, 1880–2025',
-    '#chart3': [
-        'EU residents aged 16–74, 2025–2026',
-        'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
-    ],
-    '#chart4': [
-        'EU residents aged 16–74, 2026',
-        'Each square is about 1 percentage point. Purposes can overlap.'
-    ],
-    '#chart5': [
-        'EU businesses using AI, 2025–2026',
-        'Small–large firm gap: 38 to 42 percentage points.'
-    ],
-    '#chart6': [
-        'EU firms with 10–49 employees, 2026',
-        'Firms that considered AI but did not use it. Multiple responses allowed.'
-    ]
-})[target] ?? title?.subtitle   
+                ...title,
+                anchor: 'start',
+                color: '#173830',
+                fontSize: 20,
+                subtitleColor: '#4a5753',
+                subtitleFontSize: 15,
+                subtitlePadding: 13,
+                subtitleLineHeight: 21,
+                offset: 28,
+                subtitle: ({
+                    '#chart1': 'United Kingdom, 2020–2021',
+                    '#chart2': '1880–2025',
+                    '#chart3': [
+                        'EU residents aged 16–74, 2025–2026',
+                        'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
+                    ],
+                    '#chart4': [
+                        'EU residents aged 16–74, 2026',
+                        'Each square is about 1 percentage point. Purposes can overlap.'
+                    ],
+                    '#chart5': [
+                        'EU businesses using AI, 2025–2026',
+                        'Small–large firm gap: 38 to 42 percentage points.'
+                    ],
+                    '#chart6': [
+                        'EU firms with 10–49 employees, 2026',
+                        'Firms that considered AI but did not use it. Multiple responses allowed.'
+                    ]
+                })[target] ?? title?.subtitle
             }
         });
     }
@@ -210,8 +263,7 @@ subtitle: ({
         '#chart1',
         'https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json',
         {
-            text: 'UK work absences during the COVID-19 pandemic',
-            subtitle: '2020–2021. Source: Economics Observatory.'
+            text: 'UK work absences during the COVID-19 pandemic'
         }
     );
 
@@ -224,15 +276,18 @@ subtitle: ({
                 url: 'https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv'
             }
         }, {
-            text: 'Global surface temperature change',
-            subtitle: '1880–2025. Source: NASA GISS (GISTEMP v4)'
+            text: 'Global surface temperature change'
         }));
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
     drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=3');
     drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
+
+    vegaEmbed('#chart7', 'cc4-budget-replica.json', { renderer: 'svg' });
+    vegaEmbed('#chart8', 'cc4-budget-improved.json');
+    vegaEmbed('#chart9', 'cc5-live-mix.json');
+    vegaEmbed('#chart10', 'cc5-wind-history.json');
 </script>
 </body>
-    
 </html>
