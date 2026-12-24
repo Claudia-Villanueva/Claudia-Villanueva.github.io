@@ -11,7 +11,7 @@
   "description": "Live snapshot of Great Britain’s electricity mix, including imports, using NESO’s Carbon Intensity API.",
   "title": {
     "text": "Great Britain’s electricity mix",
-      "subtitle": ["Latest available half-hour", "Move your pointer over a dot to see the start and end times (UTC)."],
+    "subtitle": ["Most recent 30-minute period reported by NESO", "You can see the start and end times (UTC) by placing your pointer over any dot."],
     "anchor": "start",
     "fontSize": 20,
     "subtitleFontSize": 12,
