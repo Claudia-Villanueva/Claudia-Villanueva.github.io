@@ -20,19 +20,22 @@
     main { max-width: 1120px; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; }
     a { color: #146457; text-underline-offset: 0.18em; }
     h1, h2 { font-family: Georgia, 'Times New Roman', serif; color: #173830; }
-    h1 { font-size: clamp(2.7rem, 7vw, 4.75rem); line-height: 1.03; margin: 0.25rem 0 0.7rem; }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); line-height: 1.12; margin: 0.3rem 0 0.75rem; }
     h2 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; margin: 0 0 0.22rem; }
     h3 { font-size: 1rem; margin: 0; }
     p { margin: 0 0 0.85rem; }
 
-    .intro { margin: 2.15rem 0 2rem; }
+    .intro { margin: 2.5rem 0 2.75rem; text-align: center; }
     .course { color: #55615b; font-size: 0.875rem; font-weight: 600; }
-    .description { max-width: 62ch; font-size: 1.125rem; }
-    .finding { max-width: 64ch; border-left: 3px solid #157d6b; padding-left: 0.9rem; margin: 1.2rem 0 0; }
-    .metric { border-top: 1px solid #cfd8d0; padding-top: 1.15rem; margin-bottom: 1.8rem; }
+    .description { max-width: 64ch; margin: 0.75rem auto 0; font-size: 1.125rem; }
+    .period-note { max-width: 68ch; margin: 0.65rem auto 0; color: #4a5753; }
+    .finding { max-width: 78ch; border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; margin: 0.9rem 0 1.15rem; background: #eef4ef; }
+    .metric { border-top: 1px solid #cfd8d0; padding-top: 1.2rem; margin-bottom: 2.35rem; }
     .definition { color: #4a5753; }
     .chart-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .panel { min-width: 0; padding: 0.85rem 0.75rem 0.7rem; background: #fff; border: 1px solid #dce3dd; border-radius: 0.45rem; }
+    .panel { min-width: 0; padding: 1rem 0.85rem 0.75rem; background: #fff; border: 1px solid #dce3dd; border-radius: 0.45rem; }
+    .comparison-rates { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin: 0.45rem 0 0.65rem; font-size: 0.875rem; }
+    .comparison-rates strong { color: #146457; margin-left: 0.25rem; font-variant-numeric: tabular-nums; }
     .plot { width: 100%; min-height: 195px; }
     .panel-source { color: #4a5753; font-size: 0.85rem; margin: 0; }
     .notes { color: #4a5753; font-size: 0.95rem; border-top: 1px solid #cfd8d0; padding-top: 1rem; }
@@ -48,31 +51,34 @@
     <header class="intro">
       <p class="course">CC6 · UK devolution dashboard</p>
       <h1>Working life in Wales</h1>
-      <p class="description">Employment, unemployment and economic inactivity among women and men from 2000 to 2026.</p>
-      <p class="finding"><strong>The employment gap narrowed.</strong> Between July–September 2000 and the same quarter in 2026, the gap between women’s and men’s employment rates fell from 11.6 to 4.9 percentage points.</p>
+      <p class="description">How has the employment gap between women and men changed since 2000?</p>
+      <p class="period-note">The highlighted dots mark July–September 2000 and the same quarter in 2026.</p>
     </header>
 
     <section class="metric" aria-labelledby="employment-title">
       <h2 id="employment-title">Employment</h2>
       <p class="definition">Percentage of people aged 16–64 who are in work.</p>
+      <p class="finding"><strong>The gap between women’s and men’s employment rates in Wales narrowed.</strong> It fell from 11.6 percentage points in July–September 2000 to 4.9 points in the same quarter of 2026.</p>
       <div class="chart-pair" id="employment-charts"></div>
+    </section>
+
+    <section class="metric" aria-labelledby="inactivity-title">
+      <h2 id="inactivity-title">Economic inactivity</h2>
+      <p class="definition">The economic inactivity rate is the percentage of people aged 16–64 who are out of work and are either not looking for a job or not available to start one. This group can include students, carers, and people unable to work because of illness.</p>
+      <p class="finding"><strong>A smaller share of women were outside the labour force.</strong> Women’s inactivity rate fell from 34.7% to 26.6%. Men’s was close to 21% in both quarters.</p>
+      <div class="chart-pair" id="inactivity-charts"></div>
     </section>
 
     <section class="metric" aria-labelledby="unemployment-title">
       <h2 id="unemployment-title">Unemployment</h2>
       <p class="definition">Percentage of the labour force aged 16 and over who are out of work, looking for a job and available to start.</p>
+      <p class="finding"><strong>Unemployment fell for both women and men.</strong> Between July–September 2000 and July–September 2026, it fell from 5.7% to 3.1% for women and from 7.5% to 3.7% for men.</p>
       <div class="chart-pair" id="unemployment-charts"></div>
-    </section>
-
-    <section class="metric" aria-labelledby="inactivity-title">
-      <h2 id="inactivity-title">Economic inactivity</h2>
-      <p class="definition">Percentage of people aged 16–64 outside the labour force, for example because they are studying, retired or unable to work.</p>
-      <div class="chart-pair" id="inactivity-charts"></div>
     </section>
 
     <section class="notes" aria-labelledby="data-title">
       <h2 id="data-title">Data and method</h2>
-      <p>Quarterly, seasonally adjusted estimates from the Office for National Statistics Labour Force Survey. Each pair shares a vertical scale so women and men can be compared directly. The scale varies by measure.</p>
+      <p>Quarterly, seasonally adjusted estimates from the Office for National Statistics Labour Force Survey. The left axis shows percentages. For each measure, the women’s and men’s charts use the same range: 55–85% for employment, 10–40% for economic inactivity, and 0–12% for unemployment.</p>
       <p><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/datasets/labourmarketstatistics">ONS labour market time series</a> · <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc6-wales-download.ipynb">Open the download notebook in Google Colab</a></p>
     </section>
   </main>
@@ -80,6 +86,7 @@
   <template id="chart-panel">
     <article class="panel">
       <h3></h3>
+      <p class="comparison-rates"></p>
       <div class="plot"></div>
       <p class="panel-source"><a>ONS series</a></p>
     </article>
@@ -90,6 +97,10 @@
     const employment = 'peopleinwork/employmentandemployeetypes';
     const unemployment = 'peoplenotinwork/unemployment';
     const inactivity = 'peoplenotinwork/economicinactivity';
+    const comparisonPeriods = [
+      { date: '2000 Q3', label: 'Jul–Sep 2000' },
+      { date: '2026 Q3', label: 'Jul–Sep 2026' }
+    ];
     const charts = [
       { code: 'LF4E', group: 'Women', metric: 'Employment', topic: employment, target: 'employment-charts', limits: [55, 85], ticks: [55, 65, 75, 85] },
       { code: 'YCLM', group: 'Men', metric: 'Employment', topic: employment, target: 'employment-charts', limits: [55, 85], ticks: [55, 65, 75, 85] },
@@ -105,13 +116,12 @@
         description: `${chart.metric} rate for ${chart.group.toLowerCase()} in Wales, quarterly from 2000 to 2026`,
         width: 'container',
         height: 155,
-        data: { url: `cc6-${chart.code.toLowerCase()}.json`, format: { type: 'json', property: 'quarters' } },
+        data: { name: 'onsQuarters', url: `cc6-${chart.code.toLowerCase()}.json`, format: { type: 'json', property: 'quarters' } },
         transform: [
           { filter: "toNumber(datum.year) >= 2000 && toNumber(datum.year) <= 2026 && datum.value != null && datum.value !== ''" },
           { calculate: "toNumber(datum.year) + (toNumber(substring(datum.quarter, 1)) - 1) / 4", as: 'yearQuarter' },
           { calculate: 'toNumber(datum.value)', as: 'rate' }
         ],
-        mark: { type: 'line', color: '#14796a', strokeWidth: 2.35, point: { size: 30, opacity: 0.65 } },
         encoding: {
           x: { field: 'yearQuarter', type: 'quantitative', scale: { domain: [2000, 2027], nice: false }, axis: { title: null, values: [2000, 2005, 2010, 2015, 2020, 2025], format: 'd', grid: false, tickSize: 3 } },
           y: { field: 'rate', type: 'quantitative', scale: { domain: chart.limits, nice: false, zero: false }, axis: { title: null, values: chart.ticks, labelExpr: "datum.value + '%'", gridColor: '#e5ebe6', domain: false, ticks: false } },
@@ -120,8 +130,27 @@
             { field: 'rate', type: 'quantitative', title: 'Rate (%)', format: '.1f' }
           ]
         },
-        config: { font: 'Arial', view: { stroke: null }, axis: { labelFontSize: 11, labelColor: '#4a5753' } }
+        layer: [
+          { mark: { type: 'line', color: '#14796a', strokeWidth: 2.35, point: { size: 28, opacity: 0.6 } } },
+          {
+            transform: [{ filter: { field: 'date', oneOf: comparisonPeriods.map(period => period.date) } }],
+            mark: { type: 'point', filled: true, color: '#146457', stroke: '#ffffff', strokeWidth: 1.5, size: 115, opacity: 1 }
+          }
+        ],
+        config: { font: 'Arial', view: { stroke: null }, axis: { labelFontSize: 12, labelColor: '#4a5753' } }
       };
+    }
+
+    function showComparison(element, rows) {
+      const values = new Map(rows.map(row => [row.date, row.value]));
+      for (const period of comparisonPeriods) {
+        const label = document.createElement('span');
+        const rate = document.createElement('strong');
+        const value = values.get(period.date);
+        rate.textContent = value ? `${Number(value).toFixed(1)}%` : 'Unavailable';
+        label.append(`${period.label} `, rate);
+        element.append(label);
+      }
     }
 
     const template = document.querySelector('#chart-panel');
@@ -135,10 +164,12 @@
       source.href = `${onsRoot}/${chart.topic}/timeseries/${chart.code.toLowerCase()}/lms`;
       source.textContent = `ONS series ${chart.code}`;
       document.getElementById(chart.target).append(panel);
-      vegaEmbed(plot, seriesSpec(chart), { actions: false, renderer: 'svg' }).catch(error => {
-        plot.textContent = 'This chart could not be loaded. The source data is available below.';
-        console.error(`Could not draw ONS series ${chart.code}`, error);
-      });
+      vegaEmbed(plot, seriesSpec(chart), { actions: false, renderer: 'svg' })
+        .then(({ view }) => showComparison(panel.querySelector('.comparison-rates'), view.data('onsQuarters')))
+        .catch(error => {
+          plot.textContent = 'This chart could not be loaded. The source data is available below.';
+          console.error(`Could not draw ONS series ${chart.code}`, error);
+        });
     }
   </script>
 </body>
