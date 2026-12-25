@@ -68,7 +68,11 @@
         .plot-group > .chart-source { width: 0; min-width: 100%; }
         .chart-source { margin: 0.55rem 0 0; color: #4a5753; font-size: 0.875rem; }
         .chart-source small { font-size: inherit; }
-        .chart-notes { overflow-wrap: anywhere; }
+            .chart-notes { overflow-wrap: anywhere; }
+     #cc1 .chart-notes + .plot-group,
+     #cc2 .chart-notes + .plot-group {
+         margin-top: 2rem;
+     }
 .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #e4eee6; }
 #cc5 .chart-notes + .chart-role { margin-top: 2rem; }
        .dashboard-link { display: inline-block; font-weight: 700; margin-inline-start: max(0px, calc((100% - 920px) / 2)); }
@@ -323,7 +327,7 @@
         </section>
         <script>
             vegaEmbed('#chart13', 'cc8-breakfast-over-time.json');
-            vegaEmbed('#chart14', 'cc8-breakfast-by-area.json');
+            vegaEmbed('#chart14', 'cc8-breakfast-by-area.json?version=2');
         </script>
 
 </main>
