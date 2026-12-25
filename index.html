@@ -78,6 +78,31 @@
         .replica-pair img, #chart7 .marks { display: block; width: 100%; height: auto; }
         #chart7 .vega-embed { display: block; }
 
+        .cc7-card {
+            background: #fff;
+            border: 1px solid #d3ddd4;
+            border-radius: 0.65rem;
+            padding: clamp(0.8rem, 2.5vw, 1.6rem);
+            margin-bottom: 1.25rem;
+        }
+        .cc7-card h3 { margin-bottom: 0.15rem; font-size: clamp(1.2rem, 3vw, 1.55rem); }
+        .cc7-intro { margin: 0; color: #43574d; }
+        .cc7-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.8rem; margin-top: 1rem; }
+        .cc7-controls label { font-weight: 700; }
+        .cc7-controls select { max-width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #8da39a; border-radius: 0.35rem; min-height: 42px; padding: 0.25rem 0.6rem; }
+        .cc7-controls select:focus-visible { outline: 3px solid #315f88; outline-offset: 2px; }
+        #cc7-branch-count { margin: 0; color: #315f88; font-weight: 700; }
+        .cc7-card figure { display: block; width: min(100%, 760px); margin: 0.35rem auto 0; }
+        .cc7-card figure > svg { display: block; max-width: 100%; }
+        .cc7-legend { max-width: 650px; margin: 0.4rem auto 0; }
+        .cc7-legend p { margin: 0 0 0.25rem; font-weight: 700; }
+        .cc7-legend ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 0; margin: 0; list-style: none; }
+        .cc7-legend li { font-size: clamp(0.67rem, 2vw, 0.85rem); line-height: 1.35; }
+        .cc7-legend span { display: block; height: 10px; margin-bottom: 0.25rem; }
+        .cc7-finding { background: #eaf2f8; border-left: 3px solid #4e789d; padding: 0.65rem 0.8rem; margin: 1rem 0 0; }
+        .cc7-notes { font-size: 0.86rem; color: #4a5753; }
+        .cc7-notes p { margin-bottom: 0.45rem; }
+
         @media (max-width: 780px) {
             .replica-pair { grid-template-columns: minmax(0, 1fr); }
             .replica-pair > div { width: min(100%, 570px); margin-inline: auto; }
@@ -108,6 +133,7 @@
         <a href="#cc4"><strong>CC4</strong> Replication</a>
         <a href="#cc5"><strong>CC5</strong> API and scraper</a>
         <a href="#cc6"><strong>CC6</strong> Wales dashboard</a>
+        <a href="#cc7"><strong>CC7</strong> Public libraries</a>
     </nav>
 
     <section class="challenge" id="cc1" aria-labelledby="cc1-title">
@@ -220,6 +246,61 @@
         </header>
         <a class="dashboard-link" href="DevolutionDashboard.html">Explore the Wales dashboard →</a>
     </section>
+
+    <section class="challenge" id="cc7" aria-labelledby="cc7-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC7 · Maps</p>
+            <h2 id="cc7-title">How close is your nearest public library?</h2>
+            <p class="challenge-summary">Greater Manchester · Library locations at the end of 2023</p>
+        </header>
+
+        <div class="plot-group wide">
+            <div class="cc7-card">
+                <h3>Where the libraries are</h3>
+                <p class="cc7-intro">Choose a council area to see its public library branches.</p>
+                <div class="cc7-controls">
+                    <label for="cc7-council">Council area</label>
+                    <select id="cc7-council" aria-controls="chart11">
+                        <option value="" data-count="134">All council areas</option>
+                        <option data-count="10">Bolton</option>
+                        <option data-count="5">Bury</option>
+                        <option data-count="22" selected>Manchester</option>
+                        <option data-count="12">Oldham</option>
+                        <option data-count="17">Rochdale</option>
+                        <option data-count="16">Salford</option>
+                        <option data-count="16">Stockport</option>
+                        <option data-count="10">Tameside</option>
+                        <option data-count="11">Trafford</option>
+                        <option data-count="15">Wigan</option>
+                    </select>
+                    <p id="cc7-branch-count" aria-live="polite">22 branches in Manchester</p>
+                </div>
+                <figure id="chart11"></figure>
+            </div>
+
+            <div class="cc7-card">
+                <h3>How far away the nearest library is</h3>
+                <p class="cc7-intro">Straight-line distance from each neighbourhood to the nearest branch.</p>
+                <figure id="chart12"></figure>
+                <div class="cc7-legend">
+                    <p>Distance (km)</p>
+                    <ul>
+                        <li><span style="background:#edf3f9"></span>Under 0.5</li>
+                        <li><span style="background:#d0e0ee"></span>0.5 to under 1</li>
+                        <li><span style="background:#a2c0da"></span>1 to under 1.5</li>
+                        <li><span style="background:#668fba"></span>1.5 to under 2</li>
+                        <li><span style="background:#345c89"></span>2 or more</li>
+                    </ul>
+                </div>
+                <p class="cc7-finding"><strong>85 of 1,702 neighbourhoods</strong> were at least 2 km from a branch in a straight line.</p>
+            </div>
+
+            <div class="cc7-notes">
+                <p>Distances are measured from a point representing where residents are concentrated in each neighbourhood. Nearby branches outside Greater Manchester are included when they are the closest.</p>
+                <p>Sources: <a href="https://blog.librarydata.uk/basic-libraries-cleaning/">Arts Council England via Libraries Hacked</a> (library locations), <a href="https://github.com/jhellingsdata/map-data">ONS via the course repository</a> (boundaries), <a href="https://www.data.gov.uk/dataset/fd25915d-e22e-4de5-b868-a7c69d20c2de/2021-lower-layer-super-output-area-population-weighted-centroid">ONS</a> (neighbourhood reference points). Two branch locations estimated from postcodes. Contains OS and Royal Mail data © 2024. ONS data licensed under the Open Government Licence v3.0.</p>
+            </div>
+        </div>
+    </section>
 </main>
 
 <script>
@@ -298,6 +379,40 @@
     vegaEmbed('#chart8', 'cc4-budget-improved.json');
     vegaEmbed('#chart9', 'cc5-live-mix.json');
     vegaEmbed('#chart10', 'cc5-wind-history.json');
+
+    async function drawLibraryMap(id, specURL, configure) {
+        const figure = document.getElementById(id);
+        try {
+            const {view} = await vegaEmbed(figure, specURL, {actions: false, renderer: 'svg'});
+            configure?.(view);
+            let previousWidth;
+            function sizeMap() {
+                const width = Math.floor(figure.clientWidth);
+                if (width <= 0 || width === previousWidth) return;
+                previousWidth = width;
+                const height = Math.round(Math.max(180, Math.min(460, width * 0.61)));
+                view.width(width).height(height).runAsync();
+            }
+            sizeMap();
+            new ResizeObserver(sizeMap).observe(figure);
+        } catch (error) {
+            figure.textContent = 'This map could not be loaded.';
+            console.error(error);
+        }
+    }
+
+    drawLibraryMap('chart11', 'cc7-library-locations.json', view => {
+        const menu = document.getElementById('cc7-council');
+        const count = document.getElementById('cc7-branch-count');
+        function showCouncil() {
+            const branches = menu.selectedOptions[0].dataset.count;
+            count.textContent = branches + ' branches in ' + (menu.value || 'Greater Manchester');
+            view.signal('selectedCouncil', menu.value).runAsync();
+        }
+        menu.addEventListener('change', showCouncil);
+        showCouncil();
+    });
+    drawLibraryMap('chart12', 'cc7-library-distance-map.json');
 </script>
 </body>
 </html>
