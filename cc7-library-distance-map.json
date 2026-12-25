@@ -1,0 +1,255 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "height": 460,
+  "padding": 12,
+  "background": "transparent",
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Arial"
+  },
+  "description": "Straight-line distance to the nearest public library in Greater Manchester. Darker shading means a longer distance.",
+  "layer": [
+    {
+      "data": {
+        "url": "cc7-library-distances.topojson",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#fff",
+        "strokeOpacity": 0.52,
+        "strokeWidth": 0.45
+      },
+      "encoding": {
+        "color": {
+          "field": "properties.distance",
+          "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              0.5,
+              1,
+              1.5,
+              2
+            ],
+            "range": [
+              "#edf3f9",
+              "#d0e0ee",
+              "#a2c0da",
+              "#668fba",
+              "#345c89"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "type": "nominal",
+            "title": "Neighbourhood"
+          },
+          {
+            "field": "properties.council",
+            "type": "nominal",
+            "title": "Council area"
+          },
+          {
+            "field": "properties.distance",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Straight-line distance (km)"
+          },
+          {
+            "field": "properties.library",
+            "type": "nominal",
+            "title": "Nearest library"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "cc7-library-councils.topojson",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fillOpacity": 0,
+        "stroke": "#61746a",
+        "strokeWidth": 0.8,
+        "interactive": false
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Wigan",
+            "longitude": -2.622,
+            "latitude": 53.571
+          },
+          {
+            "name": "Bolton",
+            "longitude": -2.438,
+            "latitude": 53.596
+          },
+          {
+            "name": "Bury",
+            "longitude": -2.306,
+            "latitude": 53.608
+          },
+          {
+            "name": "Rochdale",
+            "longitude": -2.138,
+            "latitude": 53.648
+          },
+          {
+            "name": "Oldham",
+            "longitude": -1.979,
+            "latitude": 53.573
+          },
+          {
+            "name": "Tameside",
+            "longitude": -2.004,
+            "latitude": 53.484
+          },
+          {
+            "name": "Stockport",
+            "longitude": -2.065,
+            "latitude": 53.369
+          },
+          {
+            "name": "Manchester",
+            "longitude": -2.226,
+            "latitude": 53.453
+          },
+          {
+            "name": "Salford",
+            "longitude": -2.369,
+            "latitude": 53.528
+          },
+          {
+            "name": "Trafford",
+            "longitude": -2.37,
+            "latitude": 53.376
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "interactive": false,
+        "fill": "#fff",
+        "stroke": "#fff",
+        "strokeWidth": 3,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Wigan",
+            "longitude": -2.622,
+            "latitude": 53.571
+          },
+          {
+            "name": "Bolton",
+            "longitude": -2.438,
+            "latitude": 53.596
+          },
+          {
+            "name": "Bury",
+            "longitude": -2.306,
+            "latitude": 53.608
+          },
+          {
+            "name": "Rochdale",
+            "longitude": -2.138,
+            "latitude": 53.648
+          },
+          {
+            "name": "Oldham",
+            "longitude": -1.979,
+            "latitude": 53.573
+          },
+          {
+            "name": "Tameside",
+            "longitude": -2.004,
+            "latitude": 53.484
+          },
+          {
+            "name": "Stockport",
+            "longitude": -2.065,
+            "latitude": 53.369
+          },
+          {
+            "name": "Manchester",
+            "longitude": -2.226,
+            "latitude": 53.453
+          },
+          {
+            "name": "Salford",
+            "longitude": -2.369,
+            "latitude": 53.528
+          },
+          {
+            "name": "Trafford",
+            "longitude": -2.37,
+            "latitude": 53.376
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "interactive": false,
+        "fill": "#45564f"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    }
+  ]
+}
