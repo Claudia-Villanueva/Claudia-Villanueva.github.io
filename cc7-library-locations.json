@@ -877,11 +877,13 @@
       ],
       "mark": {
         "type": "circle",
-        "size": 31,
-        "fill": "#315f88",
+        "size": 18,
+        "fill": "#698ca8",
         "stroke": "#fff",
-        "strokeWidth": 0.85,
-        "opacity": 1
+        "strokeWidth": 0.65,
+        "opacity": 1,
+        "interactive": false,
+        "aria": false
       },
       "encoding": {
         "longitude": {
@@ -891,19 +893,7 @@
         "latitude": {
           "field": "latitude",
           "type": "quantitative"
-        },
-        "tooltip": [
-          {
-            "field": "name",
-            "type": "nominal",
-            "title": "Public library"
-          },
-          {
-            "field": "council",
-            "type": "nominal",
-            "title": "Council area"
-          }
-        ]
+        }
       }
     },
     {
@@ -1060,6 +1050,883 @@
           "field": "name"
         }
       }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Blackrod Library",
+            "council": "Bolton",
+            "longitude": -2.5864397,
+            "latitude": 53.5945278
+          },
+          {
+            "name": "Bolton Central Library",
+            "council": "Bolton",
+            "longitude": -2.427583,
+            "latitude": 53.57925
+          },
+          {
+            "name": "Breightmet Library",
+            "council": "Bolton",
+            "longitude": -2.3842756,
+            "latitude": 53.5823666
+          },
+          {
+            "name": "Bromley Cross Library",
+            "council": "Bolton",
+            "longitude": -2.4185914,
+            "latitude": 53.6171655
+          },
+          {
+            "name": "Farnworth Library",
+            "council": "Bolton",
+            "longitude": -2.3967506,
+            "latitude": 53.551427
+          },
+          {
+            "name": "Harwood Library",
+            "council": "Bolton",
+            "longitude": -2.3966462,
+            "latitude": 53.6047645
+          },
+          {
+            "name": "High Street Library",
+            "council": "Bolton",
+            "longitude": -2.4394181,
+            "latitude": 53.5672773
+          },
+          {
+            "name": "Horwich Library",
+            "council": "Bolton",
+            "longitude": -2.5492008,
+            "latitude": 53.6018688
+          },
+          {
+            "name": "Little Lever Library",
+            "council": "Bolton",
+            "longitude": -2.371909,
+            "latitude": 53.5619872
+          },
+          {
+            "name": "Westhoughton Library",
+            "council": "Bolton",
+            "longitude": -2.5205051,
+            "latitude": 53.5490204
+          },
+          {
+            "name": "Bury Library",
+            "council": "Bury",
+            "longitude": -2.298837,
+            "latitude": 53.5917712
+          },
+          {
+            "name": "Prestwich Library & Adult Learning Centre",
+            "council": "Bury",
+            "longitude": -2.2839106,
+            "latitude": 53.533215
+          },
+          {
+            "name": "Radcliffe Library",
+            "council": "Bury",
+            "longitude": -2.3226807,
+            "latitude": 53.5577457
+          },
+          {
+            "name": "Ramsbottom Library & Adult Learning Centre",
+            "council": "Bury",
+            "longitude": -2.3197405,
+            "latitude": 53.6489384
+          },
+          {
+            "name": "Tottington Library",
+            "council": "Bury",
+            "longitude": -2.340434,
+            "latitude": 53.613018
+          },
+          {
+            "name": "Abraham Moss Library",
+            "council": "Manchester",
+            "longitude": -2.2358898,
+            "latitude": 53.5118007
+          },
+          {
+            "name": "Arcadia library & Leisure Centre",
+            "council": "Manchester",
+            "longitude": -2.1920177,
+            "latitude": 53.4461811
+          },
+          {
+            "name": "Avenue Library & Learning Centre",
+            "council": "Manchester",
+            "longitude": -2.2076426,
+            "latitude": 53.5325468
+          },
+          {
+            "name": "Barlow Moor Community Library",
+            "council": "Manchester",
+            "longitude": -2.2629413,
+            "latitude": 53.4233813
+          },
+          {
+            "name": "Beswick Library",
+            "council": "Manchester",
+            "longitude": -2.1965976,
+            "latitude": 53.4779631
+          },
+          {
+            "name": "Brooklands Library",
+            "council": "Manchester",
+            "longitude": -2.2959115,
+            "latitude": 53.4024548
+          },
+          {
+            "name": "Burnage Library, Activity & Information Hub",
+            "council": "Manchester",
+            "longitude": -2.2007155,
+            "latitude": 53.4298995
+          },
+          {
+            "name": "Central Library",
+            "council": "Manchester",
+            "longitude": -2.2445919,
+            "latitude": 53.4779599
+          },
+          {
+            "name": "Chorlton Library",
+            "council": "Manchester",
+            "longitude": -2.2788266,
+            "latitude": 53.4446526
+          },
+          {
+            "name": "Didsbury Library",
+            "council": "Manchester",
+            "longitude": -2.2323182,
+            "latitude": 53.418201
+          },
+          {
+            "name": "Fallowfield Community Library",
+            "council": "Manchester",
+            "longitude": -2.2384472,
+            "latitude": 53.446398
+          },
+          {
+            "name": "Forum Library Wythenshawe",
+            "council": "Manchester",
+            "longitude": -2.264491,
+            "latitude": 53.3795872
+          },
+          {
+            "name": "Gorton Library",
+            "council": "Manchester",
+            "longitude": -2.174332,
+            "latitude": 53.46292
+          },
+          {
+            "name": "Hulme High Street Library",
+            "council": "Manchester",
+            "longitude": -2.2475257,
+            "latitude": 53.4606581
+          },
+          {
+            "name": "Longsight Library & Learning Centre",
+            "council": "Manchester",
+            "longitude": -2.2015719,
+            "latitude": 53.4581488
+          },
+          {
+            "name": "Miles Platting Community Library",
+            "council": "Manchester",
+            "longitude": -2.2142903,
+            "latitude": 53.489649
+          },
+          {
+            "name": "Moss Side Powerhouse Library",
+            "council": "Manchester",
+            "longitude": -2.2417199,
+            "latitude": 53.4576163
+          },
+          {
+            "name": "New Moston Community Library",
+            "council": "Manchester",
+            "longitude": -2.168034,
+            "latitude": 53.5168637
+          },
+          {
+            "name": "Newton Heath Library",
+            "council": "Manchester",
+            "longitude": -2.1829179,
+            "latitude": 53.5015211
+          },
+          {
+            "name": "North City Library",
+            "council": "Manchester",
+            "longitude": -2.2124423,
+            "latitude": 53.514026
+          },
+          {
+            "name": "Northenden Community Library",
+            "council": "Manchester",
+            "longitude": -2.2646442,
+            "latitude": 53.4069079
+          },
+          {
+            "name": "Withington Library",
+            "council": "Manchester",
+            "longitude": -2.226844,
+            "latitude": 53.4356768
+          },
+          {
+            "name": "Chadderton Library & Wellbeing Centre",
+            "council": "Oldham",
+            "longitude": -2.143012,
+            "latitude": 53.5462567
+          },
+          {
+            "name": "Crompton Library",
+            "council": "Oldham",
+            "longitude": -2.0957227,
+            "latitude": 53.5762715
+          },
+          {
+            "name": "Delph Library",
+            "council": "Oldham",
+            "longitude": -2.0229857,
+            "latitude": 53.5667172
+          },
+          {
+            "name": "Failsworth Library",
+            "council": "Oldham",
+            "longitude": -2.1584679,
+            "latitude": 53.5102929
+          },
+          {
+            "name": "Fitton Hill Library",
+            "council": "Oldham",
+            "longitude": -2.1017685,
+            "latitude": 53.5215454
+          },
+          {
+            "name": "Greenfield Library",
+            "council": "Oldham",
+            "longitude": -2.00613,
+            "latitude": 53.5356205
+          },
+          {
+            "name": "Lees Library Community Hub",
+            "council": "Oldham",
+            "longitude": -2.0717803,
+            "latitude": 53.537459
+          },
+          {
+            "name": "Limehurst Library",
+            "council": "Oldham",
+            "longitude": -2.1267873,
+            "latitude": 53.5152385
+          },
+          {
+            "name": "Northmoor Library",
+            "council": "Oldham",
+            "longitude": -2.123636,
+            "latitude": 53.5467997
+          },
+          {
+            "name": "Oldham Library & Lifelong Learning Centre",
+            "council": "Oldham",
+            "longitude": -2.1091457,
+            "latitude": 53.5400098
+          },
+          {
+            "name": "Royton Library",
+            "council": "Oldham",
+            "longitude": -2.1245259,
+            "latitude": 53.5671304
+          },
+          {
+            "name": "Uppermill Library",
+            "council": "Oldham",
+            "longitude": -2.006796,
+            "latitude": 53.5474757
+          },
+          {
+            "name": "Alkrington Library",
+            "council": "Rochdale",
+            "longitude": -2.19261,
+            "latitude": 53.537273
+          },
+          {
+            "name": "Balderstone Library",
+            "council": "Rochdale",
+            "longitude": -2.146217,
+            "latitude": 53.599537
+          },
+          {
+            "name": "Belfield Library",
+            "council": "Rochdale",
+            "longitude": -2.13291,
+            "latitude": 53.621051
+          },
+          {
+            "name": "Castleton Library",
+            "council": "Rochdale",
+            "longitude": -2.182088,
+            "latitude": 53.595641
+          },
+          {
+            "name": "Darnhill Library",
+            "council": "Rochdale",
+            "longitude": -2.241075,
+            "latitude": 53.587888
+          },
+          {
+            "name": "Heywood Library",
+            "council": "Rochdale",
+            "longitude": -2.218168,
+            "latitude": 53.592606
+          },
+          {
+            "name": "Junction Community Library",
+            "council": "Rochdale",
+            "longitude": -2.178511,
+            "latitude": 53.543539
+          },
+          {
+            "name": "Langley library",
+            "council": "Rochdale",
+            "longitude": -2.220281,
+            "latitude": 53.557761
+          },
+          {
+            "name": "Littleborough Library",
+            "council": "Rochdale",
+            "longitude": -2.098983,
+            "latitude": 53.645954
+          },
+          {
+            "name": "Middleton Library",
+            "council": "Rochdale",
+            "longitude": -2.196347,
+            "latitude": 53.552913
+          },
+          {
+            "name": "Milnrow Library",
+            "council": "Rochdale",
+            "longitude": -2.104223,
+            "latitude": 53.605629
+          },
+          {
+            "name": "Norden Library",
+            "council": "Rochdale",
+            "longitude": -2.205751,
+            "latitude": 53.627143
+          },
+          {
+            "name": "Rochdale Central Library",
+            "council": "Rochdale",
+            "longitude": -2.153426,
+            "latitude": 53.616946
+          },
+          {
+            "name": "Smallbridge Library",
+            "council": "Rochdale",
+            "longitude": -2.136049,
+            "latitude": 53.632986
+          },
+          {
+            "name": "Smithybridge Library",
+            "council": "Rochdale",
+            "longitude": -2.108101,
+            "latitude": 53.632151
+          },
+          {
+            "name": "Spotland Library",
+            "council": "Rochdale",
+            "longitude": -2.181678,
+            "latitude": 53.623818
+          },
+          {
+            "name": "Wardle Library",
+            "council": "Rochdale",
+            "longitude": -2.132203,
+            "latitude": 53.645681
+          },
+          {
+            "name": "Boothstown Library",
+            "council": "Salford",
+            "longitude": -2.4172398,
+            "latitude": 53.5030095
+          },
+          {
+            "name": "Broughton Hub Library",
+            "council": "Salford",
+            "longitude": -2.2587419,
+            "latitude": 53.5055334
+          },
+          {
+            "name": "Cadishead Library",
+            "council": "Salford",
+            "longitude": -2.436372,
+            "latitude": 53.4281649
+          },
+          {
+            "name": "Clifton Library",
+            "council": "Salford",
+            "longitude": -2.3343984,
+            "latitude": 53.524492
+          },
+          {
+            "name": "Eccles Gateway Library",
+            "council": "Salford",
+            "longitude": -2.3393154,
+            "latitude": 53.4828613
+          },
+          {
+            "name": "Height Library",
+            "council": "Salford",
+            "longitude": -2.3084851,
+            "latitude": 53.499592
+          },
+          {
+            "name": "Hope Library",
+            "council": "Salford",
+            "longitude": -2.3205859,
+            "latitude": 53.4890075
+          },
+          {
+            "name": "Irlam Library",
+            "council": "Salford",
+            "longitude": -2.4123595,
+            "latitude": 53.4522493
+          },
+          {
+            "name": "Little Hulton Library",
+            "council": "Salford",
+            "longitude": -2.421152,
+            "latitude": 53.5296732
+          },
+          {
+            "name": "Lower Kersal Library",
+            "council": "Salford",
+            "longitude": -2.2863531,
+            "latitude": 53.5083295
+          },
+          {
+            "name": "Ordsall Library",
+            "council": "Salford",
+            "longitude": -2.2710109,
+            "latitude": 53.4739577
+          },
+          {
+            "name": "Pendleton Gateway Library",
+            "council": "Salford",
+            "longitude": -2.2847419,
+            "latitude": 53.4883613
+          },
+          {
+            "name": "Swinton Gateway Library",
+            "council": "Salford",
+            "longitude": -2.3422036,
+            "latitude": 53.5122365
+          },
+          {
+            "name": "Walkden Gateway Library",
+            "council": "Salford",
+            "longitude": -2.3985389,
+            "latitude": 53.5249146
+          },
+          {
+            "name": "Winton Library",
+            "council": "Salford",
+            "longitude": -2.3685477,
+            "latitude": 53.4896595
+          },
+          {
+            "name": "Worsley Village",
+            "council": "Salford",
+            "longitude": -2.3815148,
+            "latitude": 53.5003511
+          },
+          {
+            "name": "Adswood & Bridgehall",
+            "council": "Stockport",
+            "longitude": -2.172504,
+            "latitude": 53.394252
+          },
+          {
+            "name": "Bramhall",
+            "council": "Stockport",
+            "longitude": -2.1632455,
+            "latitude": 53.3604307
+          },
+          {
+            "name": "Bredbury",
+            "council": "Stockport",
+            "longitude": -2.101428,
+            "latitude": 53.416794
+          },
+          {
+            "name": "Brinnington",
+            "council": "Stockport",
+            "longitude": -2.1332711,
+            "latitude": 53.4266885
+          },
+          {
+            "name": "Cheadle",
+            "council": "Stockport",
+            "longitude": -2.213089,
+            "latitude": 53.394104
+          },
+          {
+            "name": "Cheadle Hulme",
+            "council": "Stockport",
+            "longitude": -2.1889693,
+            "latitude": 53.3739923
+          },
+          {
+            "name": "Edgeley",
+            "council": "Stockport",
+            "longitude": -2.1713692,
+            "latitude": 53.4004093
+          },
+          {
+            "name": "Great Moor",
+            "council": "Stockport",
+            "longitude": -2.1336721,
+            "latitude": 53.3884757
+          },
+          {
+            "name": "Hazel Grove",
+            "council": "Stockport",
+            "longitude": -2.118056,
+            "latitude": 53.3797103
+          },
+          {
+            "name": "Heald Green",
+            "council": "Stockport",
+            "longitude": -2.2286737,
+            "latitude": 53.3699945
+          },
+          {
+            "name": "Heatons",
+            "council": "Stockport",
+            "longitude": -2.1915511,
+            "latitude": 53.4167913
+          },
+          {
+            "name": "High Lane",
+            "council": "Stockport",
+            "longitude": -2.069972,
+            "latitude": 53.3644764
+          },
+          {
+            "name": "Marple",
+            "council": "Stockport",
+            "longitude": -2.0619338,
+            "latitude": 53.3966778
+          },
+          {
+            "name": "Offerton",
+            "council": "Stockport",
+            "longitude": -2.1212754,
+            "latitude": 53.3912304
+          },
+          {
+            "name": "Reddish",
+            "council": "Stockport",
+            "longitude": -2.1580913,
+            "latitude": 53.4416669
+          },
+          {
+            "name": "Stockport Central",
+            "council": "Stockport",
+            "longitude": -2.1606603,
+            "latitude": 53.4082531
+          },
+          {
+            "name": "Ashton Library",
+            "council": "Tameside",
+            "longitude": -2.09452,
+            "latitude": 53.489975
+          },
+          {
+            "name": "Denton",
+            "council": "Tameside",
+            "longitude": -2.114123,
+            "latitude": 53.454579
+          },
+          {
+            "name": "Denton West End",
+            "council": "Tameside",
+            "longitude": -2.145082,
+            "latitude": 53.453703
+          },
+          {
+            "name": "Droylsden",
+            "council": "Tameside",
+            "longitude": -2.145998,
+            "latitude": 53.479238
+          },
+          {
+            "name": "Dukinfield",
+            "council": "Tameside",
+            "longitude": -2.083416,
+            "latitude": 53.476538
+          },
+          {
+            "name": "Hattersley",
+            "council": "Tameside",
+            "longitude": -2.013394,
+            "latitude": 53.455075
+          },
+          {
+            "name": "Hyde",
+            "council": "Tameside",
+            "longitude": -2.080053,
+            "latitude": 53.45087
+          },
+          {
+            "name": "Mossley",
+            "council": "Tameside",
+            "longitude": -2.046067,
+            "latitude": 53.51893
+          },
+          {
+            "name": "Ryecroft",
+            "council": "Tameside",
+            "longitude": -2.12966,
+            "latitude": 53.477818
+          },
+          {
+            "name": "Stalybridge",
+            "council": "Tameside",
+            "longitude": -2.056425,
+            "latitude": 53.482882
+          },
+          {
+            "name": "Altrincham",
+            "council": "Trafford",
+            "longitude": -2.3525681,
+            "latitude": 53.3870261
+          },
+          {
+            "name": "Coppice",
+            "council": "Trafford",
+            "longitude": -2.3511654,
+            "latitude": 53.414073
+          },
+          {
+            "name": "Hale",
+            "council": "Trafford",
+            "longitude": -2.3466423,
+            "latitude": 53.3778986
+          },
+          {
+            "name": "Old Trafford",
+            "council": "Trafford",
+            "longitude": -2.2619803,
+            "latitude": 53.4614135
+          },
+          {
+            "name": "Partington",
+            "council": "Trafford",
+            "longitude": -2.425019,
+            "latitude": 53.4167789
+          },
+          {
+            "name": "Sale",
+            "council": "Trafford",
+            "longitude": -2.3196115,
+            "latitude": 53.4253798
+          },
+          {
+            "name": "Stretford",
+            "council": "Trafford",
+            "longitude": -2.312555,
+            "latitude": 53.4461084
+          },
+          {
+            "name": "Timperley",
+            "council": "Trafford",
+            "longitude": -2.3164216,
+            "latitude": 53.3984172
+          },
+          {
+            "name": "Trafford Town Hall",
+            "council": "Trafford",
+            "longitude": -2.2874833,
+            "latitude": 53.4590163
+          },
+          {
+            "name": "Urmston",
+            "council": "Trafford",
+            "longitude": -2.3535804,
+            "latitude": 53.4495349
+          },
+          {
+            "name": "Woodsend",
+            "council": "Trafford",
+            "longitude": -2.3931404,
+            "latitude": 53.4533479
+          },
+          {
+            "name": "Ashton",
+            "council": "Wigan",
+            "longitude": -2.6389975,
+            "latitude": 53.4888687
+          },
+          {
+            "name": "Aspull",
+            "council": "Wigan",
+            "longitude": -2.5853573,
+            "latitude": 53.5697163
+          },
+          {
+            "name": "Atherton",
+            "council": "Wigan",
+            "longitude": -2.4874619,
+            "latitude": 53.5258961
+          },
+          {
+            "name": "Golborne",
+            "council": "Wigan",
+            "longitude": -2.596266,
+            "latitude": 53.4758738
+          },
+          {
+            "name": "Grange Community Library",
+            "council": "Wigan",
+            "longitude": -2.6549811,
+            "latitude": 53.5220199
+          },
+          {
+            "name": "Hindley",
+            "council": "Wigan",
+            "longitude": -2.578939,
+            "latitude": 53.5343333
+          },
+          {
+            "name": "Ince",
+            "council": "Wigan",
+            "longitude": -2.6040071,
+            "latitude": 53.5433774
+          },
+          {
+            "name": "Lamberhead Green",
+            "council": "Wigan",
+            "longitude": -2.6881016,
+            "latitude": 53.5410443
+          },
+          {
+            "name": "Leigh",
+            "council": "Wigan",
+            "longitude": -2.5200268,
+            "latitude": 53.4977875
+          },
+          {
+            "name": "Marsh Green",
+            "council": "Wigan",
+            "longitude": -2.668349,
+            "latitude": 53.549695
+          },
+          {
+            "name": "Platt Bridge",
+            "council": "Wigan",
+            "longitude": -2.5942905,
+            "latitude": 53.5222309
+          },
+          {
+            "name": "Shevington",
+            "council": "Wigan",
+            "longitude": -2.6943804,
+            "latitude": 53.5706705
+          },
+          {
+            "name": "Standish",
+            "council": "Wigan",
+            "longitude": -2.6619558,
+            "latitude": 53.5859187
+          },
+          {
+            "name": "Tyldesley",
+            "council": "Wigan",
+            "longitude": -2.464172,
+            "latitude": 53.51392
+          },
+          {
+            "name": "Wigan",
+            "council": "Wigan",
+            "longitude": -2.6303334,
+            "latitude": 53.5455256
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "selectedCouncil === '' || datum.council === selectedCouncil"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 88,
+        "fill": "#1e4f78",
+        "stroke": "#fff",
+        "strokeWidth": 1.35,
+        "opacity": 1
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "type": "nominal",
+            "title": "Public library"
+          },
+          {
+            "field": "council",
+            "type": "nominal",
+            "title": "Council area"
+          }
+        ],
+        "fillOpacity": {
+          "condition": {
+            "param": "focusedLibrary",
+            "empty": false,
+            "value": 1
+          },
+          "value": 0
+        },
+        "strokeOpacity": {
+          "condition": {
+            "param": "focusedLibrary",
+            "empty": false,
+            "value": 1
+          },
+          "value": 0
+        }
+      },
+      "name": "cc7LibraryHit",
+      "params": [
+        {
+          "name": "focusedLibrary",
+          "select": {
+            "type": "point",
+            "fields": [
+              "name",
+              "council"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout",
+            "toggle": false
+          }
+        }
+      ]
     }
   ]
 }
