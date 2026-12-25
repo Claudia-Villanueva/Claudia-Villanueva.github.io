@@ -1,0 +1,203 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "#ffffff",
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "gridColor": "#e4ebe7"
+    },
+    "title": {
+      "fontSize": 20,
+      "subtitleFontSize": 14,
+      "subtitlePadding": 9,
+      "offset": 18,
+      "anchor": "start",
+      "color": "#173830",
+      "subtitleColor": "#4a5753"
+    }
+  },
+  "title": {
+    "text": "Full English breakfasts got pricier",
+    "subtitle": [
+      "Line shows the median.",
+      "Shading shows the middle half of prices."
+    ]
+  },
+  "description": "Annual median and middle half of full English breakfast prices across sampled UK venues from 2017 to 2025.",
+  "height": 250,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "scale": {
+        "nice": false,
+        "domain": [
+          2017,
+          2025
+        ]
+      },
+      "axis": {
+        "title": null,
+        "format": "d",
+        "values": [
+          2017,
+          2019,
+          2021,
+          2023,
+          2025
+        ],
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#cde5dc"
+      },
+      "encoding": {
+        "y": {
+          "field": "lower",
+          "type": "quantitative",
+          "title": "Menu price (£)",
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          }
+        },
+        "y2": {
+          "field": "upper"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#176350",
+        "point": {
+          "filled": true,
+          "size": 50
+        },
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "median",
+          "type": "quantitative",
+          "title": "Menu price (£)",
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year"
+          },
+          {
+            "field": "median",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median (£)"
+          },
+          {
+            "field": "lower",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "25th percentile (£)"
+          },
+          {
+            "field": "upper",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "75th percentile (£)"
+          },
+          {
+            "field": "venues",
+            "title": "Venues"
+          }
+        ]
+      }
+    }
+  ],
+  "data": {
+    "values": [
+      {
+        "year": 2017,
+        "venues": 95,
+        "median": 6.75,
+        "lower": 5.29,
+        "upper": 8.7375
+      },
+      {
+        "year": 2018,
+        "venues": 165,
+        "median": 6.5,
+        "lower": 5.5,
+        "upper": 8.5
+      },
+      {
+        "year": 2019,
+        "venues": 142,
+        "median": 7.475,
+        "lower": 5.8175,
+        "upper": 8.95
+      },
+      {
+        "year": 2020,
+        "venues": 134,
+        "median": 7.5,
+        "lower": 5.9925,
+        "upper": 9.4875
+      },
+      {
+        "year": 2021,
+        "venues": 141,
+        "median": 7.95,
+        "lower": 6.49,
+        "upper": 9.95
+      },
+      {
+        "year": 2022,
+        "venues": 267,
+        "median": 8.5,
+        "lower": 7.3149999999999995,
+        "upper": 10.5
+      },
+      {
+        "year": 2023,
+        "venues": 335,
+        "median": 9.45,
+        "lower": 7.85,
+        "upper": 11.625
+      },
+      {
+        "year": 2024,
+        "venues": 393,
+        "median": 10.0,
+        "lower": 8.5,
+        "upper": 12.45
+      },
+      {
+        "year": 2025,
+        "venues": 602,
+        "median": 10.95,
+        "lower": 8.95,
+        "upper": 12.95
+      }
+    ]
+  }
+}

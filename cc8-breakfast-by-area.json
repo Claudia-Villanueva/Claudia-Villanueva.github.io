@@ -1,0 +1,156 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "background": "#ffffff",
+  "config": {
+    "font": "Arial",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "gridColor": "#e4ebe7"
+    },
+    "title": {
+      "fontSize": 20,
+      "subtitleFontSize": 14,
+      "subtitlePadding": 9,
+      "offset": 18,
+      "anchor": "start",
+      "color": "#173830",
+      "subtitleColor": "#4a5753"
+    }
+  },
+  "title": {
+    "text": "London had the highest median",
+    "subtitle": [
+      "Full English breakfast prices in 2025",
+      "Shows areas with at least 30 sampled venues."
+    ]
+  },
+  "description": "Median full English breakfast prices in five areas with at least 30 sampled venues in 2025.",
+  "height": 185,
+  "transform": [
+    {
+      "calculate": "'£' + format(datum.median, '.2f')",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "area",
+      "type": "nominal",
+      "sort": [
+        "London",
+        "Merseyside",
+        "Manchester",
+        "West Yorkshire",
+        "West Midlands"
+      ],
+      "axis": {
+        "title": null,
+        "ticks": false,
+        "domain": false,
+        "labelPadding": 8
+      }
+    },
+    "x": {
+      "field": "median",
+      "type": "quantitative",
+      "title": "Median menu price (£)",
+      "scale": {
+        "domain": [
+          0,
+          14
+        ]
+      },
+      "axis": {
+        "values": [
+          0,
+          3,
+          6,
+          9,
+          12
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 21,
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.area === 'London'",
+            "value": "#176350"
+          },
+          "value": "#81aab9"
+        },
+        "tooltip": [
+          {
+            "field": "area",
+            "title": "Area"
+          },
+          {
+            "field": "median",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Median (£)"
+          },
+          {
+            "field": "venues",
+            "title": "Venues"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 12,
+        "color": "#173830"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "data": {
+    "values": [
+      {
+        "area": "London",
+        "venues": 316,
+        "median": 12.0
+      },
+      {
+        "area": "Manchester",
+        "venues": 60,
+        "median": 10.0
+      },
+      {
+        "area": "Merseyside",
+        "venues": 30,
+        "median": 10.825
+      },
+      {
+        "area": "West Midlands",
+        "venues": 32,
+        "median": 9.85
+      },
+      {
+        "area": "West Yorkshire",
+        "venues": 36,
+        "median": 9.95
+      }
+    ]
+  }
+}
