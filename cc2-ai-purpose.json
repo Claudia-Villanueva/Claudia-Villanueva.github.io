@@ -35,11 +35,11 @@
     }
   },
   "columns": 3,
-  "spacing": 24,
+    "spacing": 36,
   "spec": {
-    "width": {"step": 14},
-    "height": {"step": 14},
-    "mark": {"type": "square", "filled": true, "size": 108, "opacity": 1},
+    "width": {"step": 18},
+    "height": {"step": 18},
+    "mark": {"type": "square", "filled": true, "size": 176, "opacity": 1},
     "encoding": {
       "x": {"field": "column", "type": "ordinal", "axis": null},
       "y": {"field": "row", "type": "ordinal", "axis": null},
