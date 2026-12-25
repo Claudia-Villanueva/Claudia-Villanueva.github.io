@@ -30,7 +30,7 @@
     ]
   },
   "description": "Median full English breakfast prices in five areas with at least 30 sampled venues in 2025.",
-  "height": 185,
+    "height": 220,
   "transform": [
     {
       "calculate": "'£' + format(datum.median, '.2f')",
