@@ -1,0 +1,19 @@
+        <section class="challenge" id="cc8" aria-labelledby="cc8-title">
+            <header class="challenge-header">
+                <p class="challenge-label">CC8 · Big data</p>
+                <h2 id="cc8-title">The price of a full English breakfast</h2>
+            </header>
+            <div class="plot-group wide">
+                <figure id="chart13"></figure>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+            </div>
+            <div class="plot-group wide">
+                <figure id="chart14"></figure>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+            </div>
+            <p class="chart-notes finding">Menu quotes labelled “full English breakfast” were reduced to one median price per venue per year. The median rose from £6.75 in 2017 to £10.95 in 2025. London ranked highest among areas with at least 30 sampled venues. The venues sampled can change from year to year.</p>
+        </section>
+        <script>
+            vegaEmbed('#chart13', 'cc8-breakfast-over-time.json');
+            vegaEmbed('#chart14', 'cc8-breakfast-by-area.json');
+        </script>
