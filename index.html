@@ -71,7 +71,7 @@
         .chart-notes { overflow-wrap: anywhere; }
 .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #e4eee6; }
 #cc5 .chart-notes + .chart-role { margin-top: 2rem; }
-        .dashboard-link { display: inline-block; font-weight: 700; }
+       .dashboard-link { display: inline-block; font-weight: 700; margin-inline-start: max(0px, calc((100% - 920px) / 2)); }
 
         .replica-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.85rem; }
         .replica-pair figure { margin: 0; }
@@ -402,7 +402,7 @@
         }));
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
-    drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=3');
+    drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=4');
     drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
 
