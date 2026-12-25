@@ -30,8 +30,8 @@
       "mark": {
         "type": "geoshape",
         "stroke": "#fff",
-        "strokeOpacity": 0.52,
-        "strokeWidth": 0.45
+        "strokeOpacity": 0.14,
+        "strokeWidth": 0.3
       },
       "encoding": {
         "color": {
@@ -42,15 +42,13 @@
             "domain": [
               0.5,
               1,
-              1.5,
               2
             ],
             "range": [
-              "#edf3f9",
-              "#d0e0ee",
-              "#a2c0da",
-              "#668fba",
-              "#345c89"
+              "#f3ecdc",
+              "#b4cfe4",
+              "#6898bd",
+              "#234a75"
             ]
           },
           "legend": null
