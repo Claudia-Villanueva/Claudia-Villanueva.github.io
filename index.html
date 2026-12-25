@@ -338,7 +338,15 @@
             : originalTitle;
 
         return vegaEmbed(target, {
-            ...spec,
+                     ...spec,
+            ...(window.matchMedia('(min-width: 781px)').matches && {
+                width: ({
+                    '#chart1': 650,
+                    '#chart2': 620,
+                    '#chart5': 630,
+                    '#chart6': 510
+                })[target] ?? spec.width
+            }), 
             title: {
                 ...title,
                 anchor: 'start',
