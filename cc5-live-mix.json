@@ -1,24 +1,25 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Great Britain’s live electricity mix, including imports. A stacked bar shows each source’s share. Labels list the shares reported by NESO.",
   "width": "container",
+  "autosize": {
+    "type": "none",
+    "contains": "padding"
+  },
+  "height": 276,
   "background": "#ffffff",
+  "padding": {
+    "top": 8,
+    "bottom": 6,
+    "left": 9,
+    "right": 9
+  },
   "config": {
     "font": "Arial",
     "view": {
       "stroke": null
     }
   },
-  "description": "Live snapshot of Great Britain’s electricity mix, including imports, using NESO’s Carbon Intensity API.",
-  "title": {
-    "text": "Great Britain’s electricity mix",
-    "subtitle": ["Most recent 30-minute period reported by NESO", "You can see the start and end times (UTC) by placing your pointer over any dot."],
-    "anchor": "start",
-    "fontSize": 20,
-    "subtitleFontSize": 12,
-    "subtitlePadding": 7,
-    "offset": 16
-  },
-  "height": 270,
   "data": {
     "url": "https://api.carbonintensity.org.uk/generation",
     "format": {
@@ -44,50 +45,52 @@
       "as": "percent"
     },
     {
+      "filter": "isValid(datum.percent) && datum.percent >= 0"
+    },
+    {
       "calculate": "format(datum.percent, '.1f') + '%'",
       "as": "label"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "percent",
+          "order": "descending"
+        },
+        {
+          "field": "fuel",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "floor((datum.rank - 1) / 5)",
+      "as": "column"
+    },
+    {
+      "calculate": "160 + ((datum.rank - 1) % 5) * 23",
+      "as": "rowY"
+    },
+    {
+      "calculate": "datum.column === 0 ? 0.018 : 0.548",
+      "as": "swatchX"
+    },
+    {
+      "calculate": "datum.column === 0 ? 0.45 : 0.99",
+      "as": "shareX"
+    },
+    {
+      "calculate": "utcFormat(toDate(datum.from), '%d %b %Y · %H:%M') + '–' + (utcFormat(toDate(datum.from), '%Y-%m-%d') === utcFormat(toDate(datum.to), '%Y-%m-%d') ? utcFormat(toDate(datum.to), '%H:%M') : utcFormat(toDate(datum.to), '%d %b %Y %H:%M')) + ' UTC'",
+      "as": "period"
     }
   ],
   "encoding": {
-    "x": {
-      "field": "percent",
-      "type": "quantitative",
-      "scale": {
-        "domain": [
-          0,
-          100
-        ],
-        "nice": false
-      },
-      "axis": {
-        "title": "Share of electricity mix (%)",
-        "values": [
-          0,
-          25,
-          50,
-          75,
-          100
-        ],
-        "gridColor": "#e5ecf0",
-        "domain": false,
-        "ticks": false
-      }
-    },
-    "y": {
-      "field": "fuel",
-      "type": "nominal",
-      "sort": {
-        "field": "percent",
-        "order": "descending"
-      },
-      "axis": {
-        "title": null,
-        "labelFontSize": 12,
-        "labelPadding": 10,
-        "ticks": false,
-        "domain": false
-      }
-    },
     "tooltip": [
       {
         "field": "fuel",
@@ -95,57 +98,406 @@
         "title": "Source"
       },
       {
-        "field": "percent",
-        "type": "quantitative",
-        "title": "Share (%)",
-        "format": ".1f"
+        "field": "label",
+        "type": "nominal",
+        "title": "Reported share"
       },
       {
-        "field": "from",
+        "field": "period",
         "type": "nominal",
-        "title": "From (UTC)"
-      },
-      {
-        "field": "to",
-        "type": "nominal",
-        "title": "To (UTC)"
+        "title": "Reporting period"
       }
     ]
   },
   "layer": [
     {
+      "transform": [
+        {
+          "filter": "datum.rank === 1"
+        }
+      ],
       "mark": {
-        "type": "rule",
-        "color": "#aabfc8",
-        "strokeWidth": 2
+        "type": "text",
+        "fontSize": {
+          "expr": "width < 300 ? 16 : 20"
+        },
+        "baseline": "middle",
+        "color": "#173830",
+        "align": "left",
+        "fontWeight": "bold"
       },
       "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "value": 11
+        },
+        "text": {
+          "value": "Great Britain’s electricity mix"
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rank === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": {
+          "expr": "width < 300 ? 12 : 13"
+        },
+        "baseline": "middle",
+        "color": "#4a5753",
+        "align": "left"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "value": 33
+        },
+        "text": {
+          "value": "Latest 30-minute period · NESO"
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rank === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "baseline": "middle",
+        "color": "#4a5753",
+        "align": "left",
+        "limit": {
+          "expr": "width"
+        },
+        "tooltip": false
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "value": 54
+        },
+        "text": {
+          "field": "period"
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.percent > 0"
+        },
+        {
+          "stack": "percent",
+          "groupby": [
+            "from",
+            "to"
+          ],
+          "sort": [
+            {
+              "field": "rank",
+              "order": "ascending"
+            }
+          ],
+          "offset": "normalize",
+          "as": [
+            "start",
+            "end"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "stroke": "#ffffff",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
         "x2": {
-          "datum": 0
+          "field": "end"
+        },
+        "y": {
+          "value": 70
+        },
+        "y2": {
+          "value": 114
+        },
+        "color": {
+          "field": "fuel",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Wind",
+              "Nuclear",
+              "Imports",
+              "Gas",
+              "Biomass",
+              "Solar",
+              "Hydro",
+              "Coal",
+              "Other"
+            ],
+            "range": [
+              "#19685D",
+              "#527197",
+              "#8273A3",
+              "#B96438",
+              "#73864D",
+              "#D8A839",
+              "#4792A1",
+              "#535B65",
+              "#A5A49D"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rank === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "baseline": "middle",
+        "color": "#52615A",
+        "align": "left"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "value": 128
+        },
+        "text": {
+          "value": "0%"
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.rank === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "baseline": "middle",
+        "color": "#52615A",
+        "align": "right"
+      },
+      "encoding": {
+        "x": {
+          "datum": 1,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "value": 128
+        },
+        "text": {
+          "value": "100%"
+        },
+        "tooltip": null
+      }
+    },
+    {
+      "mark": {
+        "type": "square",
+        "filled": true,
+        "size": 86,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "swatchX",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "rowY",
+          "type": "quantitative",
+          "scale": null,
+          "axis": null
+        },
+        "color": {
+          "field": "fuel",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Wind",
+              "Nuclear",
+              "Imports",
+              "Gas",
+              "Biomass",
+              "Solar",
+              "Hydro",
+              "Coal",
+              "Other"
+            ],
+            "range": [
+              "#19685D",
+              "#527197",
+              "#8273A3",
+              "#B96438",
+              "#73864D",
+              "#D8A839",
+              "#4792A1",
+              "#535B65",
+              "#A5A49D"
+            ]
+          }
         }
       }
     },
     {
       "mark": {
-        "type": "point",
-        "filled": true,
-        "size": 90,
-        "opacity": 1,
-        "color": "#257887"
+        "type": "text",
+        "fontSize": 13,
+        "baseline": "middle",
+        "color": "#253530",
+        "align": "left",
+        "dx": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "swatchX",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "rowY",
+          "type": "quantitative",
+          "scale": null,
+          "axis": null
+        },
+        "text": {
+          "field": "fuel",
+          "type": "nominal"
+        }
       }
     },
     {
       "mark": {
         "type": "text",
-        "dx": 8,
-        "align": "left",
+        "fontSize": 13,
         "baseline": "middle",
-        "fontSize": 11,
-        "color": "#243640"
+        "color": "#253530",
+        "align": "right",
+        "fontWeight": "bold"
       },
       "encoding": {
+        "x": {
+          "field": "shareX",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "rowY",
+          "type": "quantitative",
+          "scale": null,
+          "axis": null
+        },
         "text": {
-          "field": "label"
+          "field": "label",
+          "type": "nominal"
         }
       }
     }
