@@ -195,7 +195,7 @@
             <figure id="chart6"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
         </div>
-        <p class="chart-notes finding">The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
+                <p class="chart-notes finding">The adoption gap widened by 4 percentage points in 2025–26. Of small firms that considered AI without adopting it, 67% cited limited expertise.</p>
     </section>
 
     <section class="challenge" id="cc4" aria-labelledby="cc4-title">
@@ -240,7 +240,7 @@
         <div class="chart-notes">
             <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
             <p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
-            <p><strong>Response</strong> — The National Energy System Operator (NESO) provides the data in JSON. It includes each electricity source’s percentage share and the start and end times of the half-hour in UTC.</p>
+                       <p><strong>Response</strong> — NESO provides nested JSON. Each half-hour record contains its start and end times in UTC and a list of electricity sources with their percentage shares. The chart reshapes that list into a tidy table with one row per electricity source.</p>
             <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
         </div>
         <h3 class="chart-role">Chart from scraped data</h3>
@@ -248,7 +248,7 @@
             <figure id="chart10"></figure>
             <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
         </div>
-        <p class="chart-notes finding">I scraped and cleaned Wikipedia’s UK wind data, then reorganised it to compare annual onshore and offshore electricity generation in terawatt-hours (TWh).</p>
+              <p class="chart-notes finding">I scraped Wikipedia’s UK wind data, removed citation markers, and reshaped the table to compare annual onshore and offshore generation in terawatt-hours (TWh).</p>
     </section>
 
     <section class="challenge" id="cc6" aria-labelledby="cc6-title">
@@ -433,7 +433,7 @@
             <p><strong>Hypothesis.</strong> The difference in average nitrogen dioxide between Marylebone Road and each comparison location was smaller in 2026 than in 2018.</p>
             <img class="cc10-chart" id="cc10-trend" alt="" width="920" height="335">
             <p class="cc10-result" id="cc10-result" aria-live="polite"></p>
-            <p class="cc10-note">The model accounts for differences between months of the year so it can compare the same January–November period each year. It uses 80 months when all four locations had at least 75% of their hourly readings available.</p>
+                      <p class="cc10-note">The ridge regression model accounts for differences between months so it can compare January–November averages across years. It uses 80 months when all four locations had at least 75% of their hourly readings available.</p>
             <p><strong>Finding.</strong> The estimated gap narrowed in all three comparisons. Between Marylebone Road and Bloomsbury, it fell from 48 to 8 µg/m³.</p>
             <p><a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc10-pollution-analysis.ipynb">Open the analysis notebook in Google Colab</a></p>
         </div>
