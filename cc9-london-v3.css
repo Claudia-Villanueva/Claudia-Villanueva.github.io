@@ -1,0 +1,20 @@
+#cc9 .cc9-london-card {padding:clamp(14px,3vw,26px);background:#fff;border:1px solid #d7e0d8;border-radius:8px;width:min(100%,920px);margin:0 auto 20px}
+#cc9 h3 {margin:0;font-size:clamp(18px,3vw,23px);color:#173830}
+#cc9 .subtitle, #cc9 .source {color:#4a5753}
+#cc9 .subtitle {margin-top:4px}
+#cc9 .instruction {margin-top:10px;max-width:none}
+#cc9 .controls {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:16px 0 7px}
+#cc9 label, #cc9 output {font-weight:700}
+#cc9 select {font:inherit;color:inherit;min-height:40px;max-width:100%;border:1px solid #8ea39a;border-radius:5px;background:white;padding:3px 14px}
+#cc9 input {accent-color:#146457;width:min(235px,60vw)}
+#cc9 select:focus-visible, #cc9 input:focus-visible {outline:3px solid #315f88;outline-offset:3px}
+#cc9 .map-key {display:flex;flex-wrap:wrap;gap:6px 15px;margin:4px 0 10px;font-size:.82rem}
+#cc9 .map-key span {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#cc9 .map-key i {display:inline-block;width:14px;height:10px;background:var(--swatch);border:1px solid #738180;border-radius:2px}
+#cc9 .boundary {margin-top:3px}
+#cc9 .chart {min-width:0}
+#cc9 .chart svg {display:block;max-width:100%;height:auto}
+#cc9 .source {margin:10px 0 0}
+#cc9 .map-key strong {flex-basis:100%}
+#cc9 .cc9-borough-result {margin:12px 0;padding:8px 12px;border-left:3px solid #176350;background:#eef4ee}
+#cc9 .map-key .cc9-no-estimate {border:1.5px dashed #656d73}
