@@ -332,60 +332,66 @@
             vegaEmbed('#chart14', 'cc8-breakfast-by-area.json?version=2');
         </script>
 
-   <link rel="stylesheet" href="cc9-rent-budget.css">
+     <link rel="stylesheet" href="cc9-london.css">
     <section class="challenge" id="cc9" aria-labelledby="cc9-title">
         <header class="challenge-header">
             <p class="challenge-label">CC9 · Interactive charts</p>
-            <h2 id="cc9-title">Private rent budget explorer</h2>
+            <h2 id="cc9-title">Private rents across London</h2>
         </header>
-        <div class="plot-group wide">
-            <div class="cc9-controls cc9-shared" aria-label="Settings for both charts">
-                <div class="cc9-field">
-                    <label for="cc9-bedrooms">Bedrooms</label>
-                    <select id="cc9-bedrooms">
-                        <option value="1">1 bedroom</option>
-                        <option value="2" selected>2 bedrooms</option>
-                        <option value="3">3 bedrooms</option>
-                        <option value="4">4 or more bedrooms</option>
-                    </select>
-                </div>
-                <div class="cc9-field">
-                    <label for="cc9-budget">Monthly budget</label>
-                    <input id="cc9-budget" type="range" min="500" max="3500" value="1200" step="50" aria-valuetext="£1,200">
-                    <output id="cc9-budget-value" for="cc9-budget">£1,200</output>
-                </div>
+
+        <div class="cc9-london-card" aria-labelledby="cc9-map-title">
+            <h3 id="cc9-map-title">Where did rents rise fastest?</h3>
+            <p class="subtitle">Change in average private rent over the 12 months to November <span id="cc9-map-year">2026</span></p>
+            <p class="instruction">Choose a bedroom count and a year to compare rents with the previous November. Point to a borough to see its exact percentage change.</p>
+
+            <div class="controls">
+                <label for="cc9-bedrooms">Bedrooms</label>
+                <select id="cc9-bedrooms">
+                    <option value="1">1 bedroom</option>
+                    <option value="2" selected>2 bedrooms</option>
+                    <option value="3">3 bedrooms</option>
+                    <option value="4">4 or more</option>
+                </select>
+                <label for="cc9-year">Year</label>
+                <input id="cc9-year" type="range" min="2016" max="2026" value="2026" step="1">
+                <output id="cc9-year-value" for="cc9-year">2026</output>
             </div>
-            <div class="cc9-card">
-                <h3>How does your budget compare across England?</h3>
-                <p class="cc9-subtitle">Regional average monthly rents, November 2026</p>
-                <div class="cc9-key">
-                    <span><i class="cc9-below" aria-hidden="true"></i>Below budget</span>
-                    <span><i class="cc9-above" aria-hidden="true"></i>Above budget</span>
-                </div>
-                <figure id="chart15"></figure>
-                <p class="cc9-subtitle">Select a bar to see that region’s rent history below.</p>
-                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+
+            <div class="map-key" aria-label="Annual change in rent (%)">
+                <strong>Annual change in rent (%)</strong>
+                <span><i aria-hidden="true" style="--swatch:#a7bad5"></i>Rents fell (below 0%)</span>
+                <span><i aria-hidden="true" style="--swatch:#e4f0eb"></i>0 to under 3%</span>
+                <span><i aria-hidden="true" style="--swatch:#add0c1"></i>3 to under 6%</span>
+                <span><i aria-hidden="true" style="--swatch:#609d8c"></i>6 to under 9%</span>
+                <span><i aria-hidden="true" style="--swatch:#176350"></i>9% or more</span>
+                <span><i aria-hidden="true" style="--swatch:#e5e8eb"></i>No estimate</span>
             </div>
-            <div class="cc9-card">
-                <h3>How have rents moved relative to your budget?</h3>
-                <p class="cc9-subtitle">Average monthly rent, January 2015 to November 2026</p>
-                <div class="cc9-controls">
-                    <label for="cc9-region">Region</label>
-                    <select id="cc9-region">
-                        <option>East Midlands</option><option>East of England</option><option>London</option><option>North East</option><option>North West</option><option selected>South East</option><option>South West</option><option>West Midlands</option><option>Yorkshire and The Humber</option>
-                    </select>
-                </div>
-                <div class="cc9-key">
-                    <span><i class="cc9-average" aria-hidden="true"></i>Average rent</span>
-                    <span><i class="cc9-threshold" aria-hidden="true"></i>Selected budget</span>
-                </div>
-                <figure id="chart16"></figure>
-                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
-            </div>
-            <p id="cc9-status" role="status" hidden></p>
+
+            <div class="chart" id="cc9-growth-map"></div>
+            <p class="source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+            <p class="source boundary">Boundaries · <a href="https://data.london.gov.uk/dataset/london-boroughs-e55pw">Greater London Authority / Ordnance Survey</a> · Open Government Licence v3.0</p>
         </div>
+
+        <div class="cc9-london-card" aria-labelledby="cc9-levels-title">
+            <h3 id="cc9-levels-title">How much more does an extra bedroom cost?</h3>
+            <p class="subtitle">Difference between average private rents in London’s 32 boroughs, November 2026</p>
+            <p class="instruction">Choose two bedroom counts to compare. Each dot is a London borough. Higher dots show a larger difference in monthly rent. Point to a dot to see both average rents and the difference.</p>
+
+            <div class="controls">
+                <label for="cc9-smaller">Bedroom comparison</label>
+                <select id="cc9-smaller">
+                    <option value="1" selected>1 vs 2 bedrooms</option>
+                    <option value="2">2 vs 3 bedrooms</option>
+                </select>
+            </div>
+
+            <div class="chart" id="cc9-levels"></div>
+            <p class="source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+        </div>
+
+        <p id="cc9-london-error" role="status" hidden>Unable to load the London rent charts. Please refresh to try again.</p>
     </section>
-  <script src="cc9-rent-budget.js" defer></script>
+    <script src="cc9-london.js" defer></script>
 </main>
 
 <script>
