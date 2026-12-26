@@ -1,0 +1,176 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#42534d",
+      "titleColor": "#253530",
+      "gridColor": "#e5ece7",
+      "domainColor": "#a1ada6"
+    }
+  },
+  "height": 303,
+  "description": "Regional average rent compared with the selected monthly budget.",
+  "params": [
+    {
+      "name": "budget",
+      "value": 1200
+    },
+    {
+      "name": "bedrooms",
+      "value": 2
+    },
+    {
+      "name": "region",
+      "value": "South East"
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.date === '2026-11-01'"
+    },
+    {
+      "filter": "datum.bedrooms === bedrooms"
+    },
+    {
+      "calculate": "datum.rent - budget",
+      "as": "difference"
+    },
+    {
+      "calculate": "(datum.difference < 0 ? '−' : datum.difference > 0 ? '+' : '') + '£' + format(abs(datum.difference), ',d')",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.region === 'Yorkshire and The Humber' ? 'Yorkshire & Humber' : datum.region",
+      "as": "area"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "difference",
+      "type": "quantitative",
+      "stack": null,
+      "scale": {
+        "zero": true,
+        "padding": 44
+      },
+      "axis": {
+        "title": "Difference from budget (£)",
+        "tickCount": 5,
+        "format": ",d"
+      }
+    },
+    "y": {
+      "field": "area",
+      "type": "nominal",
+      "sort": {
+        "field": "difference",
+        "op": "min",
+        "order": "ascending"
+      },
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 205,
+        "labelPadding": 7
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "size": 19,
+        "cursor": "pointer",
+        "strokeWidth": 1.7
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.difference > 0",
+            "value": "#ac6745"
+          },
+          "value": "#3b8477"
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.region === region",
+            "value": "#193d35"
+          },
+          "value": null
+        },
+        "tooltip": [
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "rent",
+            "type": "quantitative",
+            "format": ",d",
+            "title": "Average monthly rent (£)"
+          },
+          {
+            "field": "label",
+            "title": "Difference from budget"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#253530"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.difference >= 0",
+            "value": 1
+          },
+          "value": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 11,
+        "color": "#253530"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.difference < 0",
+            "value": 1
+          },
+          "value": 0
+        }
+      }
+    }
+  ]
+}

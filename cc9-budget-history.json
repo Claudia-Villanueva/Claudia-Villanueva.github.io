@@ -1,0 +1,162 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding",
+    "resize": true
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "Arial",
+      "titleFont": "Arial",
+      "labelFontSize": 12,
+      "titleFontSize": 13,
+      "labelColor": "#42534d",
+      "titleColor": "#253530",
+      "gridColor": "#e5ece7",
+      "domainColor": "#a1ada6"
+    }
+  },
+  "height": 265,
+  "description": "Selected region’s monthly average rent and the selected budget over time.",
+  "params": [
+    {
+      "name": "budget",
+      "value": 1200
+    },
+    {
+      "name": "bedrooms",
+      "value": 2
+    },
+    {
+      "name": "region",
+      "value": "South East"
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.bedrooms === bedrooms && datum.region === region"
+    },
+    {
+      "calculate": "budget",
+      "as": "threshold"
+    },
+    {
+      "calculate": "max(datum.rent, budget)",
+      "as": "above"
+    },
+    {
+      "calculate": "min(datum.rent, budget)",
+      "as": "below"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "scale": {
+        "type": "utc"
+      },
+      "axis": {
+        "title": null,
+        "grid": false,
+        "format": "%Y",
+        "tickCount": 5
+      }
+    },
+    "y": {
+      "field": "rent",
+      "type": "quantitative",
+      "scale": {
+        "zero": false
+      },
+      "axis": {
+        "title": "Monthly rent (£)",
+        "format": ",d",
+        "tickCount": 5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#f2dfd3"
+      },
+      "encoding": {
+        "y": {
+          "field": "above",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "threshold"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "area",
+        "color": "#d8ede6"
+      },
+      "encoding": {
+        "y": {
+          "field": "below",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "threshold"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "stroke": "#aa6745",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "threshold",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "stroke": "#164f43",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "format": "%b %Y",
+            "title": "Month"
+          },
+          {
+            "field": "rent",
+            "type": "quantitative",
+            "format": ",d",
+            "title": "Average rent (£)"
+          },
+          {
+            "field": "threshold",
+            "type": "quantitative",
+            "format": ",d",
+            "title": "Budget (£)"
+          }
+        ]
+      }
+    }
+  ]
+}

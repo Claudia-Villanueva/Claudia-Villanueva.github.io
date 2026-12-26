@@ -1,0 +1,51 @@
+#cc9 .cc9-card {
+    background: #fff;
+    border: 1px solid #d7e0d8;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    padding: clamp(0.9rem, 3vw, 1.625rem);
+}
+#cc9 h3 { margin: 0; font-size: clamp(1.125rem, 3vw, 1.45rem); }
+#cc9 .cc9-subtitle { margin: 0.25rem 0 0; color: #4a5753; }
+#cc9 .cc9-controls, #cc9 .cc9-field, #cc9 .cc9-key {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+#cc9 .cc9-controls { margin: 1rem 0 0.5rem; }
+#cc9 .cc9-shared {
+    gap: 0.75rem 1rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    background: #eef4ee;
+    border: 1px solid #d7e0d8;
+    border-radius: 8px;
+}
+#cc9 label, #cc9 output { font-weight: 700; }
+#cc9 output { min-width: 3.75rem; }
+#cc9 select {
+    max-width: 100%;
+    min-height: 40px;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid #8ea39a;
+    border-radius: 5px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+#cc9 input[type="range"] { width: min(11rem, 55vw); accent-color: #146457; }
+#cc9 select:focus-visible, #cc9 input:focus-visible {
+    outline: 3px solid #315f88;
+    outline-offset: 3px;
+}
+#cc9 .cc9-key { margin: 0.5rem 0 0.3rem; font-size: 0.875rem; }
+#cc9 .cc9-key span { display: inline-flex; align-items: center; gap: 0.375rem; }
+#cc9 .cc9-key i { display: inline-block; }
+#cc9 .cc9-below, #cc9 .cc9-above { width: 14px; height: 10px; border-radius: 2px; }
+#cc9 .cc9-below { background: #3b8477; }
+#cc9 .cc9-above { background: #ac6745; }
+#cc9 .cc9-average { width: 22px; border-top: 3px solid #164f43; }
+#cc9 .cc9-threshold { width: 22px; border-top: 3px dashed #aa6745; }
+#cc9 .cc9-card figure { display: block; width: 100%; }
+#cc9 .cc9-card figure > svg { display: block; max-width: 100%; height: auto; }
