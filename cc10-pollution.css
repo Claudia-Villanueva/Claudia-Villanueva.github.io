@@ -1,0 +1,52 @@
+#cc10 .cc10-card,
+#cc10 .cc10-context,
+#cc10 .cc10-source {
+    width: min(100%, 920px);
+    margin-inline: auto;
+}
+#cc10 .cc10-context,
+#cc10 .cc10-result {
+    background: #eaf2ec;
+    border-left: 3px solid #217d68;
+    padding: 10px 14px;
+}
+#cc10 .cc10-context { margin-bottom: 1.25rem; }
+#cc10 .cc10-card {
+    background: #fff;
+    border: 1px solid #dae2dc;
+    border-radius: 8px;
+    padding: clamp(14px, 3vw, 23px);
+    margin-bottom: 1rem;
+}
+#cc10 .cc10-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin: 0.75rem 0;
+}
+#cc10 .cc10-controls label { font-weight: 700; }
+#cc10 .cc10-controls select {
+    font: inherit;
+    padding: 6px 10px;
+    background: #fff;
+    color: inherit;
+    border: 1px solid #859b91;
+    border-radius: 5px;
+}
+#cc10 .cc10-controls select:focus-visible {
+    outline: 2px solid #315f88;
+    outline-offset: 2px;
+}
+#cc10 .cc10-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.65rem auto;
+}
+#cc10 .cc10-note, #cc10 .cc10-source {
+    font-size: 0.9rem;
+    color: #4a5753;
+}
+#cc10 .cc10-result { margin-top: 0.75rem; }
+#cc10 .cc10-card p:last-child { margin-bottom: 0; }
