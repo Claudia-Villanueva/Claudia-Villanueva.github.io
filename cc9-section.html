@@ -1,0 +1,54 @@
+    <link rel="stylesheet" href="cc9-rent-budget.css">
+    <section class="challenge" id="cc9" aria-labelledby="cc9-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC9 · Interactive charts</p>
+            <h2 id="cc9-title">Private rent budget explorer</h2>
+        </header>
+        <div class="plot-group wide">
+            <div class="cc9-controls cc9-shared" aria-label="Settings for both charts">
+                <div class="cc9-field">
+                    <label for="cc9-bedrooms">Bedrooms</label>
+                    <select id="cc9-bedrooms">
+                        <option value="1">1 bedroom</option>
+                        <option value="2" selected>2 bedrooms</option>
+                        <option value="3">3 bedrooms</option>
+                        <option value="4">4 or more bedrooms</option>
+                    </select>
+                </div>
+                <div class="cc9-field">
+                    <label for="cc9-budget">Monthly budget</label>
+                    <input id="cc9-budget" type="range" min="500" max="3500" value="1200" step="50" aria-valuetext="£1,200">
+                    <output id="cc9-budget-value" for="cc9-budget">£1,200</output>
+                </div>
+            </div>
+            <div class="cc9-card">
+                <h3>How does your budget compare across England?</h3>
+                <p class="cc9-subtitle">Regional average monthly rents, November 2026</p>
+                <div class="cc9-key">
+                    <span><i class="cc9-below" aria-hidden="true"></i>Below budget</span>
+                    <span><i class="cc9-above" aria-hidden="true"></i>Above budget</span>
+                </div>
+                <figure id="chart15"></figure>
+                <p class="cc9-subtitle">Select a bar to see that region’s rent history below.</p>
+                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+            </div>
+            <div class="cc9-card">
+                <h3>How have rents moved relative to your budget?</h3>
+                <p class="cc9-subtitle">Average monthly rent, January 2015 to November 2026</p>
+                <div class="cc9-controls">
+                    <label for="cc9-region">Region</label>
+                    <select id="cc9-region">
+                        <option>East Midlands</option><option>East of England</option><option>London</option><option>North East</option><option>North West</option><option selected>South East</option><option>South West</option><option>West Midlands</option><option>Yorkshire and The Humber</option>
+                    </select>
+                </div>
+                <div class="cc9-key">
+                    <span><i class="cc9-average" aria-hidden="true"></i>Average rent</span>
+                    <span><i class="cc9-threshold" aria-hidden="true"></i>Selected budget</span>
+                </div>
+                <figure id="chart16"></figure>
+                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+            </div>
+            <p id="cc9-status" role="status" hidden></p>
+        </div>
+    </section>
+    <script src="cc9-rent-budget.js" defer></script>

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Visualisation for Policy | Claudia Villanueva</title>
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <style>
+        :root {
+            color: #253530;
+            background: #f9f8f4;
+            font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        .page { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; }
+        a { color: #146457; text-underline-offset: 0.18em; }
+        a:focus-visible { outline: 2px solid #146457; outline-offset: 4px; }
+        h1, h2 { font-family: Georgia, "Times New Roman", serif; color: #173830; }
+        h1 { margin: 0 0 0.8rem; font-size: clamp(2.55rem, 6vw, 4.1rem); line-height: 1.08; }
+        h2 { margin: 0; font-size: clamp(1.85rem, 4vw, 2.5rem); line-height: 1.13; }
+        h3 { margin: 0 0 0.65rem; color: #173830; font-size: 1.125rem; }
+        p { margin: 0 0 1rem; }
+
+        .masthead { padding: clamp(2.75rem, 7vw, 5.5rem) 0 2rem; text-align: center; }
+        .byline { margin-bottom: 0.25rem; font-size: 1.125rem; }
+        .course { margin: 0 auto 1.15rem; max-width: 55ch; color: #4a5753; }
+        .site-links { display: flex; justify-content: center; gap: 1.25rem; }
+        .challenge-nav {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 0 0 3rem;
+        }
+        .challenge-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cfd8d0;
+            border-radius: 0.35rem;
+            background: #fff;
+            text-decoration: none;
+        }
+        .challenge-nav a:hover { background: #eef4ef; text-decoration: underline; }
+        .challenge-nav strong { flex: none; color: #173830; }
+
+        .challenge { border-top: 1px solid #cfd8d0; padding-top: 1.55rem; margin-bottom: 3.75rem; scroll-margin-top: 1rem; }
+        .challenge-header { margin-bottom: 1.65rem; }
+        .challenge-label { margin-bottom: 0.35rem; color: #146457; font-size: 0.9rem; font-weight: 700; }
+        .challenge-summary { max-width: 85ch; margin: 0.6rem 0 0; color: #4a5753; font-size: 1.06rem; }
+
+        .plot-group { width: fit-content; max-width: 100%; margin: 0 auto 1.85rem; }
+        .plot-group.wide, .chart-notes, .chart-role { width: min(100%, 920px); margin-inline: auto; } 
+        .plot-group figure { margin: 0; max-width: 100%; }
+             .plot-group.wide > figure.vega-embed { display: block; width: 100%; }
+        
+        .challenge:not(#cc4) .challenge-header,
+        .plot-group {
+            width: min(100%, 920px);
+            margin-inline: auto;
+        }       
+        
+        .plot-group.wide > figure.vega-embed { display: block; width: 100%; }
+        .plot-group > .chart-source { width: 0; min-width: 100%; }
+        .chart-source { margin: 0.55rem 0 0; color: #4a5753; font-size: 0.875rem; }
+        .chart-source small { font-size: inherit; }
+            .chart-notes { overflow-wrap: anywhere; }
+     #cc1 .chart-notes + .plot-group,
+     #cc2 .chart-notes + .plot-group {
+         margin-top: 2rem;
+     }
+.finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #e4eee6; }
+#cc5 .chart-notes + .chart-role { margin-top: 2rem; }
+       .dashboard-link { display: inline-block; font-weight: 700; margin-inline-start: max(0px, calc((100% - 920px) / 2)); }
+
+        .replica-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.85rem; }
+        .replica-pair figure { margin: 0; }
+        .replica-pair img, #chart7 .marks { display: block; width: 100%; height: auto; }
+        #chart7 .vega-embed { display: block; }
+
+        .cc7-card {
+            background: #fff;
+            border: 1px solid #d3ddd4;
+            border-radius: 0.65rem;
+            padding: clamp(0.8rem, 2.5vw, 1.6rem);
+            margin-bottom: 1.25rem;
+        }
+        .cc7-card h3 { margin-bottom: 0.15rem; font-size: clamp(1.2rem, 3vw, 1.55rem); }
+        .cc7-intro { margin: 0; color: #43574d; }
+        .cc7-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.8rem; margin-top: 1rem; }
+        .cc7-controls label { font-weight: 700; }
+        .cc7-controls select { max-width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #8da39a; border-radius: 0.35rem; min-height: 42px; padding: 0.25rem 0.6rem; }
+        .cc7-controls select:focus-visible { outline: 3px solid #315f88; outline-offset: 2px; }
+        #cc7-branch-count { margin: 0; color: #315f88; font-weight: 700; }
+        .cc7-card figure { display: block; width: min(100%, 760px); margin: 0.35rem auto 0; }
+        .cc7-card figure > svg { display: block; max-width: 100%; }
+        .cc7-legend { max-width: 650px; margin: 0.4rem auto 0; }
+        .cc7-legend p { margin: 0 0 0.25rem; font-weight: 700; }
+        .cc7-legend ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 0; margin: 0; list-style: none; }
+      .cc7-legend li { font-size: clamp(0.75rem, 2.2vw, 0.95rem); line-height: 1.35; }
+        .cc7-legend span { display: block; height: 10px; margin-bottom: 0.25rem; }
+        .cc7-finding { background: #eaf2f8; border-left: 3px solid #4e789d; padding: 0.65rem 0.8rem; margin: 1rem 0 0; }
+        .cc7-notes { font-size: 0.86rem; color: #4a5753; }
+        .cc7-notes p { margin-bottom: 0.45rem; }
+     #cc7 svg .mark-text,
+     #chart12 svg .layer_1_marks {
+         pointer-events: none;
+     }
+        @media (max-width: 780px) {
+            .replica-pair { grid-template-columns: minmax(0, 1fr); }
+            .replica-pair > div { width: min(100%, 570px); margin-inline: auto; }
+            .plot-group figure { overflow-x: auto; }
+        }
+
+        @media (max-width: 600px) {
+            .challenge-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .challenge-nav a { padding: 0.5rem 0.55rem; font-size: 0.875rem; }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <header class="masthead">
+        <h1>Data Visualisation for Policy</h1>
+        <p class="byline">Claudia Villanueva · London School of Economics</p>
+        <p class="course">PP434 · Automated Data Visualisation for Policymaking</p>
+        <div class="site-links">
+            <a href="project.html">Project</a>
+            <a href="https://github.com/Claudia-Villanueva/Claudia-Villanueva.github.io">GitHub</a>
+        </div>
+    </header>
+    <nav class="challenge-nav" aria-label="Jump to a coding challenge">
+        <a href="#cc1"><strong>CC1</strong> Hosting</a>
+        <a href="#cc2"><strong>CC2</strong> Building charts</a>
+        <a href="#cc3"><strong>CC3</strong> Policy debate</a>
+        <a href="#cc4"><strong>CC4</strong> Replication</a>
+        <a href="#cc5"><strong>CC5</strong> API and scraper</a>
+        <a href="#cc6"><strong>CC6</strong> Wales dashboard</a>
+               <a href="#cc7"><strong>CC7</strong> Public libraries</a>
+        <a href="#cc8"><strong>CC8</strong> Big data</a>
+        <a href="#cc9"><strong>CC9</strong> Interactive charts</a>
+    </nav>
+
+    <section class="challenge" id="cc1" aria-labelledby="cc1-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC1 · Hosting</p>
+            <h2 id="cc1-title">Work absences and global temperatures</h2>
+            <p class="challenge-summary">Two published charts on UK work absences during COVID-19 and changes in global surface temperature.</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart1"></figure>
+            <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
+        </div>
+               <p class="chart-notes">UK work absences rose sharply after the first lockdown began and stayed above the 2015–2019 average for much of 2020.</p>
+        <div class="plot-group">
+            <figure id="chart2"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.</small></p>
+        </div>
+          <p class="chart-notes">Global surface temperatures fluctuated from year to year, but the long-term warming trend becomes especially clear from the late 20th century onward.</p>
+  </section>
+    <section class="challenge" id="cc2" aria-labelledby="cc2-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC2 · Building charts</p>
+            <h2 id="cc2-title">Generative AI use across Europe</h2>
+            <p class="challenge-summary">How use changed across EU countries and what people used generative AI for.</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart3"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by individuals</a>.</small></p>
+        </div>
+            <p class="chart-notes">In Czechia, generative AI use rose by 27.4 percentage points between 2025 and 2026, the largest increase in the EU.</p> 
+                 <div class="plot-group">
+         <figure id="chart4"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
+        </div>
+          <p class="chart-notes">In 2026, 41.0% of EU residents aged 16–74 used generative AI for personal purposes, compared with 22.6% who used it for work.</p>
+    </section>
+
+    <section class="challenge" id="cc3" aria-labelledby="cc3-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC3 · Policy debate</p>
+            <h2 id="cc3-title">AI training for small firms</h2>
+            <p class="challenge-summary">Should the EU subsidise practical AI training for small firms with 10–49 employees?</p>
+        </header>
+        <div class="plot-group">
+            <figure id="chart5"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AITS">Eurostat, AI use by business size</a>.</small></p>
+        </div>
+        <div class="plot-group">
+            <figure id="chart6"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
+        </div>
+        <p class="chart-notes finding">The EU’s small–large AI-use gap widened by 4 percentage points in 2025–26. Among small firms considering but not using AI, 67% said they lacked expertise.</p>
+    </section>
+
+    <section class="challenge" id="cc4" aria-labelledby="cc4-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC4 · Replication</p>
+            <h2 id="cc4-title">How the UK planned to spend in 2026–27</h2>
+            <p class="challenge-summary">The original Budget 2025 chart, a Vega-Lite replica and a redesign for comparing spending categories.</p>
+        </header>
+        <div class="replica-pair">
+            <div>
+                <h3>Original chart</h3>
+                <figure>
+                    <img src="cc4-budget-original.png" alt="HM Treasury pie chart showing forecast UK public spending by category in 2026–27.">
+                </figure>
+                <p class="chart-source"><small>Original chart: <a href="https://assets.publishing.service.gov.uk/media/6929b367b3b9afff34e9621c/Final_print_HMT_Budget_2025_TEXT_PRINT_NEW.pdf#page=152">HM Treasury, Budget 2025, Chart D.2</a>. Crown copyright.</small></p>
+            </div>
+            <div>
+                <h3>Vega-Lite replica</h3>
+                <figure id="chart7"></figure>
+                <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+            </div>
+        </div>
+        <h3 class="chart-role">Improved chart</h3>
+        <div class="plot-group wide">
+            <figure id="chart8"></figure>
+            <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
+        </div>
+        <p class="chart-notes finding">I replaced the pie chart with bars ranked by forecast spending and highlighted education and debt interest to show the £10 billion gap.</p>
+    </section>
+
+    <section class="challenge" id="cc5" aria-labelledby="cc5-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC5 · API and scraper</p>
+            <h2 id="cc5-title">Wind power in Britain</h2>
+            <p class="challenge-summary">A live snapshot of Great Britain’s electricity mix and annual UK wind generation since 2009.</p>
+        </header>
+        <h3 class="chart-role">Live API chart</h3>
+        <div class="plot-group wide">
+            <figure id="chart9"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
+        </div>
+        <div class="chart-notes">
+            <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
+            <p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
+            <p><strong>Response</strong> — The National Energy System Operator (NESO) provides the data in JSON. It includes each electricity source’s percentage share and the start and end times of the half-hour in UTC.</p>
+            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
+        </div>
+        <h3 class="chart-role">Chart from scraped data</h3>
+        <div class="plot-group wide">
+            <figure id="chart10"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
+        </div>
+        <p class="chart-notes finding">I scraped and cleaned Wikipedia’s UK wind data, then reorganised it to compare annual onshore and offshore electricity generation in terawatt-hours (TWh).</p>
+    </section>
+
+    <section class="challenge" id="cc6" aria-labelledby="cc6-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC6 · UK devolution dashboard</p>
+            <h2 id="cc6-title">Working life in Wales</h2>
+            <p class="challenge-summary">How have employment, unemployment and economic inactivity changed for women and men in Wales since 2000?</p>
+        </header>
+        <a class="dashboard-link" href="DevolutionDashboard.html">Explore the Wales dashboard →</a>
+    </section>
+
+    <section class="challenge" id="cc7" aria-labelledby="cc7-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC7 · Maps</p>
+            <h2 id="cc7-title">How close is your nearest public library?</h2>
+            <p class="challenge-summary">Greater Manchester · Library locations at the end of 2023</p>
+        </header>
+
+        <div class="plot-group wide">
+            <div class="cc7-card">
+       <h3>Public libraries in Greater Manchester</h3>
+                <p class="cc7-intro">Choose a council area to see its public library branches.</p>
+                <div class="cc7-controls">
+                    <label for="cc7-council">Council area</label>
+                    <select id="cc7-council" aria-controls="chart11">
+                        <option value="" data-count="134">All council areas</option>
+                        <option data-count="10">Bolton</option>
+                        <option data-count="5">Bury</option>
+                        <option data-count="22" selected>Manchester</option>
+                        <option data-count="12">Oldham</option>
+                        <option data-count="17">Rochdale</option>
+                        <option data-count="16">Salford</option>
+                        <option data-count="16">Stockport</option>
+                        <option data-count="10">Tameside</option>
+                        <option data-count="11">Trafford</option>
+                        <option data-count="15">Wigan</option>
+                    </select>
+                    <p id="cc7-branch-count" aria-live="polite">22 branches in Manchester</p>
+                </div>
+                <figure id="chart11"></figure>
+            </div>
+
+            <div class="cc7-card">
+                <h3>How far away the nearest library is</h3>
+               <p class="cc7-intro">Estimated distance to the nearest public library, measured in a straight line.</p>
+                           <div class="cc7-legend">
+                    <p>Distance (km)</p>
+                                    <ul>
+                        <li><span style="background:#f3ecdc"></span>Under 0.5</li>
+                        <li><span style="background:#b4cfe4"></span>0.5 to under 1</li>
+                        <li><span style="background:#6898bd"></span>1 to under 2</li>
+                        <li><span style="background:#234a75"></span>2 or more</li>
+                    </ul>   
+                </div>
+                <figure id="chart12"></figure>
+                <p class="cc7-finding"><strong>85 of 1,702 neighbourhoods</strong> were at least 2 km from a branch in a straight line.</p>
+            </div>
+
+            <div class="cc7-notes">
+            <p style="font-size: 1rem;"><strong>How distance was measured.</strong> Each neighbourhood is represented by a point that reflects where its residents live. The map shows the straight-line distance from that point to the nearest public library. The walk may be longer because streets and paths can take a less direct route, for example to reach a bridge or railway crossing. The nearest branch can be outside Greater Manchester.</p>  
+                <p>Sources: <a href="https://blog.librarydata.uk/basic-libraries-cleaning/">Arts Council England via Libraries Hacked</a> (library locations), <a href="https://github.com/jhellingsdata/map-data">ONS via the course repository</a> (boundaries), <a href="https://www.data.gov.uk/dataset/fd25915d-e22e-4de5-b868-a7c69d20c2de/2021-lower-layer-super-output-area-population-weighted-centroid">ONS</a> (neighbourhood reference points). Two branch locations estimated from postcodes. Contains OS and Royal Mail data © 2024. ONS data licensed under the Open Government Licence v3.0.</p>
+            </div>
+        </div>
+    </section>
+            <section class="challenge" id="cc8" aria-labelledby="cc8-title">
+            <header class="challenge-header">
+                <p class="challenge-label">CC8 · Big data</p>
+                <h2 id="cc8-title">The price of a full English breakfast</h2>
+            </header>
+            <div class="plot-group wide">
+                <figure id="chart13"></figure>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+            </div>
+            <div class="plot-group wide">
+                <figure id="chart14"></figure>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+            </div>
+                         <p class="chart-notes finding">The charts use the median menu price for a full English breakfast at each venue in a given year. The overall median rose 62%, from £6.75 in 2017 to £10.95 in 2025. London led among areas with at least 30 venues. The dataset covered different venues in different years.</p>
+        </section>
+        <script>
+            vegaEmbed('#chart13', 'cc8-breakfast-over-time.json');
+            vegaEmbed('#chart14', 'cc8-breakfast-by-area.json?version=2');
+        </script>
+
+    <link rel="stylesheet" href="cc9-rent-budget.css">
+    <section class="challenge" id="cc9" aria-labelledby="cc9-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC9 · Interactive charts</p>
+            <h2 id="cc9-title">Private rent budget explorer</h2>
+        </header>
+        <div class="plot-group wide">
+            <div class="cc9-controls cc9-shared" aria-label="Settings for both charts">
+                <div class="cc9-field">
+                    <label for="cc9-bedrooms">Bedrooms</label>
+                    <select id="cc9-bedrooms">
+                        <option value="1">1 bedroom</option>
+                        <option value="2" selected>2 bedrooms</option>
+                        <option value="3">3 bedrooms</option>
+                        <option value="4">4 or more bedrooms</option>
+                    </select>
+                </div>
+                <div class="cc9-field">
+                    <label for="cc9-budget">Monthly budget</label>
+                    <input id="cc9-budget" type="range" min="500" max="3500" value="1200" step="50" aria-valuetext="£1,200">
+                    <output id="cc9-budget-value" for="cc9-budget">£1,200</output>
+                </div>
+            </div>
+            <div class="cc9-card">
+                <h3>How does your budget compare across England?</h3>
+                <p class="cc9-subtitle">Regional average monthly rents, November 2026</p>
+                <div class="cc9-key">
+                    <span><i class="cc9-below" aria-hidden="true"></i>Below budget</span>
+                    <span><i class="cc9-above" aria-hidden="true"></i>Above budget</span>
+                </div>
+                <figure id="chart15"></figure>
+                <p class="cc9-subtitle">Select a bar to see that region’s rent history below.</p>
+                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+            </div>
+            <div class="cc9-card">
+                <h3>How have rents moved relative to your budget?</h3>
+                <p class="cc9-subtitle">Average monthly rent, January 2015 to November 2026</p>
+                <div class="cc9-controls">
+                    <label for="cc9-region">Region</label>
+                    <select id="cc9-region">
+                        <option>East Midlands</option><option>East of England</option><option>London</option><option>North East</option><option>North West</option><option selected>South East</option><option>South West</option><option>West Midlands</option><option>Yorkshire and The Humber</option>
+                    </select>
+                </div>
+                <div class="cc9-key">
+                    <span><i class="cc9-average" aria-hidden="true"></i>Average rent</span>
+                    <span><i class="cc9-threshold" aria-hidden="true"></i>Selected budget</span>
+                </div>
+                <figure id="chart16"></figure>
+                <p class="chart-source">Data source · <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics">ONS Price Index of Private Rents</a> · 16 December 2026 edition</p>
+            </div>
+            <p id="cc9-status" role="status" hidden></p>
+        </div>
+    </section>
+    <script src="cc9-rent-budget.js" defer></script>
+
+</main>
+
+<script>
+    async function drawPortfolioChart(target, source, titleOverride) {
+        const spec = typeof source === 'string'
+            ? await fetch(source).then(response => response.json())
+            : source;
+
+        const originalTitle = titleOverride ?? spec.title;
+        const title = typeof originalTitle === 'string'
+            ? { text: originalTitle }
+            : originalTitle;
+
+        return vegaEmbed(target, {
+                     ...spec,
+            ...(window.matchMedia('(min-width: 781px)').matches && {
+                width: ({
+                    '#chart1': 650,
+                    '#chart2': 620,
+                    '#chart5': 630,
+                    '#chart6': 510
+                })[target] ?? spec.width
+            }), 
+            title: {
+                ...title,
+                anchor: 'start',
+                color: '#173830',
+                fontSize: 20,
+                subtitleColor: '#4a5753',
+                subtitleFontSize: 15,
+                subtitlePadding: 13,
+                subtitleLineHeight: 21,
+                offset: 28,
+                subtitle: ({
+                    '#chart1': 'United Kingdom, 2020–2021',
+                    '#chart2': '1880–2025',
+                    '#chart3': [
+                        'EU residents aged 16–74, 2025–2026',
+                        'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
+                    ],
+                    '#chart4': [
+                        'EU residents aged 16–74, 2026',
+                        'Each square is about 1 percentage point. Purposes can overlap.'
+                    ],
+                    '#chart5': [
+                        'EU businesses using AI, 2025–2026',
+                        'Small–large firm gap: 38 to 42 percentage points.'
+                    ],
+                    '#chart6': [
+                        'EU firms with 10–49 employees, 2026',
+                        'Firms that considered AI but did not use it. Multiple responses allowed.'
+                    ]
+                })[target] ?? title?.subtitle
+            }
+        });
+    }
+
+    drawPortfolioChart(
+        '#chart1',
+        'https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json',
+        {
+            text: 'UK work absences during the COVID-19 pandemic'
+        }
+    );
+
+    fetch('https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json')
+        .then(response => response.json())
+        .then(({ views }) => drawPortfolioChart('#chart2', {
+            ...views[0].spec,
+            width: 420,
+            data: {
+                url: 'https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv'
+            }
+        }, {
+            text: 'Global surface temperature change'
+        }));
+
+    drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
+    drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=4');
+    drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2');
+    drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
+
+    vegaEmbed('#chart7', 'cc4-budget-replica.json', { renderer: 'svg' });
+    vegaEmbed('#chart8', 'cc4-budget-improved.json');
+    vegaEmbed('#chart9', 'cc5-live-mix.json');
+    vegaEmbed('#chart10', 'cc5-wind-history.json');
+
+    async function drawLibraryMap(id, specURL, configure) {
+        const figure = document.getElementById(id);
+        try {
+            const {view} = await vegaEmbed(figure, specURL, {actions: false, renderer: 'svg'});
+            configure?.(view);
+            let previousWidth;
+            function sizeMap() {
+                const width = Math.floor(figure.clientWidth);
+                if (width <= 0 || width === previousWidth) return;
+                previousWidth = width;
+                const height = Math.round(Math.max(180, Math.min(460, width * 0.61)));
+                view.width(width).height(height).runAsync();
+            }
+            sizeMap();
+            new ResizeObserver(sizeMap).observe(figure);
+        } catch (error) {
+            figure.textContent = 'This map could not be loaded.';
+            console.error(error);
+        }
+    }
+
+    drawLibraryMap('chart11', 'cc7-library-locations.json', view => {
+        const menu = document.getElementById('cc7-council');
+        const count = document.getElementById('cc7-branch-count');
+        function showCouncil() {
+            const branches = menu.selectedOptions[0].dataset.count;
+            count.textContent = branches + ' branches in ' + (menu.value || 'Greater Manchester');
+            view.signal('selectedCouncil', menu.value).runAsync();
+        }
+        menu.addEventListener('change', showCouncil);
+        showCouncil();
+    });
+    drawLibraryMap('chart12', 'cc7-library-distance-map.json');
+</script>
+</body>
+</html>
