@@ -143,6 +143,7 @@
                <a href="#cc7"><strong>CC7</strong> Public libraries</a>
         <a href="#cc8"><strong>CC8</strong> Big data</a>
         <a href="#cc9"><strong>CC9</strong> Interactive charts</a>
+                <a href="#cc10"><strong>CC10</strong> Advanced analytics and machine learning</a>
     </nav>
 
     <section class="challenge" id="cc1" aria-labelledby="cc1-title">
@@ -398,6 +399,48 @@
         <p id="cc9-london-error" role="status" hidden>Unable to load the London rent charts. Please refresh to try again.</p>
     </section>
     <script src="cc9-london-v3.js" defer></script> 
+        <link rel="stylesheet" href="cc10-pollution.css">
+    <section class="challenge" id="cc10" aria-labelledby="cc10-title">
+        <header class="challenge-header">
+            <p class="challenge-label">CC10 · Advanced analytics and machine learning</p>
+            <h2 id="cc10-title">When is London’s air more polluted?</h2>
+            <p class="challenge-summary">These charts compare nitrogen dioxide (NO₂) readings from four air quality monitoring stations in London. The first shows when readings are typically higher during the week. The second shows how the difference between locations has changed since 2018.</p>
+        </header>
+
+        <p class="cc10-context"><strong>Why these four locations?</strong> Marylebone Road shows pollution levels right beside a busy road in central London. The equipment in Bloomsbury sits in a garden, also in central London. Hillingdon and Bexley extend the comparison to residential settings in west and southeast London.</p>
+
+        <div class="cc10-card" aria-labelledby="cc10-heat-title">
+            <h3 id="cc10-heat-title">When are readings usually higher?</h3>
+            <p class="cc10-note">Median nitrogen dioxide levels by day and hour, January–November 2026</p>
+            <p>Choose Bloomsbury, Hillingdon or Bexley to compare with Marylebone Road. Each square shows the median reading for that day of the week and hour. Darker shades show higher readings.</p>
+            <div class="cc10-controls">
+                <label for="cc10-comparison">Compare Marylebone Road with</label>
+                <select id="cc10-comparison" aria-describedby="cc10-menu-note">
+                    <option>Bloomsbury</option>
+                    <option>Hillingdon</option>
+                    <option>Bexley</option>
+                </select>
+                <span class="cc10-note" id="cc10-menu-note">Updates both charts</span>
+            </div>
+            <img class="cc10-chart" id="cc10-heat" alt="" width="920" height="275">
+            <p class="cc10-note">Both heat maps use the same colour scale and the 7,126 hours when all four locations had readings. Times are in GMT.</p>
+        </div>
+
+        <div class="cc10-card" aria-labelledby="cc10-trend-title">
+            <h3 id="cc10-trend-title">Has the pollution gap narrowed?</h3>
+            <p class="cc10-note" id="cc10-pair" aria-live="polite"></p>
+            <p>One line shows the estimated average nitrogen dioxide level at Marylebone Road. The other shows the average at the location you selected. The gap is the difference between those two averages. When the lines get closer together, the gap narrows.</p>
+            <p><strong>Hypothesis.</strong> The difference in average nitrogen dioxide between Marylebone Road and each comparison location was smaller in 2026 than in 2018.</p>
+            <img class="cc10-chart" id="cc10-trend" alt="" width="920" height="335">
+            <p class="cc10-result" id="cc10-result" aria-live="polite"></p>
+            <p class="cc10-note">The model accounts for differences between months of the year so it can compare the same January–November period each year. It uses 80 months when all four locations had at least 75% of their hourly readings available.</p>
+            <p><strong>Finding.</strong> The estimated gap narrowed in all three comparisons. Between Marylebone Road and Bloomsbury, it fell from 48 to 8 µg/m³.</p>
+            <p><a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc10-pollution-analysis.ipynb">Open the analysis notebook in Google Colab</a></p>
+        </div>
+        <p class="cc10-source"><strong>Data source</strong> · <a href="https://uk-air.defra.gov.uk/data/">Defra UK-AIR</a> hourly readings and monthly summaries. Some 2026 readings are provisional.</p>
+    </section>
+    <script src="cc10-pollution.js" defer></script>
+
 </main>
 
 <script>
