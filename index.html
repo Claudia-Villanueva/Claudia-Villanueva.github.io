@@ -138,9 +138,9 @@
         <a href="#cc2"><strong>CC2</strong> Building charts</a>
         <a href="#cc3"><strong>CC3</strong> Policy debate</a>
         <a href="#cc4"><strong>CC4</strong> Replication</a>
-        <a href="#cc5"><strong>CC5</strong> API and scraper</a>
-        <a href="#cc6"><strong>CC6</strong> Wales dashboard</a>
-               <a href="#cc7"><strong>CC7</strong> Public libraries</a>
+        <a href="#cc5"><strong>CC5</strong> Accessing data</a>
+        <a href="#cc6"><strong>CC6</strong> Loops</a>
+               <a href="#cc7"><strong>CC7</strong> Maps</a>
         <a href="#cc8"><strong>CC8</strong> Big data</a>
         <a href="#cc9"><strong>CC9</strong> Interactive charts</a>
                 <a href="#cc10"><strong>CC10</strong> Advanced analytics and machine learning</a>
@@ -156,18 +156,19 @@
             <figure id="chart1"></figure>
             <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
         </div>
-               <p class="chart-notes">UK work absences rose sharply after the first lockdown began and stayed above the 2015–2019 average for much of 2020.</p>
-        <div class="plot-group">
-            <figure id="chart2"></figure>
-            <p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.</small></p>
+               <p class="chart-notes">The first UK lockdown was announced on 23 March 2020. By mid-April, about 25% of workers were absent from their jobs, compared with about 7% in the same week on average from 2015 to 2019.</p>
+        <div class="plot-group wide">
+            <h3 id="chart2-title">2024 was the hottest year since 1880, 1.28°C above the 1951–1980 average</h3>
+            <figure id="chart2" aria-labelledby="chart2-title"></figure>
+            <p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.<br>Chart published by <a href="https://datahub.io/core/global-temp-anomalies#view-graph">DataHub (original chart)</a>.</small></p>
         </div>
-          <p class="chart-notes">Global surface temperatures fluctuated from year to year, but the long-term warming trend becomes especially clear from the late 20th century onward.</p>
+          <p class="chart-notes">Annual global surface temperatures varied, but the warming trend became clearer from the late 20th century onward.</p>
   </section>
     <section class="challenge" id="cc2" aria-labelledby="cc2-title">
         <header class="challenge-header">
             <p class="challenge-label">CC2 · Building charts</p>
             <h2 id="cc2-title">Generative AI use across Europe</h2>
-            <p class="challenge-summary">How use changed across EU countries and what people used generative AI for.</p>
+            <p class="challenge-summary">These charts show how generative AI use changed across EU countries and what people used it for.</p>
         </header>
         <div class="plot-group">
             <figure id="chart3"></figure>
@@ -178,7 +179,7 @@
          <figure id="chart4"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
         </div>
-          <p class="chart-notes">In 2026, 41.0% of EU residents aged 16–74 used generative AI for personal purposes, compared with 22.6% who used it for work.</p>
+          <p class="chart-notes">In 2026, 47.9% of EU residents aged 16–74 used generative AI. Personal use was the most common (41.0%), followed by work (22.6%) and formal education (11.6%). Each percentage is based on all EU residents aged 16–74. People could report more than one purpose, so the percentages can overlap and do not add up to 100%.</p>
     </section>
 
     <section class="challenge" id="cc3" aria-labelledby="cc3-title">
@@ -195,7 +196,7 @@
             <figure id="chart6"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
         </div>
-                <p class="chart-notes finding">The adoption gap widened by 4 percentage points in 2025–26. Of small firms that considered AI without adopting it, 67% cited limited expertise.</p>
+                <p class="chart-notes finding">The AI-use gap between small and large firms widened by 4 percentage points. Of small firms considering but not using AI, 67% cited limited expertise.</p>
     </section>
 
     <section class="challenge" id="cc4" aria-labelledby="cc4-title">
@@ -459,7 +460,6 @@
             ...(window.matchMedia('(min-width: 781px)').matches && {
                 width: ({
                     '#chart1': 650,
-                    '#chart2': 620,
                     '#chart5': 630,
                     '#chart6': 510
                 })[target] ?? spec.width
@@ -475,23 +475,25 @@
                 subtitleLineHeight: 21,
                 offset: 28,
                 subtitle: ({
-                    '#chart1': 'United Kingdom, 2020–2021',
-                    '#chart2': '1880–2025',
+                    '#chart1': [
+                        'United Kingdom, 2020–2021',
+                        'People who had a job but did no work during the survey week.'
+                    ],
                     '#chart3': [
                         'EU residents aged 16–74, 2025–2026',
                         'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
                     ],
                     '#chart4': [
                         'EU residents aged 16–74, 2026',
-                        'Each square is about 1 percentage point. Purposes can overlap.'
+                        'Each square represents about 1 percentage point. People could report more than one purpose.'
                     ],
                     '#chart5': [
                         'EU businesses using AI, 2025–2026',
-                        'Small–large firm gap: 38 to 42 percentage points.'
+                        'The gap rose from 38 to 42 percentage points.'
                     ],
                     '#chart6': [
                         'EU firms with 10–49 employees, 2026',
-                        'Firms that considered AI but did not use it. Multiple responses allowed.'
+                        'Firms that considered AI but did not use it could give more than one reason.'
                     ]
                 })[target] ?? title?.subtitle
             }
@@ -502,25 +504,78 @@
         '#chart1',
         'https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-04-14-a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic/visualisation/fig5_absent_from_work.json',
         {
-            text: 'UK work absences during the COVID-19 pandemic'
+            text: 'Workers absent from their jobs during COVID-19'
         }
     );
 
-    fetch('https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/datapackage.json')
-        .then(response => response.json())
-        .then(({ views }) => drawPortfolioChart('#chart2', {
-            ...views[0].spec,
-            width: 420,
-            data: {
-                url: 'https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv'
+    vegaEmbed('#chart2', {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "transform": [
+            {
+                "fold": [
+                    "Land and Ocean",
+                    "Land"
+                ],
+                "as": [
+                    "Series",
+                    "Anomaly"
+                ]
+            },
+            {
+                "calculate": "datum.Series == 'Land' ? 'Land stations only' : 'Land and ocean'",
+                "as": "Measure"
             }
-        }, {
-            text: 'Global surface temperature change'
-        }));
+        ],
+        "mark": {
+            "type": "line",
+            "strokeWidth": 1.8
+        },
+        "encoding": {
+            "x": {
+                "field": "Year",
+                "type": "temporal",
+                "timeUnit": "year",
+                "axis": {
+                    "title": null,
+                    "format": "%Y"
+                }
+            },
+            "y": {
+                "field": "Anomaly",
+                "type": "quantitative",
+                "axis": {
+                    "title": "°C relative to 1951–1980"
+                }
+            },
+            "color": {
+                "field": "Measure",
+                "type": "nominal",
+                "title": null,
+                "legend": {
+                    "orient": "bottom"
+                },
+                "scale": {
+                    "domain": [
+                        "Land and ocean",
+                        "Land stations only"
+                    ],
+                    "range": [
+                        "#111827",
+                        "#8b929d"
+                    ]
+                }
+            }
+        },
+        "data": {
+            "url": "https://datahub.io/core/global-temp-anomalies/_r/-/data/global-temp-annual.csv"
+        }
+    });
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
     drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=4');
-    drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2');
+    drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2', 'The AI-use gap between small and large firms widened');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
 
     vegaEmbed('#chart7', 'cc4-budget-replica.json', { renderer: 'svg' });
