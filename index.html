@@ -509,70 +509,110 @@
         }
     );
 
-    vegaEmbed('#chart2', {
-        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "width": "container",
-        "height": 340,
-        "transform": [
-            {
-                "fold": [
-                    "Land and Ocean",
-                    "Land"
-                ],
-                "as": [
-                    "Series",
-                    "Anomaly"
-                ]
+       {
+        const figure = document.getElementById('chart2');
+        figure.style.position = 'relative';
+        figure.style.background = 'white';
+
+        const plot = document.createElement('div');
+        plot.style.width = '100%';
+
+        const tooltip = document.createElement('output');
+        tooltip.setAttribute('aria-live', 'polite');
+        tooltip.hidden = true;
+        Object.assign(tooltip.style, {
+            position: 'absolute',
+            zIndex: '1',
+            top: '1rem',
+            left: '3.25rem',
+            pointerEvents: 'none',
+            background: 'white',
+            color: '#253530',
+            border: '1px solid #adc1b8',
+            borderRadius: '5px',
+            padding: '.45rem .65rem',
+            font: '13px/1.4 "Helvetica Neue", Arial, sans-serif',
+            boxShadow: '0 2px 6px #0002'
+        });
+        figure.append(plot, tooltip);
+
+        const hint = document.createElement('p');
+        hint.className = 'chart-notes';
+        hint.style.margin = '.55rem 0 0';
+        hint.style.fontSize = '.85rem';
+        hint.textContent = 'Hover over the chart or tap a year to see both readings.';
+        figure.after(hint);
+        const phone = matchMedia('(max-width: 600px)').matches;
+        const yearScale = { domain: [1879.5, 2026], nice: false, zero: false };
+        const temperatureScale = { domain: [-0.8, 1.6], nice: false };
+        const yearAxis = {
+            title: null,
+            format: 'd',
+            values: phone ? [1880, 1920, 1960, 2000, 2025] : [1880, 1900, 1920, 1940, 1960, 1980, 2000, 2025],
+            labelOverlap: false,
+            labelFlush: true
+        };
+        const spec = {
+            $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+            data: {
+                url: 'https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv',
+                format: { type: 'csv', parse: { Year: 'number', Land: 'number', 'Land and Ocean': 'number' } }
             },
-            {
-                "calculate": "datum.Series == 'Land' ? 'Land stations only' : 'Land and ocean'",
-                "as": "Measure"
-            }
-        ],
-        "mark": {
-            "type": "line",
-            "strokeWidth": 1.8
-        },
-        "encoding": {
-            "x": {
-                "field": "Year",
-                "type": "temporal",
-                "timeUnit": "year",
-                "axis": {
-                    "title": null,
-                    "format": "%Y"
-                }
-            },
-            "y": {
-                "field": "Anomaly",
-                "type": "quantitative",
-                "axis": {
-                    "title": "°C relative to 1951–1980"
-                }
-            },
-            "color": {
-                "field": "Measure",
-                "type": "nominal",
-                "title": null,
-                "legend": {
-                    "orient": "bottom"
-                },
-                "scale": {
-                    "domain": [
-                        "Land and ocean",
-                        "Land stations only"
+            width: 'container',
+            height: phone ? 245 : 340,
+            layer: [
+                {
+                    transform: [
+                        { fold: ['Land and Ocean', 'Land'], as: ['Series', 'Anomaly'] },
+                        { calculate: "datum.Series === 'Land' ? 'Land stations only' : 'Land and ocean'", as: 'Measure' }
                     ],
-                    "range": [
-                        "#111827",
-                        "#8b929d"
-                    ]
+                    mark: { type: 'line', strokeWidth: 1.8 },
+                    encoding: {
+                        x: { field: 'Year', type: 'quantitative', scale: yearScale, axis: yearAxis },
+                        y: { field: 'Anomaly', type: 'quantitative', scale: temperatureScale, axis: { title: '°C relative to 1951–1980' } },
+                        color: {
+                            field: 'Measure',
+                            type: 'nominal',
+                            title: null,
+                            legend: { orient: 'bottom' },
+                            scale: { domain: ['Land and ocean', 'Land stations only'], range: ['#111827', '#8b929d'] }
+                        }
+                    }
+                },
+                {
+                    name: 'yearTargets',
+                    transform: [
+                        { calculate: 'datum.Year - 0.5', as: 'Left' },
+                        { calculate: 'datum.Year + 0.5', as: 'Right' }
+                    ],
+                    mark: { type: 'rect', fillOpacity: 0, cursor: 'crosshair' },
+                    encoding: {
+                        x: { field: 'Left', type: 'quantitative', scale: yearScale, axis: yearAxis },
+                        x2: { field: 'Right' }
+                    }
                 }
+            ]
+        };
+
+        vegaEmbed(plot, spec, { actions: false, renderer: 'svg' }).then(({ view }) => {
+            function showYear(event, item) {
+                const year = item?.datum;
+                if (!Number.isInteger(year?.Year) || typeof year.Land !== 'number') return;
+                tooltip.replaceChildren(
+                    Object.assign(document.createElement('strong'), { textContent: year.Year }),
+                    document.createElement('br'),
+                    'Land and ocean: ' + year['Land and Ocean'].toFixed(2) + ' °C',
+                    document.createElement('br'),
+                    'Land stations only: ' + year.Land.toFixed(2) + ' °C'
+                );
+                tooltip.hidden = false;
             }
-        },
-        "data": {
-            "url": "https://raw.githubusercontent.com/datasets/global-temp-anomalies/main/data/global-temp-annual.csv"
-        }
-    });
+            view.addEventListener('mousemove', showYear);
+            view.addEventListener('click', showYear);
+            if (!phone) plot.addEventListener('mouseleave', () => { tooltip.hidden = true; });
+        });
+    }
+
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
     drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=4');
