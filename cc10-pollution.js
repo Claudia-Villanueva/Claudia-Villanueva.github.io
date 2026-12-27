@@ -14,7 +14,7 @@
         trend.src = result.image;
         trend.alt = 'Estimated January–November nitrogen dioxide at Marylebone Road and ' + place + ' from 2018 to 2026.';
         pair.textContent = 'Marylebone Road and ' + place + ' · Estimated January–November averages, 2018–2026';
-        summary.textContent = 'The estimated gap fell from ' + result.initial + ' µg/m³ in 2018 to ' + result.latest + ' µg/m³ in 2026.';
+        summary.textContent = 'For the selected pair, the estimated gap fell from ' + result.initial + ' µg/m³ in 2018 to ' + result.latest + ' µg/m³ in 2026.';
     }
 
     selector.addEventListener('change', update);
