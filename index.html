@@ -240,9 +240,9 @@
         </div>
         <div class="chart-notes">
             <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
-            <p><strong>Request</strong> — The address ending in /generation provides data on Great Britain’s electricity mix for the most recent half-hour available. No API key is needed.</p>
-                       <p><strong>Response</strong> — NESO provides nested JSON. Each half-hour record contains its start and end times in UTC and a list of electricity sources with their percentage shares. The chart reshapes that list into a tidy table with one row per electricity source.</p>
             <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
+            <p><strong>Request</strong> — The full URL gives the latest available 30-minute snapshot of Great Britain’s electricity mix. No API key or extra settings are needed.</p>
+            <p><strong>Response</strong> — NESO sends the data in a format called nested JSON. Each record gives the start and end times in UTC and groups several electricity sources together with their percentage shares. The chart reorganises the data into a table. Each row shows one electricity source and its percentage share.</p>
         </div>
         <h3 class="chart-role">Chart from scraped data</h3>
         <div class="plot-group wide">
@@ -578,7 +578,22 @@
     drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2', 'The AI-use gap between small and large firms widened');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
 
-    vegaEmbed('#chart7', 'cc4-budget-replica.json', { renderer: 'svg' });
+    fetch('cc4-budget-replica.json')
+        .then(response => response.json())
+        .then(spec => {
+            const labelPositions = {
+                'Debt interest': 255,
+                'Defence': 190,
+                'Industry, agriculture and employment': 184,
+                'Housing and environment': 188
+            };
+
+            for (const item of spec.data.values) {
+                item.x = labelPositions[item.category] ?? item.x;
+            }
+
+            return vegaEmbed('#chart7', spec, { renderer: 'svg' });
+        });
     vegaEmbed('#chart8', 'cc4-budget-improved.json');
     vegaEmbed('#chart9', 'cc5-live-mix.json');
     vegaEmbed('#chart10', 'cc5-wind-history.json');
