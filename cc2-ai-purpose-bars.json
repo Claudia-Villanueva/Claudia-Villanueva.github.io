@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Generative AI use by purpose",
+    "subtitle": "EU residents aged 16–74, 2026"
+  },
+  "data": {
+    "url": "https://claudia-villanueva.github.io/ai-use-by-purpose.json",
+    "format": {"type": "json"}
+  },
+  "width": "container",
+  "autosize": {"type": "fit-x", "contains": "padding", "resize": true},
+  "height": 126,
+  "transform": [
+    {"calculate": "format(datum.share_percent, '.1f') + '%'", "as": "share_label"}
+  ],
+  "encoding": {
+    "y": {
+      "field": "purpose",
+      "type": "nominal",
+      "sort": ["Personal use", "Work", "Formal education"],
+      "axis": {"title": null, "ticks": false, "domain": false, "labelPadding": 8}
+    },
+    "x": {
+      "field": "share_percent",
+      "type": "quantitative",
+      "scale": {"domain": [0, 50], "nice": false},
+      "axis": {
+        "title": "Share of EU residents aged 16–74",
+        "values": [0, 10, 20, 30, 40, 50],
+        "labelExpr": "datum.label + '%'",
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "color": "#345A84", "size": 23, "cornerRadiusEnd": 3},
+      "encoding": {
+        "tooltip": [
+          {"field": "purpose", "type": "nominal", "title": "Purpose"},
+          {"field": "share_label", "type": "nominal", "title": "Share of EU residents aged 16–74"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "text", "align": "left", "baseline": "middle", "dx": 6, "color": "#173830"},
+      "encoding": {"text": {"field": "share_label", "type": "nominal"}}
+    }
+  ],
+  "config": {
+    "axis": {"labelFontSize": 12, "titleFontSize": 12},
+    "view": {"stroke": null}
+  }
+}
