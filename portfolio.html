@@ -120,6 +120,13 @@
             .challenge-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .challenge-nav a { padding: 0.5rem 0.55rem; font-size: 0.875rem; }
         }
+        #cc9 .cc9-rent-scale { flex: 0 1 18rem; min-width: min(12rem, 100%); }
+        #cc9 .cc9-rent-gradient {
+            height: 0.65rem;
+            background: linear-gradient(90deg, var(--fall), var(--zero), var(--rise));
+            border: 1px solid #738180;
+        }
+        #cc9 .cc9-rent-ticks { display: flex; justify-content: space-between; }
     </style>
 </head>
 <body>
@@ -365,13 +372,14 @@
                 <output id="cc9-year-value" for="cc9-year">2026</output>
             </div>
 
-            <div class="map-key" aria-label="Annual change in rent (%)">
+            <div class="map-key" role="group" aria-label="Annual change in rent">
                 <strong>Annual change in rent (%)</strong>
-                <span><i aria-hidden="true" style="--swatch:#a38bc0"></i>Rents fell (below 0%)</span>
-                <span><i aria-hidden="true" style="--swatch:#d0ebe3"></i>0 to under 3%</span>
-                <span><i aria-hidden="true" style="--swatch:#78bdad"></i>3 to under 6%</span>
-                <span><i aria-hidden="true" style="--swatch:#328d7e"></i>6 to under 9%</span>
-                <span><i aria-hidden="true" style="--swatch:#075649"></i>9% or more</span>
+                <div class="cc9-rent-scale">
+                    <div class="cc9-rent-gradient" aria-hidden="true" style="--fall:#2166ac;--zero:#ffffff;--rise:#b2182b"></div>
+                    <div class="cc9-rent-ticks">
+                        <span>−30%</span><span>0%</span><span>+30%</span>
+                    </div>
+                </div>
                 <span><i class="cc9-no-estimate" aria-hidden="true" style="--swatch:#efefef"></i>No estimate</span>
             </div>
 
@@ -383,7 +391,7 @@
         <div class="cc9-london-card" aria-labelledby="cc9-levels-title">
             <h3 id="cc9-levels-title">How much more does an extra bedroom cost?</h3>
             <p class="subtitle">Average private rents by home size, November 2026</p>
-            <p class="instruction">Each dot is one of 32 London boroughs. Higher dots show a bigger rent difference. Choose two home sizes, then use Find a borough to see exact rents.</p>
+            <p class="instruction">Each dot is one of 32 London boroughs. Higher dots show a larger percentage increase in rent. Choose two home sizes, then use Find a borough to see exact rents.</p>
 
             <div class="controls">
                 <label for="cc9-smaller">Bedroom comparison</label>
@@ -404,7 +412,7 @@
 
         <p id="cc9-london-error" role="status" hidden>Unable to load the London rent charts. Please refresh to try again.</p>
     </section>
-    <script src="cc9-london-v3.js" defer></script> 
+    <script src="cc9-london-v4.js" defer></script> 
         <link rel="stylesheet" href="cc10-pollution.css">
     <section class="challenge" id="cc10" aria-labelledby="cc10-title">
         <header class="challenge-header">
