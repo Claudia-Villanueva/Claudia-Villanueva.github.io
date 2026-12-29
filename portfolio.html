@@ -169,7 +169,7 @@
             <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
         </div>
         <div class="plot-group wide">
-            <h3 id="chart2-title">Global temperatures (1880–2025)</h3>
+            <h3 id="chart2-title">Global temperatures</h3>
             <p class="chart-notes">The chart shows long-term global warming. The rise in surface temperatures is especially pronounced from the late 1970s onward.</p>
             <p class="chart-notes cc1-chart-hint">Hover over the chart or tap a year to see both readings.</p>
             <figure id="chart2" aria-labelledby="chart2-title"></figure>
@@ -198,7 +198,7 @@
         <header class="challenge-header">
             <p class="challenge-label">CC3 · Policy debate</p>
             <h2 id="cc3-title">AI training for small firms</h2>
-            <p class="challenge-summary">In <a href="https://digital-strategy.ec.europa.eu/en/factpages/ai-continent-action-plan">April 2025</a>, the European Commission proposed expanding practical AI training to encourage adoption. Should the EU target funding at small firms with 10–49 employees?</p>
+            <p class="challenge-summary">In <a href="https://digital-strategy.ec.europa.eu/en/factpages/ai-continent-action-plan">April 2025</a>, the European Commission proposed expanding practical training to help businesses adopt AI. Should EU funding prioritise small firms with 10–49 employees?</p>
         </header>
         <div class="plot-group">
             <figure id="chart5"></figure>
@@ -208,7 +208,7 @@
             <figure id="chart6"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_E_AIRNUS">Eurostat, reasons businesses did not use AI</a>.</small></p>
         </div>
-                <p class="chart-notes finding">Small firms’ AI use rose, but the gap with large firms widened. Training could build skills, demonstrate practical uses and address privacy and legal risks.</p>
+                <p class="chart-notes finding">Small firms’ AI use rose, but the gap with large firms widened. Training could build skills, show useful applications and clarify privacy and legal obligations.</p>
     </section>
 
     <section class="challenge" id="cc4" aria-labelledby="cc4-title">
@@ -323,7 +323,7 @@
             </div>
 
             <div class="cc7-notes">
-                      <p style="font-size: 1rem;"><strong>How distance was measured.</strong> The Office for National Statistics uses information on where people live to estimate a central point for each neighbourhood (its population-weighted centroid). The map measures the straight-line distance from that point to the nearest public library. The walk may be longer if it involves reaching a bridge or railway crossing. For neighbourhoods near the edge of Greater Manchester, the nearest branch may be outside the region.</p>
+                      <p style="font-size: 1rem;"><strong>How distance was measured.</strong> The map measures the straight-line distance from each neighbourhood’s population-weighted centre to the nearest public library. The Office for National Statistics calculates this centre based on where people live, so it can be away from the middle of the area shown on the map. The walk may be longer if it involves reaching a bridge or railway crossing. Near the edge of Greater Manchester, the map includes libraries outside the region when they are closer.</p>
                 <p>Sources: <a href="https://blog.librarydata.uk/basic-libraries-cleaning/">Arts Council England via Libraries Hacked</a> (library locations), <a href="https://github.com/jhellingsdata/map-data">ONS via the course repository</a> (boundaries), <a href="https://www.data.gov.uk/dataset/fd25915d-e22e-4de5-b868-a7c69d20c2de/2021-lower-layer-super-output-area-population-weighted-centroid">ONS</a> (neighbourhood reference points). Two branch locations estimated from postcodes. Contains OS and Royal Mail data © 2024. ONS data licensed under the Open Government Licence v3.0.</p>
             </div>
         </div>
@@ -576,7 +576,7 @@
         Object.assign(tooltip.style, {
             position: 'absolute',
             zIndex: '1',
-            top: '1rem',
+            top: '2.6rem',
             left: '3.25rem',
             pointerEvents: 'none',
             background: 'white',
@@ -607,6 +607,7 @@
             },
             width: 'container',
             height: phone ? 245 : 340,
+            title: { text: '1880–2025', anchor: 'start', fontSize: 15, fontWeight: 'normal', color: '#4a5753', offset: 12 },
             transform: [{ filter: 'datum.Year >= 1880 && datum.Year <= 2025' }],
             layer: [
                 {
@@ -683,7 +684,7 @@
 
             return vegaEmbed('#chart7', spec, { renderer: 'svg' });
         });
-    vegaEmbed('#chart8', 'cc4-budget-treemap.json', { actions: false, renderer: 'svg' });
+    vegaEmbed('#chart8', 'cc4-budget-treemap-palette.json', { actions: false, renderer: 'svg' });
     async function drawElectricityMix() {
         const response = await fetch('cc5-live-mix-grouped.json');
         if (!response.ok) throw new Error(`Electricity mix chart: HTTP ${response.status}`);
@@ -700,7 +701,15 @@
     }
 
     drawElectricityMix().catch(error => console.error(error));
-    vegaEmbed('#chart10', 'cc5-wind-history-crossover.json');
+    fetch('cc5-wind-history-2020-2025.json')
+        .then(response => response.json())
+        .then(spec => {
+            if (matchMedia('(max-width: 600px)').matches) {
+                spec.title.text = ["UK offshore wind generated more", "electricity than onshore wind", "every year from 2020 to 2025"];
+                spec.title.fontSize = 16;
+            }
+            return vegaEmbed('#chart10', spec);
+        });
 
     async function drawLibraryMap(id, specURL, configure) {
         const figure = document.getElementById(id);
