@@ -334,15 +334,14 @@
                 <h2 id="cc8-title">The price of a full English breakfast</h2>
             </header>
             <div class="plot-group wide">
-                <p class="chart-notes">The charts use the median menu price for a full English breakfast at each venue in a given year. The dataset covered different venues in different years.</p>
+                <p class="chart-notes">I calculated annual venue medians. In the first chart, shading shows the middle half of venue prices (25th–75th percentiles). The overall median rose 62%, from £6.75 in 2017 to £10.95 in 2025. London led among areas with 30 or more venues. The venues sampled varied by year.</p>
                 <figure id="chart13"></figure>
-                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, menu prices</a>.</p>
             </div>
             <div class="plot-group wide">
                 <figure id="chart14"></figure>
-                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
+                <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, menu prices</a>.</p>
             </div>
-                         <p class="chart-notes finding">The overall median rose 62%, from £6.75 in 2017 to £10.95 in 2025. London led among areas with at least 30 venues.</p>
         </section>
         <script>
             vegaEmbed('#chart13', 'cc8-breakfast-over-time.json');
@@ -453,8 +452,10 @@
             <img class="cc10-chart" src="cc10-no2-cluster-map.png" alt="Map of eight monitoring stations. Five blue circles mark Group 1 and three red diamonds mark Group 2, including Marylebone Road and Bloomsbury." loading="lazy" width="1386" height="858">
             <h4>Typical hourly profiles by cluster</h4>
             <p class="cc10-note">Median of station profiles within each cluster</p>
-            <img class="cc10-chart" src="cc10-no2-cluster-profiles.png" alt="Weekday and weekend hourly NO₂ profiles for the two clusters. Group 2 (red dashed line) has higher typical NO₂ than Group 1 (solid blue line)." loading="lazy" width="1567" height="577">
-            <p class="cc10-result"><strong>Finding.</strong> Five stations had lower typical NO₂ levels and three had higher levels. Marylebone Road and Bloomsbury were both in the higher group.</p>
+            <figure style="margin: 0">
+                <img class="cc10-chart" src="cc10-no2-cluster-profiles.png" alt="Weekday and weekend hourly NO₂ profiles for the two clusters. Group 2 (red dashed line) has higher typical NO₂ than Group 1 (solid blue line)." loading="lazy" width="1567" height="577">
+                <figcaption class="cc10-result">Five stations had lower typical NO₂ levels and three had higher levels. Marylebone Road and Bloomsbury were both in the higher group.</figcaption>
+            </figure>
             <p>The groups were less stable in the second half of 2025. They describe a pattern among the eight stations included in the analysis.</p>
             <h4>Weekday and weekend mornings</h4>
             <p class="cc10-note">07:00–10:00 GMT · weekday minus weekend NO₂ · median station difference by site type</p>
@@ -465,6 +466,7 @@
                     <tr><th scope="row">Urban background</th><td>4</td><td>+4.2 µg/m³</td></tr>
                 </tbody>
             </table>
+            <p>The larger median weekday–weekend morning NO₂ gap supports the hypothesis (11.0 µg/m³ across three roadside stations versus 4.2 µg/m³ across four background stations).</p>
             <details>
                 <summary>Clustering and coverage</summary>
                 <ul>
