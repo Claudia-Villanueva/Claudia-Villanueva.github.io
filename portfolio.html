@@ -69,7 +69,7 @@
         .chart-source { margin: 0.55rem 0 0; color: #4a5753; font-size: 0.875rem; }
         .chart-source small { font-size: inherit; }
             .chart-notes { overflow-wrap: anywhere; }
-     #cc1 .chart-notes + .plot-group,
+        #cc1 .cc1-chart-hint { margin-bottom: .55rem; font-size: .85rem; }
      #cc2 .chart-notes + .plot-group {
          margin-top: 2rem;
      }
@@ -153,17 +153,19 @@
             <p class="challenge-summary">Two published charts on UK work absences during COVID-19 and changes in global surface temperature.</p>
         </header>
         <div class="plot-group">
-            <figure id="chart1"></figure>
+            <h3 id="chart1-title">Work absences</h3>
+            <p class="chart-notes">The first UK lockdown was announced on 23 March 2020. By mid-April, about 25% of workers were absent from their jobs, compared with about 7% in the same week on average from 2015 to 2019.</p>
+            <figure id="chart1" aria-labelledby="chart1-title"></figure>
             <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
         </div>
-               <p class="chart-notes">The first UK lockdown was announced on 23 March 2020. By mid-April, about 25% of workers were absent from their jobs, compared with about 7% in the same week on average from 2015 to 2019.</p>
         <div class="plot-group wide">
-            <h3 id="chart2-title">2024 was the hottest year since 1880, 1.28°C above the 1951–1980 average</h3>
+            <h3 id="chart2-title">Global temperatures (1880–2025)</h3>
+            <p class="chart-notes">The chart shows long-term global warming. The rise in surface temperatures is especially pronounced from the late 1970s onward.</p>
+            <p class="chart-notes cc1-chart-hint">Hover over the chart or tap a year to see both readings.</p>
             <figure id="chart2" aria-labelledby="chart2-title"></figure>
             <p class="chart-source"><small>Data source: <a href="https://data.giss.nasa.gov/gistemp/">NASA GISS Surface Temperature Analysis (GISTEMP v4)</a>.<br>Chart published by <a href="https://datahub.io/core/global-temp-anomalies#view-graph">DataHub (original chart)</a>.</small></p>
         </div>
-          <p class="chart-notes">The chart shows long-term global warming. The rise in surface temperatures is especially pronounced from the late 1970s onward.</p>
-  </section>
+    </section>
     <section class="challenge" id="cc2" aria-labelledby="cc2-title">
         <header class="challenge-header">
             <p class="challenge-label">CC2 · Building charts</p>
@@ -536,14 +538,8 @@
         });
         figure.append(plot, tooltip);
 
-        const hint = document.createElement('p');
-        hint.className = 'chart-notes';
-        hint.style.margin = '.55rem 0 0';
-        hint.style.fontSize = '.85rem';
-        hint.textContent = 'Hover over the chart or tap a year to see both readings.';
-        figure.after(hint);
         const phone = matchMedia('(max-width: 600px)').matches;
-        const yearScale = { domain: [1879.5, 2026], nice: false, zero: false };
+        const yearScale = { domain: [1879.5, 2025.5], nice: false, zero: false };
         const temperatureScale = { domain: [-0.8, 1.6], nice: false };
         const yearAxis = {
             title: null,
@@ -560,6 +556,7 @@
             },
             width: 'container',
             height: phone ? 245 : 340,
+            transform: [{ filter: 'datum.Year >= 1880 && datum.Year <= 2025' }],
             layer: [
                 {
                     transform: [
@@ -569,7 +566,7 @@
                     mark: { type: 'line', strokeWidth: 1.8 },
                     encoding: {
                         x: { field: 'Year', type: 'quantitative', scale: yearScale, axis: yearAxis },
-                        y: { field: 'Anomaly', type: 'quantitative', scale: temperatureScale, axis: { title: '°C relative to 1951–1980' } },
+                        y: { field: 'Anomaly', type: 'quantitative', scale: temperatureScale, axis: { title: '°C relative to the 1951–1980 average' } },
                         color: {
                             field: 'Measure',
                             type: 'nominal',
@@ -655,7 +652,6 @@
             sizeMap();
             new ResizeObserver(sizeMap).observe(figure);
         } catch (error) {
-            figure.textContent = 'This map could not be loaded.';
             console.error(error);
         }
     }
