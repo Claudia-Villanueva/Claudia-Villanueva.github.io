@@ -127,6 +127,9 @@
             border: 1px solid #738180;
         }
         #cc9 .cc9-rent-ticks { display: flex; justify-content: space-between; }
+        #cc10 table { border-collapse: collapse; width: 100%; max-width: 32rem; margin: 0 0 1rem; font-size: 0.9rem; }
+        #cc10 :is(th, td) { padding: 0.4rem 0.65rem; text-align: left; border-bottom: 1px solid #dae2dc; }
+        #cc10 table td { font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body>
@@ -417,16 +420,16 @@
     <section class="challenge" id="cc10" aria-labelledby="cc10-title">
         <header class="challenge-header">
             <p class="challenge-label">CC10 · Advanced analytics and machine learning</p>
-            <h2 id="cc10-title">When is London’s air more polluted?</h2>
-                     <p class="challenge-summary">These charts compare nitrogen dioxide (NO₂) readings from four air quality monitoring stations in London. The heat maps show when readings are usually higher, and the line chart shows how the gap between locations changed from 2018 to 2026.</p>
+            <h2 id="cc10-title">When and where are London’s NO₂ levels higher?</h2>
+                     <p class="challenge-summary">The heat maps show how nitrogen dioxide (NO₂) levels vary by day and hour. The line chart tracks how the gap between stations changed from 2018 to 2026. The final map groups stations with similar patterns in their 2025 readings.</p>
         </header>
 
-               <p class="cc10-context"><strong>Why these four locations?</strong> Marylebone Road shows pollution levels right beside a busy road in central London. The Bloomsbury monitoring station is in a garden. Hillingdon and Bexley extend the comparison to residential settings in west and southeast London.</p>
+               <p class="cc10-context"><strong>Why these four locations?</strong> The <a href="https://uk-air.defra.gov.uk/networks/site-info?site_id=MY1">Marylebone Road monitor</a> records NO₂ beside a busy road. About 2 km away, the <a href="https://uk-air.defra.gov.uk/networks/site-info?site_id=CLL2">Bloomsbury monitor</a> records it in a garden. Comparing the two shows how NO₂ levels can vary over a short distance in central London. Hillingdon and Bexley provide readings from residential areas in west and southeast London.</p>
 
         <div class="cc10-card" aria-labelledby="cc10-heat-title">
             <h3 id="cc10-heat-title">When are readings usually higher?</h3>
-            <p class="cc10-note">Median nitrogen dioxide levels by day and hour, January–November 2026</p>
-            <p>Choose Bloomsbury, Hillingdon or Bexley to compare with Marylebone Road. Each square shows the median reading for that day of the week and hour. Darker shades show higher readings.</p>
+            <p class="cc10-note">Median NO₂ levels by day and hour, January–November 2026</p>
+            <p>Choose Bloomsbury, Hillingdon or Bexley to compare with Marylebone Road. Each square shows the median NO₂ reading for that day of the week and hour. Darker squares show higher readings.</p>
             <div class="cc10-controls">
                 <label for="cc10-comparison">Compare Marylebone Road with</label>
                 <select id="cc10-comparison" aria-describedby="cc10-menu-note">
@@ -437,24 +440,65 @@
                 <span class="cc10-note" id="cc10-menu-note">Updates both charts</span>
             </div>
             <img class="cc10-chart" id="cc10-heat" alt="" width="920" height="275">
-            <p class="cc10-note">Both heat maps use the same colour scale and the 7,126 hours when all four locations had readings. Times are in GMT.</p>
-                        <p class="cc10-source"><strong>Data source</strong> · <a href="https://uk-air.defra.gov.uk/data/">Defra UK-AIR</a> hourly readings and monthly summaries. Some 2026 readings are provisional.</p>
+            <p class="cc10-note">Both heat maps use the same colour scale and the same 7,126 hours when all four stations had readings. Times are in GMT.</p>
+                        <p class="cc10-source"><strong>Data source</strong> · <a href="https://uk-air.defra.gov.uk/data/">Defra UK-AIR</a> hourly readings. Some 2026 readings are provisional.</p>
         </div>
 
         <div class="cc10-card" aria-labelledby="cc10-trend-title">
-            <h3 id="cc10-trend-title">Did the pollution gap narrow between 2018 and 2026?</h3>
+            <h3 id="cc10-trend-title">Did the gap narrow between 2018 and 2026?</h3>
             <p class="cc10-note" id="cc10-pair" aria-live="polite"></p>
-                       <p>The green line shows estimated average nitrogen dioxide levels at Marylebone Road. The purple line shows the same measure at the location you select. The gap is the difference between the two locations in a given year.</p>
-            <p><strong>Hypothesis.</strong> The difference in average nitrogen dioxide between Marylebone Road and each comparison location was smaller in 2026 than in 2018.</p>
+                       <p>The green line shows the estimated average NO₂ level at Marylebone Road. The purple line shows the average at the selected station. The estimates account for differences between months and use the 80 months when all four stations had at least 75% of their hourly readings.</p>
+            <div class="cc10-controls">
+                <label for="cc10-trend-comparison">Compare Marylebone Road with</label>
+                <select id="cc10-trend-comparison" aria-describedby="cc10-trend-menu-note">
+                    <option>Bloomsbury</option>
+                    <option>Hillingdon</option>
+                    <option>Bexley</option>
+                </select>
+                <span class="cc10-note" id="cc10-trend-menu-note">Changing the station here also updates the heat maps.</span>
+            </div>
             <img class="cc10-chart" id="cc10-trend" alt="" width="920" height="335">
             <p class="cc10-result" id="cc10-result" aria-live="polite"></p>
-                      <p class="cc10-note">The ridge regression model accounts for differences between months so it can compare January–November averages across years. It uses 80 months when all four locations had at least 75% of their hourly readings available.</p>
-                      <p><strong>Finding.</strong> The estimated gap narrowed in all three comparisons. For example, it fell from 48 to 8 µg/m³ between Marylebone Road and Bloomsbury.</p>
+                      <p><strong>Finding.</strong> The estimated gap narrowed in all three comparisons. Between Marylebone Road and Bloomsbury, it fell from 48 µg/m³ in 2018 to 8 µg/m³ in 2026.</p>
             <p class="cc10-source"><strong>Data source</strong> · <a href="https://uk-air.defra.gov.uk/data/">Defra UK-AIR</a> hourly readings and monthly summaries. Some 2026 readings are provisional.</p>
             <p><a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc10-pollution-analysis.ipynb">Open the analysis notebook in Google Colab</a></p>
         </div>
       
-    <script src="cc10-pollution.js" defer></script>
+        <div class="cc10-card" aria-labelledby="cc10-clusters-title">
+            <h3 id="cc10-clusters-title">Which stations had similar NO₂ patterns in 2025?</h3>
+            <p class="cc10-note">Defra AURN · 2025 · 8 of 13 candidate stations with sufficient ratified data</p>
+            <p><strong>Hypothesis.</strong> Roadside stations will show a bigger difference between weekday and weekend morning NO₂ levels than background stations because of weekday commuter traffic.</p>
+            <p><strong>How the stations were grouped.</strong> Eight of the 13 London monitoring stations reviewed in Defra’s Automatic Urban and Rural Network (AURN) had enough hourly NO₂ readings in 2025 to be included. K-means clustering grouped stations with similar NO₂ patterns. Each dot marks a station, and its colour shows which group it belongs to.</p>
+            <h4>Station clusters</h4>
+            <img class="cc10-chart" src="cc10-no2-cluster-map.png" alt="Map of eight monitoring stations. Five stations are in Group 1 and three are in Group 2, including Marylebone Road and Bloomsbury." loading="lazy" width="1386" height="858">
+            <h4>Typical hourly profiles by cluster</h4>
+            <p class="cc10-note">Median of station profiles within each cluster</p>
+            <img class="cc10-chart" src="cc10-no2-cluster-profiles.png" alt="Weekday and weekend hourly NO₂ profiles for the two clusters. Group 2 has higher typical NO₂ than Group 1." loading="lazy" width="1567" height="577">
+            <p class="cc10-result"><strong>Finding.</strong> Five stations had lower typical NO₂ levels and three had higher levels. Marylebone Road and Bloomsbury were both in the higher group.</p>
+            <p>The groups were less stable in the second half of 2025. They describe a pattern among the eight stations included in the analysis.</p>
+            <h4>Weekday and weekend mornings</h4>
+            <p class="cc10-note">07:00–10:00 GMT · weekday minus weekend NO₂ · median station difference by site type</p>
+            <table>
+                <thead><tr><th scope="col">Site type</th><th scope="col">Stations</th><th scope="col">Median difference</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Roadside</th><td>3</td><td>+11.0 µg/m³</td></tr>
+                    <tr><th scope="row">Urban background</th><td>4</td><td>+4.2 µg/m³</td></tr>
+                </tbody>
+            </table>
+            <details>
+                <summary>Clustering and coverage</summary>
+                <ul>
+                    <li>Features per station · 24 weekday and 24 weekend hourly medians (GMT), standardised across stations</li>
+                    <li>Coverage · at least 75% annually, in each quarter, and in each weekday or weekend hour</li>
+                    <li>scikit-learn k-means · two groups · silhouette score 0.42</li>
+                    <li>Half-year checks · adjusted Rand index 1.00 for January–June and 0.49 for July–December, versus the full-year grouping</li>
+                </ul>
+            </details>
+            <p class="cc10-source"><strong>Data</strong> · <a href="https://uk-air.defra.gov.uk/networks/network-info?view=aurn">Defra UK-AIR AURN</a> · <a href="https://data.london.gov.uk/dataset/london-boroughs-e55pw">Greater London Authority / Ordnance Survey borough boundaries</a> (Open Government Licence v3.0)</p>
+            <p><a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc10-no2-clustering.ipynb">Open the clustering notebook in Google Colab</a></p>
+        </div>
+    </section>
+    <script src="cc10-pollution-v2.js" defer></script>
 
 </main>
 
