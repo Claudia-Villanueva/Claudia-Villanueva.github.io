@@ -224,7 +224,7 @@
         <h3 class="chart-role" id="cc4-improved-title">Improved chart · UK public spending by category</h3>
         <div class="plot-group wide">
             <p class="chart-notes">Budget 2025 forecast for 2026–27 · £1,416 billion total</p>
-            <p class="chart-notes finding">I replaced the pie with a treemap. Rectangle area shows each category’s spending share, and the labels give both the percentage and amount in pounds.</p>
+            <p class="chart-notes">I replaced the pie with a treemap. Rectangle area shows each category’s spending share, and the labels give both the percentage and amount in pounds.</p>
             <figure id="chart8" aria-labelledby="cc4-improved-title"></figure>
             <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
         </div>
@@ -238,29 +238,29 @@
         </header>
         <h3 class="chart-role">Live API chart</h3>
         <div class="plot-group wide">
-            <figure id="chart9" aria-describedby="cc5-mix-note"></figure>
-            <p class="chart-source" id="cc5-mix-note">The chart leaves out sources with a 0% share and groups sources with a positive share below 1% under <strong>Other</strong>.</p>
+            <figure id="chart9"></figure>
+            <p class="chart-source" id="cc5-mix-note" hidden>The chart leaves out sources with a 0% share and groups sources with a positive share below 1% under <strong>Other</strong>.</p>
             <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">National Energy System Operator (NESO), Carbon Intensity API</a>.</small></p>
         </div>
         <div class="chart-notes">
-            <p><strong>Base URL</strong> — <code>https://api.carbonintensity.org.uk</code></p>
-            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation"><code>https://api.carbonintensity.org.uk/generation</code></a></p>
-            <p><strong>Request</strong> — The <code>/generation</code> endpoint returns the latest available 30-minute snapshot of Great Britain’s electricity mix. The request needs no API key or extra parameters.</p>
+            <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
+            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation">https://api.carbonintensity.org.uk/generation</a></p>
+            <p><strong>Request</strong> — The /generation endpoint returns the latest available 30-minute snapshot of Great Britain’s electricity mix. The request needs no API key or extra parameters.</p>
             <p><strong>Response</strong> — The National Energy System Operator (NESO) returns the data in JSON. Each 30-minute record contains the start and end times in UTC and a list of electricity sources with their percentage shares. The chart code turns that list into a table with one row per source and its share.</p>
         </div>
         <h3 class="chart-role">Chart from scraped data</h3>
         <div class="plot-group wide">
+            <p class="chart-notes">I scraped Wikipedia’s UK wind power table, removed citation markers and reshaped the data to compare annual onshore and offshore generation in terawatt-hours.</p>
             <figure id="chart10"></figure>
             <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, <em>Wind power in the United Kingdom</em></a> · <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a></small></p>
         </div>
-        <p class="chart-notes finding">I scraped Wikipedia’s UK wind power table, removed citation markers and reshaped the data to compare annual onshore and offshore generation in terawatt-hours.</p>
     </section>
 
     <section class="challenge" id="cc6" aria-labelledby="cc6-title">
         <header class="challenge-header">
             <p class="challenge-label">CC6 · UK devolution dashboard</p>
             <h2 id="cc6-title">Working life in Wales</h2>
-            <p class="challenge-summary">How have employment, unemployment and economic inactivity changed for women and men since&nbsp;2000?</p>
+            <p class="challenge-summary">How have employment, unemployment and economic inactivity changed for women and men since&nbsp;1992?</p>
         </header>
         <a class="dashboard-link" href="DevolutionDashboard.html">Explore the Wales dashboard →</a>
     </section>
@@ -324,6 +324,7 @@
                 <h2 id="cc8-title">The price of a full English breakfast</h2>
             </header>
             <div class="plot-group wide">
+                <p class="chart-notes">The charts use the median menu price for a full English breakfast at each venue in a given year. The dataset covered different venues in different years.</p>
                 <figure id="chart13"></figure>
                 <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
             </div>
@@ -331,7 +332,7 @@
                 <figure id="chart14"></figure>
                 <p class="chart-source">Data source: <a href="https://github.com/jhellingsdata/LSE-PP434/blob/main/weeks/week08/data/menu_iconic_items.parquet">LSE Growth Lab, AutoCPI menu prices</a>.</p>
             </div>
-                         <p class="chart-notes finding">The charts use the median menu price for a full English breakfast at each venue in a given year. The overall median rose 62%, from £6.75 in 2017 to £10.95 in 2025. London led among areas with at least 30 venues. The dataset covered different venues in different years.</p>
+                         <p class="chart-notes finding">The overall median rose 62%, from £6.75 in 2017 to £10.95 in 2025. London led among areas with at least 30 venues.</p>
         </section>
         <script>
             vegaEmbed('#chart13', 'cc8-breakfast-over-time.json');
@@ -631,7 +632,22 @@
             return vegaEmbed('#chart7', spec, { renderer: 'svg' });
         });
     vegaEmbed('#chart8', 'cc4-budget-treemap.json', { actions: false, renderer: 'svg' });
-    vegaEmbed('#chart9', 'cc5-live-mix-grouped.json');
+    async function drawElectricityMix() {
+        const response = await fetch('cc5-live-mix-grouped.json');
+        if (!response.ok) throw new Error(`Electricity mix chart: HTTP ${response.status}`);
+        const spec = await response.json();
+        spec.data.name = 'electricityMix';
+        const figure = document.getElementById('chart9');
+        const { view } = await vegaEmbed(figure, spec);
+        const showsOther = view.data('electricityMix').some(row => row.fuel === 'Other');
+        if (showsOther) {
+            const note = document.getElementById('cc5-mix-note');
+            note.hidden = false;
+            figure.setAttribute('aria-describedby', note.id);
+        }
+    }
+
+    drawElectricityMix().catch(error => console.error(error));
     vegaEmbed('#chart10', 'cc5-wind-history-crossover.json');
 
     async function drawLibraryMap(id, specURL, configure) {

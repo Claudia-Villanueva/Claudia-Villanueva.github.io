@@ -47,11 +47,12 @@
 </head>
 <body>
   <main>
-    <nav aria-label="Portfolio"><a href="index.html#cc6">← Back to portfolio</a></nav>
+    <nav aria-label="Portfolio"><a href="portfolio.html#cc6">← Back to portfolio</a></nav>
     <header class="intro">
       <p class="course">CC6 · UK devolution dashboard</p>
       <h1>Working life in Wales</h1>
-      <p class="description">How has the employment gap between women and men changed since 2000?</p>
+      <p class="description">How has the employment gap between women and men changed since 1992?</p>
+      <p class="period-note">Dashed line · <a href="https://senedd.wales/how-we-work/history-of-devolution/">Welsh devolution</a> (July 1999)</p>
       <p class="period-note">The highlighted dots mark July–September 2000 and the same quarter in 2026.</p>
     </header>
 
@@ -104,8 +105,8 @@
     const charts = [
       { code: 'LF4E', group: 'Women', metric: 'Employment', topic: employment, target: 'employment-charts', limits: [55, 85], ticks: [55, 65, 75, 85] },
       { code: 'YCLM', group: 'Men', metric: 'Employment', topic: employment, target: 'employment-charts', limits: [55, 85], ticks: [55, 65, 75, 85] },
-      { code: 'YCPM', group: 'Women', metric: 'Unemployment', topic: unemployment, target: 'unemployment-charts', limits: [0, 12], ticks: [0, 4, 8, 12] },
-      { code: 'YCOM', group: 'Men', metric: 'Unemployment', topic: unemployment, target: 'unemployment-charts', limits: [0, 12], ticks: [0, 4, 8, 12] },
+      { code: 'YCPM', group: 'Women', metric: 'Unemployment', topic: unemployment, target: 'unemployment-charts', limits: [0, 16], ticks: [0, 4, 8, 12, 16] },
+      { code: 'YCOM', group: 'Men', metric: 'Unemployment', topic: unemployment, target: 'unemployment-charts', limits: [0, 16], ticks: [0, 4, 8, 12, 16] },
       { code: 'LF5V', group: 'Women', metric: 'Economic inactivity', topic: inactivity, target: 'inactivity-charts', limits: [10, 40], ticks: [10, 20, 30, 40] },
       { code: 'LWEJ', group: 'Men', metric: 'Economic inactivity', topic: inactivity, target: 'inactivity-charts', limits: [10, 40], ticks: [10, 20, 30, 40] }
     ];
@@ -113,28 +114,37 @@
     function seriesSpec(chart) {
       return {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
-        description: `${chart.metric} rate for ${chart.group.toLowerCase()} in Wales, quarterly from 2000 to 2026`,
+        description: `${chart.metric} rate for ${chart.group.toLowerCase()} in Wales, quarterly from 1992 to 2026. The dashed line marks Welsh devolution in July 1999.`,
         width: 'container',
         height: 155,
         data: { name: 'onsQuarters', url: `cc6-${chart.code.toLowerCase()}.json`, format: { type: 'json', property: 'quarters' } },
         transform: [
-          { filter: "toNumber(datum.year) >= 2000 && toNumber(datum.year) <= 2026 && datum.value != null && datum.value !== ''" },
+          { filter: "toNumber(datum.year) >= 1992 && toNumber(datum.year) <= 2026 && datum.value != null && datum.value !== ''" },
           { calculate: "toNumber(datum.year) + (toNumber(substring(datum.quarter, 1)) - 1) / 4", as: 'yearQuarter' },
           { calculate: 'toNumber(datum.value)', as: 'rate' }
         ],
-        encoding: {
-          x: { field: 'yearQuarter', type: 'quantitative', scale: { domain: [2000, 2027], nice: false }, axis: { title: null, values: [2000, 2005, 2010, 2015, 2020, 2025], format: 'd', grid: false, tickSize: 3 } },
-          y: { field: 'rate', type: 'quantitative', scale: { domain: chart.limits, nice: false, zero: false }, axis: { title: null, values: chart.ticks, labelExpr: "datum.value + '%'", gridColor: '#e5ebe6', domain: false, ticks: false } },
-          tooltip: [
-            { field: 'date', type: 'nominal', title: 'Quarter' },
-            { field: 'rate', type: 'quantitative', title: 'Rate (%)', format: '.1f' }
-          ]
-        },
         layer: [
-          { mark: { type: 'line', color: '#14796a', strokeWidth: 2.35, point: { size: 28, opacity: 0.6 } } },
           {
-            transform: [{ filter: { field: 'date', oneOf: comparisonPeriods.map(period => period.date) } }],
-            mark: { type: 'point', filled: true, color: '#146457', stroke: '#ffffff', strokeWidth: 1.5, size: 115, opacity: 1 }
+            data: { values: [{}] },
+            mark: { type: 'rule', color: '#566871', strokeDash: [4, 3], strokeWidth: 1.4 },
+            encoding: { x: { datum: 1999.5, type: 'quantitative' } }
+          },
+          {
+            encoding: {
+              x: { field: 'yearQuarter', type: 'quantitative', scale: { domain: [1992, 2027], nice: false }, axis: { title: null, values: [1992, 2000, 2010, 2020, 2026], format: 'd', grid: false, tickSize: 3 } },
+              y: { field: 'rate', type: 'quantitative', scale: { domain: chart.limits, nice: false, zero: false }, axis: { title: null, values: chart.ticks, labelExpr: "datum.value + '%'", gridColor: '#e5ebe6', domain: false, ticks: false } },
+              tooltip: [
+                { field: 'date', type: 'nominal', title: 'Quarter' },
+                { field: 'rate', type: 'quantitative', title: 'Rate (%)', format: '.1f' }
+              ]
+            },
+            layer: [
+              { mark: { type: 'line', color: '#14796a', strokeWidth: 2.35, point: { size: 28, opacity: 0.6 } } },
+              {
+                transform: [{ filter: { field: 'date', oneOf: comparisonPeriods.map(period => period.date) } }],
+                mark: { type: 'point', filled: true, color: '#146457', stroke: '#ffffff', strokeWidth: 1.5, size: 115, opacity: 1 }
+              }
+            ]
           }
         ],
         config: { font: 'Arial', view: { stroke: null }, axis: { labelFontSize: 12, labelColor: '#4a5753' } }
