@@ -234,25 +234,26 @@
         <header class="challenge-header">
             <p class="challenge-label">CC5 · API and scraper</p>
             <h2 id="cc5-title">Wind power in Britain</h2>
-            <p class="challenge-summary">A live snapshot of Great Britain’s electricity mix and annual UK wind generation since 2009.</p>
+            <p class="challenge-summary">A live snapshot of Great Britain’s electricity mix and a look at how UK wind generation has changed since 2009.</p>
         </header>
         <h3 class="chart-role">Live API chart</h3>
         <div class="plot-group wide">
-            <figure id="chart9"></figure>
-            <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">NESO Carbon Intensity API</a>.</small></p>
+            <figure id="chart9" aria-describedby="cc5-mix-note"></figure>
+            <p class="chart-source" id="cc5-mix-note">The chart leaves out sources with a 0% share and groups sources with a positive share below 1% under <strong>Other</strong>.</p>
+            <p class="chart-source"><small>Data source: <a href="https://carbon-intensity.github.io/api-definitions/">National Energy System Operator (NESO), Carbon Intensity API</a>.</small></p>
         </div>
         <div class="chart-notes">
-            <p><strong>Base URL</strong> — https://api.carbonintensity.org.uk</p>
-            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation" style="overflow-wrap: anywhere;">https://api.carbonintensity.org.uk/generation</a></p>
-            <p><strong>Request</strong> — The full URL gives the latest available 30-minute snapshot of Great Britain’s electricity mix. No API key or extra settings are needed.</p>
-            <p><strong>Response</strong> — NESO sends the data in a format called nested JSON. Each record gives the start and end times in UTC and groups several electricity sources together with their percentage shares. The chart reorganises the data into a table. Each row shows one electricity source and its percentage share.</p>
+            <p><strong>Base URL</strong> — <code>https://api.carbonintensity.org.uk</code></p>
+            <p><strong>Full URL</strong> — <a href="https://api.carbonintensity.org.uk/generation"><code>https://api.carbonintensity.org.uk/generation</code></a></p>
+            <p><strong>Request</strong> — The <code>/generation</code> endpoint returns the latest available 30-minute snapshot of Great Britain’s electricity mix. The request needs no API key or extra parameters.</p>
+            <p><strong>Response</strong> — The National Energy System Operator (NESO) returns the data in JSON. Each 30-minute record contains the start and end times in UTC and a list of electricity sources with their percentage shares. The chart code turns that list into a table with one row per source and its share.</p>
         </div>
         <h3 class="chart-role">Chart from scraped data</h3>
         <div class="plot-group wide">
             <figure id="chart10"></figure>
-            <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, Wind power in the United Kingdom</a>. <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a>.</small></p>
+            <p class="chart-source"><small>Data source: <a href="https://en.wikipedia.org/wiki/Wind_power_in_the_United_Kingdom">Wikipedia, <em>Wind power in the United Kingdom</em></a> · <a href="https://colab.research.google.com/github/Claudia-Villanueva/Claudia-Villanueva.github.io/blob/main/cc5-wind-scraper.ipynb">Open the scraper notebook in Google Colab</a></small></p>
         </div>
-              <p class="chart-notes finding">I scraped Wikipedia’s UK wind data, removed citation markers, and reshaped the table to compare annual onshore and offshore generation in terawatt-hours (TWh).</p>
+        <p class="chart-notes finding">I scraped Wikipedia’s UK wind power table, removed citation markers and reshaped the data to compare annual onshore and offshore generation in terawatt-hours.</p>
     </section>
 
     <section class="challenge" id="cc6" aria-labelledby="cc6-title">
@@ -609,7 +610,7 @@
 
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
-    drawPortfolioChart('#chart4', 'cc2-ai-purpose-bars.json');
+    drawPortfolioChart('#chart4', 'cc2-ai-purpose-bars-taller.json');
     drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2', 'The AI-use gap between small and large firms widened');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
 
@@ -630,8 +631,8 @@
             return vegaEmbed('#chart7', spec, { renderer: 'svg' });
         });
     vegaEmbed('#chart8', 'cc4-budget-treemap.json', { actions: false, renderer: 'svg' });
-    vegaEmbed('#chart9', 'cc5-live-mix.json');
-    vegaEmbed('#chart10', 'cc5-wind-history.json');
+    vegaEmbed('#chart9', 'cc5-live-mix-grouped.json');
+    vegaEmbed('#chart10', 'cc5-wind-history-crossover.json');
 
     async function drawLibraryMap(id, specURL, configure) {
         const figure = document.getElementById(id);
