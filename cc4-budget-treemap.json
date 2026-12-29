@@ -1,0 +1,516 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#f9f8f4",
+  "width": "container",
+  "height": 365,
+  "params": [
+    {
+      "name": "height",
+      "expr": "width < 625 ? 680 : 365"
+    }
+  ],
+  "padding": 0,
+  "autosize": {
+    "type": "none",
+    "contains": "padding",
+    "resize": true
+  },
+  "data": {
+    "values": [
+      {
+        "category": "Social protection",
+        "amount": 400,
+        "wideLeft": 0.0,
+        "wideRight": 0.4767580452920143,
+        "wideTop": 0,
+        "wideBottom": 0.5925141242937854,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0,
+        "phoneBottom": 0.2824858757062147,
+        "colour": "#235c51",
+        "ink": "#ffffff",
+        "wideLabel": "Social protection",
+        "labelSize": 15,
+        "amountSize": 12
+      },
+      {
+        "category": "Health",
+        "amount": 294,
+        "wideLeft": 0.4767580452920143,
+        "wideRight": 0.8271752085816448,
+        "wideTop": 0,
+        "wideBottom": 0.5925141242937854,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.2824858757062147,
+        "phoneBottom": 0.4901129943502825,
+        "colour": "#436786",
+        "ink": "#ffffff",
+        "wideLabel": "Health",
+        "labelSize": 15,
+        "amountSize": 12
+      },
+      {
+        "category": "Education",
+        "amount": 145,
+        "wideLeft": 0.8271752085816448,
+        "wideRight": 1.0,
+        "wideTop": 0,
+        "wideBottom": 0.5925141242937854,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.4901129943502825,
+        "phoneBottom": 0.5925141242937854,
+        "colour": "#705575",
+        "ink": "#ffffff",
+        "wideLabel": "Education",
+        "labelSize": 15,
+        "amountSize": 12
+      },
+      {
+        "category": "Debt interest",
+        "amount": 135,
+        "wideLeft": 0.0,
+        "wideRight": 0.45918367346938777,
+        "wideTop": 0.5925141242937854,
+        "wideBottom": 0.8001412429378532,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.5925141242937854,
+        "phoneBottom": 0.6878531073446328,
+        "colour": "#dcc094",
+        "ink": "#122e28",
+        "wideLabel": "Debt interest",
+        "labelSize": 12,
+        "amountSize": 11
+      },
+      {
+        "category": "Defence",
+        "amount": 90,
+        "wideLeft": 0.45918367346938777,
+        "wideRight": 0.7653061224489796,
+        "wideTop": 0.5925141242937854,
+        "wideBottom": 0.8001412429378532,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.6878531073446328,
+        "phoneBottom": 0.7514124293785311,
+        "colour": "#a4c0d1",
+        "ink": "#122e28",
+        "wideLabel": "Defence",
+        "labelSize": 12,
+        "amountSize": 11
+      },
+      {
+        "category": "Transport",
+        "amount": 69,
+        "wideLeft": 0.7653061224489796,
+        "wideRight": 1.0,
+        "wideTop": 0.5925141242937854,
+        "wideBottom": 0.8001412429378532,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.7514124293785311,
+        "phoneBottom": 0.8001412429378532,
+        "colour": "#b5d1bd",
+        "ink": "#122e28",
+        "wideLabel": "Transport",
+        "labelSize": 12,
+        "amountSize": 11
+      },
+      {
+        "category": "Public order and safety",
+        "amount": 62,
+        "wideLeft": 0.0,
+        "wideRight": 0.21908127208480566,
+        "wideTop": 0.8001412429378532,
+        "wideBottom": 1.0,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.8001412429378532,
+        "phoneBottom": 0.8439265536723164,
+        "colour": "#dbbbb1",
+        "ink": "#122e28",
+        "wideLabel": "Public order|and safety",
+        "labelSize": 10.5,
+        "amountSize": 10
+      },
+      {
+        "category": "Other",
+        "amount": 60,
+        "wideLeft": 0.21908127208480566,
+        "wideRight": 0.43109540636042404,
+        "wideTop": 0.8001412429378532,
+        "wideBottom": 1.0,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.8439265536723164,
+        "phoneBottom": 0.8862994350282486,
+        "colour": "#c5d0a8",
+        "ink": "#122e28",
+        "wideLabel": "Other",
+        "labelSize": 10.5,
+        "amountSize": 10
+      },
+      {
+        "category": "Industry, agriculture and employment",
+        "amount": 56,
+        "wideLeft": 0.43109540636042404,
+        "wideRight": 0.6289752650176679,
+        "wideTop": 0.8001412429378532,
+        "wideBottom": 1.0,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.8862994350282486,
+        "phoneBottom": 0.9258474576271186,
+        "colour": "#c8bdd9",
+        "ink": "#122e28",
+        "wideLabel": "Industry, agriculture|and employment",
+        "labelSize": 10.5,
+        "amountSize": 10
+      },
+      {
+        "category": "Personal social services",
+        "amount": 54,
+        "wideLeft": 0.6289752650176679,
+        "wideRight": 0.8197879858657244,
+        "wideTop": 0.8001412429378532,
+        "wideBottom": 1.0,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.9258474576271186,
+        "phoneBottom": 0.9639830508474576,
+        "colour": "#e0d3a1",
+        "ink": "#122e28",
+        "wideLabel": "Personal social|services",
+        "labelSize": 10.5,
+        "amountSize": 10
+      },
+      {
+        "category": "Housing and environment",
+        "amount": 51,
+        "wideLeft": 0.8197879858657244,
+        "wideRight": 1.0,
+        "wideTop": 0.8001412429378532,
+        "wideBottom": 1.0,
+        "phoneLeft": 0.0,
+        "phoneRight": 1.0,
+        "phoneTop": 0.9639830508474576,
+        "phoneBottom": 1.0,
+        "colour": "#aacbd5",
+        "ink": "#122e28",
+        "wideLabel": "Housing and|environment",
+        "labelSize": 10.5,
+        "amountSize": 10
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "width < 625",
+      "as": "phone"
+    },
+    {
+      "calculate": "datum.phone ? datum.phoneLeft : datum.wideLeft",
+      "as": "left"
+    },
+    {
+      "calculate": "datum.phone ? datum.phoneRight : datum.wideRight",
+      "as": "right"
+    },
+    {
+      "calculate": "datum.phone ? datum.phoneTop : datum.wideTop",
+      "as": "top"
+    },
+    {
+      "calculate": "datum.phone ? datum.phoneBottom : datum.wideBottom",
+      "as": "bottom"
+    },
+    {
+      "calculate": "datum.wideLabel",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.labelSize",
+      "as": "categorySize"
+    },
+    {
+      "calculate": "datum.amountSize",
+      "as": "valueSize"
+    },
+    {
+      "calculate": "datum.top + (datum.bottom - datum.top) * (datum.phone ? 0.37 : 0.38)",
+      "as": "nameY"
+    },
+    {
+      "calculate": "datum.top + (datum.bottom - datum.top) * (datum.phone ? 0.78 : 0.72)",
+      "as": "valueY"
+    },
+    {
+      "calculate": "format(datum.amount / 1416, \".1%\")",
+      "as": "share"
+    },
+    {
+      "calculate": "\"£\" + datum.amount + \"bn\"",
+      "as": "pounds"
+    },
+    {
+      "calculate": "datum.share + \" · \" + datum.pounds",
+      "as": "displayValue"
+    },
+    {
+      "calculate": "datum.top + (datum.bottom - datum.top) * (datum.category === \"Industry, agriculture and employment\" ? 0.31 : 0.5)",
+      "as": "midY"
+    },
+    {
+      "calculate": "11",
+      "as": "phoneSize"
+    },
+    {
+      "calculate": "datum.category === \"Industry, agriculture and employment\" ? datum.category + \"|\" + datum.displayValue : datum.category + \"  ·  \" + datum.displayValue",
+      "as": "phoneText"
+    },
+    {
+      "calculate": "datum.category + \", \" + datum.share + \" of total spending, £\" + datum.amount + \" billion\"",
+      "as": "accessibleLabel"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#f9f8f4",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "left",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "x2": {
+          "field": "right"
+        },
+        "y": {
+          "field": "top",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "y2": {
+          "field": "bottom"
+        },
+        "color": {
+          "field": "colour",
+          "type": "nominal",
+          "scale": null
+        },
+        "description": {
+          "field": "accessibleLabel"
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "title": "Category"
+          },
+          {
+            "field": "share",
+            "title": "Share of total spending"
+          },
+          {
+            "field": "pounds",
+            "title": "Amount"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "!datum.phone"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "lineBreak": "|",
+        "aria": false,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "left",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "nameY",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "field": "ink",
+          "type": "nominal",
+          "scale": null
+        },
+        "size": {
+          "field": "categorySize",
+          "type": "quantitative",
+          "scale": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "!datum.phone"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "lineBreak": "|",
+        "aria": false
+      },
+      "encoding": {
+        "x": {
+          "field": "left",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "valueY",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "displayValue"
+        },
+        "color": {
+          "field": "ink",
+          "type": "nominal",
+          "scale": null
+        },
+        "size": {
+          "field": "valueSize",
+          "type": "quantitative",
+          "scale": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.phone"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 9,
+        "lineBreak": "|",
+        "aria": false,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "left",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false
+          },
+          "axis": null
+        },
+        "y": {
+          "field": "midY",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "nice": false,
+            "reverse": true
+          },
+          "axis": null
+        },
+        "text": {
+          "field": "phoneText"
+        },
+        "color": {
+          "field": "ink",
+          "type": "nominal",
+          "scale": null
+        },
+        "size": {
+          "field": "phoneSize",
+          "type": "quantitative",
+          "scale": null
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "legend": null
+  }
+}

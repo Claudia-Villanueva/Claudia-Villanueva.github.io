@@ -71,6 +71,7 @@
             .chart-notes { overflow-wrap: anywhere; }
         #cc1 .challenge-summary { margin-top: 1rem; }
         #cc1 .cc1-chart-hint { font-size: 1rem; }
+        #cc1 .cc1-work-absences-note { margin-bottom: 1.5rem; }
         #chart4 { display: block; width: min(100%, 660px); }
 .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #e4eee6; }
 #cc5 .chart-notes + .chart-role { margin-top: 2rem; }
@@ -153,7 +154,7 @@
         </header>
         <div class="plot-group">
             <h3 id="chart1-title">Work absences</h3>
-            <p class="chart-notes">The first UK lockdown was announced on 23 March 2020. By mid-April, about 25% of workers were absent from their jobs, compared with about 7% in the same week on average from 2015 to 2019.</p>
+            <p class="chart-notes cc1-work-absences-note">The first UK lockdown was announced on 23 March 2020. By mid-April, about 25% of workers were absent from their jobs, compared with about 7% in the same week on average from 2015 to 2019.</p>
             <figure id="chart1" aria-labelledby="chart1-title"></figure>
             <p class="chart-source"><small>Data source: Labour Force Survey.<br>Chart published by <a href="https://www.economicsobservatory.com/a-year-in-the-uk-labour-market-whats-happened-over-the-coronavirus-pandemic">Economics Observatory (Figure 5)</a>.</small></p>
         </div>
@@ -220,12 +221,13 @@
                 <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
             </div>
         </div>
-        <h3 class="chart-role">Improved chart</h3>
+        <h3 class="chart-role" id="cc4-improved-title">Improved chart · UK public spending by category</h3>
         <div class="plot-group wide">
-            <figure id="chart8"></figure>
+            <p class="chart-notes">Budget 2025 forecast for 2026–27 · £1,416 billion total</p>
+            <p class="chart-notes finding">I replaced the pie with a treemap. Rectangle area shows each category’s spending share, and the labels give both the percentage and amount in pounds.</p>
+            <figure id="chart8" aria-labelledby="cc4-improved-title"></figure>
             <p class="chart-source"><small>Data source: Office for Budget Responsibility and HM Treasury calculations, Budget 2025, Chart D.2.</small></p>
         </div>
-        <p class="chart-notes finding">I replaced the pie chart with ranked bars. I highlighted education (£145 billion) and debt interest (£135 billion) to show the £10 billion difference.</p>
     </section>
 
     <section class="challenge" id="cc5" aria-labelledby="cc5-title">
@@ -627,7 +629,7 @@
 
             return vegaEmbed('#chart7', spec, { renderer: 'svg' });
         });
-    vegaEmbed('#chart8', 'cc4-budget-improved.json');
+    vegaEmbed('#chart8', 'cc4-budget-treemap.json', { actions: false, renderer: 'svg' });
     vegaEmbed('#chart9', 'cc5-live-mix.json');
     vegaEmbed('#chart10', 'cc5-wind-history.json');
 
