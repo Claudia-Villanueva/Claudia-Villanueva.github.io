@@ -704,10 +704,10 @@
     fetch('cc5-wind-history-2020-2025.json')
         .then(response => response.json())
         .then(spec => {
-            if (matchMedia('(max-width: 600px)').matches) {
-                spec.title.text = ["UK offshore wind generated more", "electricity than onshore wind", "every year from 2020 to 2025"];
-                spec.title.fontSize = 16;
-            }
+            const compact = matchMedia('(max-width: 650px)').matches;
+            const title = ['Offshore wind', 'stayed ahead, 2020–2025'];
+            spec.title.text = compact ? title : title.join(' ');
+            if (compact) spec.title.fontSize = 15;
             return vegaEmbed('#chart10', spec);
         });
 
