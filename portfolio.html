@@ -70,10 +70,8 @@
         .chart-source small { font-size: inherit; }
             .chart-notes { overflow-wrap: anywhere; }
         #cc1 .challenge-summary { margin-top: 1rem; }
-        #cc1 .cc1-chart-hint { margin-bottom: .55rem; font-size: 1rem; }
-     #cc2 .chart-notes + .plot-group {
-         margin-top: 2rem;
-     }
+        #cc1 .cc1-chart-hint { font-size: 1rem; }
+        #chart4 { display: block; width: min(100%, 660px); }
 .finding { border-left: 3px solid #157d6b; padding: 0.65rem 0.9rem; background: #e4eee6; }
 #cc5 .chart-notes + .chart-role { margin-top: 2rem; }
        .dashboard-link { display: inline-block; font-weight: 700; margin-inline-start: max(0px, calc((100% - 920px) / 2)); }
@@ -174,15 +172,15 @@
             <p class="challenge-summary">These charts show how generative AI use changed across EU countries and what people used it for.</p>
         </header>
         <div class="plot-group">
+            <p class="chart-notes">In Czechia, generative AI use rose by 27.4 percentage points between 2025 and 2026, the largest increase in the EU.</p>
             <figure id="chart3"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by individuals</a>.</small></p>
         </div>
-            <p class="chart-notes">In Czechia, generative AI use rose by 27.4 percentage points between 2025 and 2026, the largest increase in the EU.</p> 
-                 <div class="plot-group">
-         <figure id="chart4"></figure>
+        <div class="plot-group">
+            <p class="chart-notes">In 2026, 47.9% of EU residents aged 16–74 used generative AI. Personal use was the most common (41.0%), followed by work (22.6%) and formal education (11.6%). Each percentage is based on all EU residents aged 16–74. People could report more than one purpose, so the percentages can overlap and do not add up to 100%.</p>
+            <figure id="chart4"></figure>
             <p class="chart-source"><small>Data source: <a href="https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_AI_IAIU">Eurostat, generative AI use by purpose</a>.</small></p>
         </div>
-          <p class="chart-notes">In 2026, 47.9% of EU residents aged 16–74 used generative AI. Personal use was the most common (41.0%), followed by work (22.6%) and formal education (11.6%). Each percentage is based on all EU residents aged 16–74. People could report more than one purpose, so the percentages can overlap and do not add up to 100%.</p>
     </section>
 
     <section class="challenge" id="cc3" aria-labelledby="cc3-title">
@@ -487,10 +485,6 @@
                         'EU residents aged 16–74, 2025–2026',
                         'Open dots show 2025. Filled dots show 2026. Countries are ranked by growth.'
                     ],
-                    '#chart4': [
-                        'EU residents aged 16–74, 2026',
-                        'Each square represents about 1 percentage point. People could report more than one purpose.'
-                    ],
                     '#chart5': [
                         'EU businesses using AI, 2025–2026',
                         'The gap rose from 38 to 42 percentage points.'
@@ -613,7 +607,7 @@
 
 
     drawPortfolioChart('#chart3', 'cc2-ai-growth.json');
-    drawPortfolioChart('#chart4', 'cc2-ai-purpose.json?version=4');
+    drawPortfolioChart('#chart4', 'cc2-ai-purpose-bars.json');
     drawPortfolioChart('#chart5', 'cc3-ai-adoption.json?version=2', 'The AI-use gap between small and large firms widened');
     drawPortfolioChart('#chart6', 'cc3-ai-barriers.json?style=bars');
 
