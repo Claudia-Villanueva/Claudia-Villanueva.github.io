@@ -112,6 +112,7 @@
     ];
 
     function seriesSpec(chart) {
+      const timeScale = { domain: [1992, 2027], nice: false, zero: false };
       return {
         $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
         description: `${chart.metric} rate for ${chart.group.toLowerCase()} in Wales, quarterly from 1992 to 2026. The dashed line marks Welsh devolution in July 1999.`,
@@ -127,11 +128,11 @@
           {
             data: { values: [{}] },
             mark: { type: 'rule', color: '#566871', strokeDash: [4, 3], strokeWidth: 1.4 },
-            encoding: { x: { datum: 1999.5, type: 'quantitative' } }
+            encoding: { x: { datum: 1999.5, type: 'quantitative', scale: timeScale } }
           },
           {
             encoding: {
-              x: { field: 'yearQuarter', type: 'quantitative', scale: { domain: [1992, 2027], nice: false }, axis: { title: null, values: [1992, 2000, 2010, 2020, 2026], format: 'd', grid: false, tickSize: 3 } },
+              x: { field: 'yearQuarter', type: 'quantitative', scale: timeScale, axis: { title: null, values: [1992, 2000, 2010, 2020, 2026], format: 'd', grid: false, tickSize: 3 } },
               y: { field: 'rate', type: 'quantitative', scale: { domain: chart.limits, nice: false, zero: false }, axis: { title: null, values: chart.ticks, labelExpr: "datum.value + '%'", gridColor: '#e5ebe6', domain: false, ticks: false } },
               tooltip: [
                 { field: 'date', type: 'nominal', title: 'Quarter' },
