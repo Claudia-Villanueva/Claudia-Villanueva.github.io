@@ -3,10 +3,10 @@
   "description": "Great Britain’s live electricity mix, including imports. A stacked bar shows each source’s share. Labels list the shares reported by NESO.",
   "width": "container",
   "autosize": {
-    "type": "none",
+    "type": "pad",
     "contains": "padding"
   },
-  "height": 276,
+  "height": 210,
   "background": "#ffffff",
   "padding": {
     "top": 8,
@@ -92,20 +92,28 @@
       ]
     },
     {
-      "calculate": "floor((datum.rank - 1) / 5)",
+      "joinaggregate": [
+        {
+          "op": "count",
+          "as": "sourceCount"
+        }
+      ],
+      "groupby": [
+        "from",
+        "to"
+      ]
+    },
+    {
+      "calculate": "ceil(datum.sourceCount / 2)",
+      "as": "rowsPerColumn"
+    },
+    {
+      "calculate": "floor((datum.rank - 1) / datum.rowsPerColumn)",
       "as": "column"
     },
     {
-      "calculate": "160 + ((datum.rank - 1) % 5) * 23",
+      "calculate": "156 + ((datum.rank - 1) % datum.rowsPerColumn) * 21",
       "as": "rowY"
-    },
-    {
-      "calculate": "datum.column === 0 ? 0.018 : 0.548",
-      "as": "swatchX"
-    },
-    {
-      "calculate": "datum.column === 0 ? 0.45 : 0.99",
-      "as": "shareX"
     },
     {
       "calculate": "utcFormat(toDate(datum.from), '%d %b %Y · %H:%M') + '–' + (utcFormat(toDate(datum.from), '%Y-%m-%d') === utcFormat(toDate(datum.to), '%Y-%m-%d') ? utcFormat(toDate(datum.to), '%H:%M') : utcFormat(toDate(datum.to), '%d %b %Y %H:%M')) + ' UTC'",
@@ -407,16 +415,9 @@
       },
       "encoding": {
         "x": {
-          "field": "swatchX",
-          "type": "quantitative",
-          "scale": {
-            "domain": [
-              0,
-              1
-            ],
-            "nice": false
-          },
-          "axis": null
+          "value": {
+            "expr": "8 + datum.column * (width < 265 ? 112 : 168)"
+          }
         },
         "y": {
           "field": "rowY",
@@ -466,16 +467,9 @@
       },
       "encoding": {
         "x": {
-          "field": "swatchX",
-          "type": "quantitative",
-          "scale": {
-            "domain": [
-              0,
-              1
-            ],
-            "nice": false
-          },
-          "axis": null
+          "value": {
+            "expr": "8 + datum.column * (width < 265 ? 112 : 168)"
+          }
         },
         "y": {
           "field": "rowY",
@@ -500,16 +494,9 @@
       },
       "encoding": {
         "x": {
-          "field": "shareX",
-          "type": "quantitative",
-          "scale": {
-            "domain": [
-              0,
-              1
-            ],
-            "nice": false
-          },
-          "axis": null
+          "value": {
+            "expr": "(width < 265 ? 104 : 120) + datum.column * (width < 265 ? 112 : 168)"
+          }
         },
         "y": {
           "field": "rowY",
