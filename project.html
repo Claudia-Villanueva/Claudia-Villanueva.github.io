@@ -270,6 +270,8 @@ a,.growth-detail summary{color:#184e69}
 .scenario-result{background:#f7eef4}
 .scenario-result .queue-track{background:#e6dce4}
 .presets button[aria-pressed=true]{background:var(--queue)}
+.conclusion-list{max-width:70ch;padding-left:1.25em;color:var(--ink)}
+.conclusion-list li+li{margin-top:.55em}
 </style><main>
 <nav class="site-nav" aria-label="Site navigation">
   <a href="index.html">Home</a>
@@ -284,17 +286,17 @@ a,.growth-detail summary{color:#184e69}
   </figure>
 </header>
 <div class="opening-copy">
-  <p>At 8 Buckingham Avenue, <a href="https://www.equinix.com/data-centers/europe-colocation/united-kingdom-colocation/london-data-centers/ld5">Equinix operates its LD5 data centre</a>. It is one address in a cluster that stretches from Slough into west London. Where are Britain’s data centres already drawing large amounts of electricity, and where are developers asking the grid for more?</p>
+  <p>At 8 Buckingham Avenue, <a href="https://www.equinix.com/data-centers/europe-colocation/united-kingdom-colocation/london-data-centers/ld5">Equinix operates its LD5 data centre</a>. It is one site in a cluster that runs from Slough into west London. As more data centres ask to connect across Britain, grid planners must decide where to build capacity and how soon. Building too early risks paying for capacity that sits unused. Waiting too long could delay projects that are ready to connect.</p>
 </div>
 <nav class="story-nav" aria-label="In this project">
   <a href="#use">Electricity use today</a>
   <a href="#regional">The connection queue</a>
-  <a href="#outlook">Future demand</a>
+  <a href="#outlook">How much demand could grow</a>
   <a href="#methods">Data and methods</a>
 </nav>
 <section aria-labelledby="aims-title" class="project-status">
   <h2 id="aims-title">Aims</h2>
-  <p>I trace where data centres use electricity, where developers are asking to connect and when those connections could come online. The outlook and scenario show how much electricity could be needed under different assumptions.</p>
+  <p>This project examines where data centre electricity use is concentrated, where developers are asking for more grid capacity, and when queued projects could connect. It uses scenarios to vary how much queued capacity is built and how much power connected sites use on average. It compares the resulting estimates of annual electricity use with the National Energy System Operator’s outlook.</p>
 </section>
 <section class="card" id="use"><h2>Start in Slough</h2>
 <p class="sub">Great Britain’s data-centre electricity use in 2024</p>
@@ -328,12 +330,13 @@ a,.growth-detail summary{color:#184e69}
 
 <section class="card queue" id="regional" aria-labelledby="regional-title">
   <h2 id="regional-title">The queue points east</h2>
-  <p class="reader-guide">The geography changes when we look at connection requests. The East of England had the most requested capacity in Ofgem’s transmission queue. How soon could those requests turn into demand?</p>
+  <p class="reader-guide">The geography changes when we look at connection requests. The East of England had the most requested capacity in Ofgem’s transmission queue.</p>
   <figure class="plot"><div id="regional-chart" class="chart"></div>
     <p class="fallback">The East of England leads with approximately 8.9 GW requested, followed by Scotland (8.2 GW) and the East Midlands (8.1 GW).</p>
   </figure>
   <p class="note">The regional values were read from Ofgem’s chart and are approximate. Some requests had no confirmed region.</p>
   <p class="source">Source <a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf#page=12">Ofgem, Demand Connections, December 2026, p. 12</a>.</p>
+  <p class="reader-guide">How soon could those requests turn into demand?</p>
 </section>
 
 <section class="card queue" id="queue-timing" aria-labelledby="timing-title">
@@ -398,8 +401,11 @@ a,.growth-detail summary{color:#184e69}
   <p>Ofgem reports requested power in GW. DESNZ and NESO report electricity use in TWh. The estimator converts queued GW to annual TWh using the share that comes online, the average share of connected power drawn and 8,760 hours in a year.</p>
   <p>I used openpyxl to read the unrounded totals and matched DESNZ’s reporting areas to ONS boundaries. The estimates are Official Statistics in Development. Ofgem publishes its regional breakdown as a PDF chart. I used PyMuPDF and Pillow to read the height of the capacity line for each region and convert it to GW against the right-hand axis.</p>
   <h3>Conclusions</h3>
-  <p>The East of England’s place in the transmission queue gives grid planners a reason to assess potential upgrades there as well as around today’s centres of demand. Most requested capacity had dates after 2030, and transmission projects representing 1.7 GW reported that construction had started.</p>
-  <p>Confirmed connection dates and construction progress can help planners decide when to commit. Building too early risks paying for capacity that sits unused. Waiting too long could delay projects that are ready to connect.</p>
+  <ul class="conclusion-list" aria-label="Project conclusions">
+    <li>The East of England’s place in the transmission queue gives grid planners a reason to assess potential upgrades there as well as around today’s centres of demand.</li>
+    <li>Most requested capacity had dates after 2030, and transmission projects representing 1.7 GW reported that construction had started.</li>
+    <li>Confirmed connection dates and construction progress can help planners decide when to commit.</li>
+  </ul>
 </section>
 </main>
 <script>
