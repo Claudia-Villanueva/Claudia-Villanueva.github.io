@@ -1,0 +1,212 @@
+{
+  "map": {
+    "South East": [
+      1.7853198722299997,
+      5.122791714757489
+    ],
+    "Scotland": [
+      0.0508562392,
+      0.23482310374035756
+    ],
+    "South West and Wales": [
+      0.3722254174,
+      1.0928943811433243
+    ],
+    "The North": [
+      0.1659614465,
+      0.2883982570187027
+    ],
+    "East of England": [
+      0.33936104710000004,
+      1.435906133322472
+    ],
+    "The Midlands": [
+      0.08720578608,
+      0.217305192717556
+    ],
+    "London": [
+      1.6586077734999998,
+      4.766016287803717
+    ],
+    "Slough": [
+      1.2934434192299995,
+      65.16418216391915
+    ],
+    "Hillingdon": [
+      0.5362593328999999,
+      28.127561029411897
+    ],
+    "Tower Hamlets": [
+      0.4299119903,
+      18.245999333250936
+    ]
+  },
+  "historical": [
+    {
+      "area": "Slough",
+      "start": 0.6195115518000002,
+      "end": 1.2934434192299995,
+      "change": 0.6739318674299993
+    },
+    {
+      "area": "Hillingdon",
+      "start": 0.1056942103,
+      "end": 0.5362593328999999,
+      "change": 0.43056512259999996
+    },
+    {
+      "area": "Hampshire",
+      "start": 0.1947695777,
+      "end": 0.23946235440000002,
+      "change": 0.04469277670000002
+    },
+    {
+      "area": "Greater Manchester",
+      "start": 0.09314879279999999,
+      "end": 0.0953719581,
+      "change": 0.00222316530000001
+    },
+    {
+      "area": "Tower Hamlets",
+      "start": 0.4515337165,
+      "end": 0.4299119903,
+      "change": -0.021621726200000024
+    }
+  ],
+  "waterfall": [
+    {
+      "step": "2020 total",
+      "start": 0,
+      "end": 3.1589039201,
+      "kind": "total"
+    },
+    {
+      "step": "Slough",
+      "start": 3.1589039201,
+      "end": 3.8328357875299996,
+      "kind": "local"
+    },
+    {
+      "step": "Hillingdon",
+      "start": 3.8328357875299996,
+      "end": 4.26340091013,
+      "kind": "local"
+    },
+    {
+      "step": "Rest of GB",
+      "start": 4.26340091013,
+      "end": 4.459537582009999,
+      "kind": "other"
+    },
+    {
+      "step": "2024 total",
+      "start": 0,
+      "end": 4.459537582009999,
+      "kind": "total"
+    }
+  ],
+  "localGrowthShare": 84.91991422150566,
+  "regionalQueue": [
+    {
+      "area": "East of England",
+      "gw": 8.9
+    },
+    {
+      "area": "Scotland",
+      "gw": 8.2
+    },
+    {
+      "area": "East Midlands",
+      "gw": 8.1
+    },
+    {
+      "area": "South East",
+      "gw": 7.2
+    },
+    {
+      "area": "Yorkshire and the Humber",
+      "gw": 6.3
+    },
+    {
+      "area": "North East",
+      "gw": 5.0
+    },
+    {
+      "area": "Wales",
+      "gw": 3.7
+    },
+    {
+      "area": "London",
+      "gw": 3.0
+    },
+    {
+      "area": "North West",
+      "gw": 2.8
+    },
+    {
+      "area": "West Midlands",
+      "gw": 1.8
+    },
+    {
+      "area": "South West",
+      "gw": 1.7
+    },
+    {
+      "area": "Region unknown",
+      "gw": 1.5
+    }
+  ],
+  "queue": {
+    "totalGW": 75.8,
+    "through2030GW": 8.2,
+    "unconfirmedGW": 2.72,
+    "laterGW": 64.88,
+    "reportedConstructionTransmissionGW": 1.7
+  },
+  "outlook": [
+    {
+      "year": 2025,
+      "twh": 4.603
+    },
+    {
+      "year": 2026,
+      "twh": 5.426
+    },
+    {
+      "year": 2027,
+      "twh": 6.677
+    },
+    {
+      "year": 2028,
+      "twh": 8.392
+    },
+    {
+      "year": 2029,
+      "twh": 10.429
+    },
+    {
+      "year": 2030,
+      "twh": 12.579
+    },
+    {
+      "year": 2031,
+      "twh": 14.639
+    },
+    {
+      "year": 2032,
+      "twh": 16.778
+    },
+    {
+      "year": 2033,
+      "twh": 18.809
+    },
+    {
+      "year": 2034,
+      "twh": 20.58
+    },
+    {
+      "year": 2035,
+      "twh": 22.022
+    }
+  ]
+}
