@@ -289,7 +289,15 @@ a,.growth-detail summary{color:#184e69}
   .map-selection:has(#map-region-controls[hidden]){display:none}
 }
 .map [data-map-action]{cursor:pointer}
-.map path[data-map-action]:hover,.map path[data-map-action]:focus-visible,.map path[data-map-action][aria-pressed=true]{stroke:#ad4c15;stroke-width:2;vector-effect:non-scaling-stroke}
+.map path[data-map-action]:hover,.map path[data-map-action]:focus-visible,.map path[data-map-action][aria-pressed=true]{
+  outline:none;
+  stroke:#fff;
+  stroke-width:2;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 1px #163047);
+}
+.map path[data-map-action]:focus-visible{stroke-dasharray:4 2}
+.map path[data-map-action][aria-pressed=true]{stroke-width:2.5;stroke-dasharray:none}
 .map .map-label[data-map-action]{text-decoration:underline;text-decoration-thickness:.075em}
 .growth-share{padding:14px}
 .growth-share figcaption{color:var(--muted);font-size:.86rem}
@@ -297,6 +305,19 @@ a,.growth-detail summary{color:#184e69}
 .growth-share .local-bars > div:last-child .local-track > span{background:#526d87}
 #scenario-match{background:white;border:1px solid #8fa8dd;margin-top:4px}
 #scenario-match:disabled{opacity:.6;cursor:default}
+
+.project-status{max-width:none}
+.opening-copy p,.project-status > p,.card > p,.write-up > p,.conclusion-list,.cover figcaption{max-width:700px}
+.conclusion-list{margin-inline:0;padding-inline-start:0;list-style-position:outside}
+#named-areas summary{display:block;list-style:none}
+#named-areas summary::-webkit-details-marker{display:none}
+#named-areas summary::after{content:" +";margin-inline-start:.35em}
+#named-areas[open] summary::after{content:" −"}
+.queue-bars,.growth-share{padding:0;border:0;background:none}
+.chart-body{padding:12px 14px;background:#fff;border:1px solid #e2e9e9}
+.growth-share figcaption{margin-bottom:8px}
+.selection-readout{padding-inline:0;border-left:0;border-top:2px solid var(--queue);background:var(--paper)}
+@media(max-width:400px){.chart-body{padding:11px}}
 </style><main>
 <nav class="site-nav" aria-label="Site navigation">
   <a href="index.html">Home</a>
@@ -360,8 +381,10 @@ a,.growth-detail summary{color:#184e69}
   </figure>
   <figure class="plot growth-share" id="growth-share" hidden>
     <figcaption>Share of the 2020–2024 net increase</figcaption>
-    <dl class="detail local-bars"></dl>
-    <div class="local-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+    <div class="chart-body">
+      <dl class="detail local-bars"></dl>
+      <div class="local-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+    </div>
   </figure>
   <details id="named-areas"><summary>Compare the other areas reported separately by DESNZ</summary>
     <p class="note">Tower Hamlets used about 5% less electricity. DESNZ reports five named subregional areas in this table, including Hampshire and Greater Manchester.</p>
@@ -396,12 +419,14 @@ a,.growth-detail summary{color:#184e69}
   </div>
   <figure class="queue-bars">
     <figcaption class="queue-key">75.8 GW of requested capacity by connection date</figcaption>
-    <div class="queue-stack" aria-hidden="true"><span></span><span></span><span></span></div>
-    <dl class="queue-labels">
-      <div><dt>Through 2030</dt><dd>8.2 GW</dd></div>
-      <div><dt>2031–2042</dt><dd>≈65 GW</dd></div>
-      <div><dt>Date unconfirmed</dt><dd>2.7 GW</dd></div>
-    </dl>
+    <div class="chart-body">
+      <div class="queue-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+      <dl class="queue-labels">
+        <div><dt>Through 2030</dt><dd>8.2 GW</dd></div>
+        <div><dt>2031–2042</dt><dd>≈65 GW</dd></div>
+        <div><dt>Date unconfirmed</dt><dd>2.7 GW</dd></div>
+      </dl>
+    </div>
   </figure>
   <p class="note">The dates include firm and provisional offers.</p>
   <p class="source">Source <a href="https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf#page=10">Ofgem, Demand Connections, December 2026, pp. 9–11</a>. Figures are rounded.</p>
