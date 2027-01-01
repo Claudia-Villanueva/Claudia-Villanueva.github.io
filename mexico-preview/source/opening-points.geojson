@@ -1,0 +1,10 @@
+{
+"type": "FeatureCollection",
+"metadatos": { "Fuente_informacion_vectorial": "INEGI. Marco Geoestadístico, diciembre de 2025", "Fuente_informacion_estadistica": "INEGI. Censo de Población y Vivienda, 2020" },
+"totalReg": 570,
+"name": "oaxaca-raw",
+"features": [
+{ "type": "Feature", "properties": { "cvegeo": "20067" }, "geometry": { "type": "Point", "coordinates": [ -96.719704149061585, 17.0976 ] } },
+{ "type": "Feature", "properties": { "cvegeo": "20190" }, "geometry": { "type": "Point", "coordinates": [ -95.529181578947373, 17.3157 ] } }
+]
+}

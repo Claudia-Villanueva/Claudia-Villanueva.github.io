@@ -1,0 +1,25 @@
+topic,item,year,value,unit,denominator,source_note
+unserved_jurisdictions,Mexico,2022,150,count,2475,INEGI CNGMD 2023 results presentation (2022 reference year); confirm slide numbers
+unserved_jurisdictions,Oaxaca,2022,127,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Puebla,2022,5,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Veracruz,2022,8,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Chiapas,2022,2,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Guerrero,2022,1,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Hidalgo,2022,2,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,San Luis Potosí,2022,1,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Tamaulipas,2022,2,count,,INEGI CNGMD 2023 results presentation
+unserved_jurisdictions,Yucatán,2022,2,count,,INEGI CNGMD 2023 results presentation
+practice,Burn waste,2022,133,count,150,INEGI CNGMD 2023 results presentation (municipalities without service)
+practice,Leave organic waste on land,2022,98,count,150,INEGI CNGMD 2023 results presentation
+practice,Dump in an open dump,2022,75,count,150,INEGI CNGMD 2023 results presentation
+practice,Sort inorganic waste to sell,2022,74,count,150,INEGI CNGMD 2023 results presentation
+practice,Bury waste,2022,66,count,150,INEGI CNGMD 2023 results presentation
+practice,Dump in a ravine or crack,2022,16,count,150,INEGI CNGMD 2023 results presentation
+practice,Dump in a river or stream,2022,2,count,150,INEGI CNGMD 2023 results presentation
+practice,Other practice,2022,11,count,150,INEGI CNGMD 2023 results presentation
+separate_jurisdictions,Mexico,2022,204,count,2475,INEGI CNGMD 2023 results presentation
+separate_kg_per_day,Mexico,2022,14687242,kg per day,,INEGI CNGMD 2023 results presentation
+collected_kg_per_day,Mexico,2022,108146272,kg per day,,INEGI CNGMD 2023 results presentation
+separate_share_of_weight,Mexico,2022,0.136,share,,INEGI CNGMD 2023 results presentation (13.6%)
+population_in_unserved_jurisdictions,Mexico,2022,584538,people,,INEGI CNGMD 2023 results presentation (CONAPO 2022 population)
+population_in_unserved_jurisdictions,Oaxaca,2022,376463,people,,INEGI CNGMD 2023 results presentation (CONAPO 2022 population)

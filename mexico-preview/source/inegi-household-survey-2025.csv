@@ -1,0 +1,15 @@
+topic,item,value_2025,value_2020,unit,page,note
+disposal,Gave waste to a collection truck or cart,83.2,82.3,percent of occupied homes,slides 69-73 (Residuos solidos),"INEGI Intercensal Survey 2025 (Oct-Nov 2025; published 22 Sep 2026); chart ""forma de eliminacion de residuos"""
+disposal,Left waste in a container or deposit,6.4,6.1,percent of occupied homes,slides 69-73,
+disposal,Burned or buried waste,8.8,10.1,percent of occupied homes,slides 69-73,
+disposal,Took waste to the public dump,1.1,1.0,percent of occupied homes,slides 69-73,
+disposal,Threw waste elsewhere,0.5,0.5,percent of occupied homes,slides 69-73,
+separation,Separated organic and inorganic waste,47.4,49.6,percent of occupied homes,slides 69-73,Homes could give more than one answer in the separating-or-reusing question
+separation,Kept cardboard cans or plastics to sell give or reuse,53.3,58.3,percent of occupied homes,slides 69-73,
+separation,Neither separated nor reused waste,26.4,21.6,percent of occupied homes,slides 69-73,INEGI: up 4.8 percentage points from 2020 (2020 value derived)
+locality,Burned waste: localities under 2500 residents,35.4,,percent of occupied homes,slides 69-73,"Third series in the locality-size chart (""los quemaban"")"
+locality,Burned waste: localities of 100000 or more,0.5,,percent of occupied homes,slides 69-73,
+state,Burned or buried waste: Chiapas,30.9,,percent of occupied homes,slides 69-73,State map slide; reading of which value belongs to which state follows the slide's list order - confirm on the slide
+state,Burned or buried waste: Oaxaca,28.9,30.9,percent of occupied homes,"Oaxaca state presentation, slide 'Distribucion de las viviendas segun forma de eliminacion de residuos, 2020 y 2025'","VERIFIED in INEGI Intercensal Survey 2025, presentacion de resultados Oaxaca (eic2025_presentacion_20.pdf): burned or buried 30.9 (2020) to 28.9 (2025)"
+state,Burned or buried waste: Guerrero,27.1,,percent of occupied homes,slides 69-73,confirm on the slide
+households,Occupied private homes in Mexico,39699242,35219141,homes,slide 5,

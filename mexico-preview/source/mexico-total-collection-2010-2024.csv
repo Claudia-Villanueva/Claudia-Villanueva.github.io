@@ -1,0 +1,9 @@
+reference_year,census_edition,collected_kg_per_day,precision_note,source_document,source_url
+2010,CNGMD 2011,86342420,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2012,CNGMD 2013,99770725,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2014,CNGMD 2015,102887315,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2016,CNGMD 2017,104734930,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2018,CNGMD 2019,107055547,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2020,CNGMD 2021,106523139,exact kg,"INEGI Estadisticas a proposito del Dia Mundial del Medio Ambiente 2022 (Tabla 1), p. 4",https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf
+2022,CNGMD 2023,108146272,reported kg/day,"INEGI CNGMD 2023 environmental results, slide 31",https://en.www.inegi.org.mx/contenidos/programas/cngmd/2023/doc/cngmd2023_resultados_geogr_amb.pdf#page=31
+2024,CNGMD 2025,114318734,exact kg,INEGI CNGMD 2025 results report (p. 17),https://www.inegi.org.mx/contenidos/programas/cngmd/2025/doc/cngmd_2025_resultados_ve.pdf

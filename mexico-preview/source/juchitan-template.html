@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="__DESCRIPTION__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:type" content="article">
+<meta property="og:description" content="__DESCRIPTION__">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#18303b;--soft:#49616b;--accent:#1d6f82;--warn:#d9642a;--paper:#faf8f1;--line:#d9ded6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:48px 24px 64px}h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(2.65rem,7.1vw,5.3rem);margin:0;max-width:900px}h2{font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 .55em}
+.subtitle{font-size:clamp(1.08rem,2.7vw,1.4rem);color:var(--soft);max-width:680px;margin:.75em 0 1.45em}
+p{max-width:72ch}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.place{padding:18px 20px;border:1px solid var(--line);border-top:4px solid var(--accent);background:#fffdfa}
+.place+.place{border-top-color:var(--warn)}.place p{margin:.15em 0}.place strong{font-size:clamp(1.2rem,3.2vw,1.65rem)}
+section{padding-top:28px;margin-top:30px;border-top:1px solid var(--line)}
+figure{margin:10px 0 0;min-width:0}figcaption,.source{font-size:.84rem;color:var(--soft);margin:.5rem 0}.chart{width:100%;min-width:0}.chart.vega-embed{display:block}.chart svg{max-width:100%;height:auto}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:12px 0}.controls select{font:inherit;max-width:100%;color:var(--ink);padding:.25rem .5rem;background:#fff;border:1px solid #6b817e;border-radius:4px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:.6rem 0;font-size:.85rem}.legend i{display:inline-block;width:.75em;height:.75em;margin-right:.36em;border:1px solid #647875}
+a{color:#215950} a:focus-visible,select:focus-visible{outline:3px solid #a05424;outline-offset:2px}.map-details{min-height:2.2em;margin:.35rem 0;color:var(--soft)}
+@media(max-width:540px){main{padding:30px 16px 48px}.pair{grid-template-columns:1fr}.place{padding:12px 14px}}
+ .hero-photo{margin:0 0 20px}.hero-photo img{display:block;width:100%;height:clamp(165px,28vw,320px);object-fit:cover;object-position:center 59%;border-radius:4px}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:center}
+.map-side{display:grid;gap:10px}.map-side button{text-align:left;font:inherit;padding:10px;border:1px solid #cbd3cc;background:#fffdfa;color:var(--ink);cursor:pointer;border-radius:4px}
+.map-side button[aria-pressed="true"]{border-color:#203641;background:#edf1ed}.map-side button:focus-visible{outline:3px solid #a05424;outline-offset:2px}
+.map-side small{display:block;color:var(--soft);margin-left:28px}.pin{display:inline-grid;place-items:center;background:#203641;color:white;border-radius:50%;width:21px;height:21px;margin-right:7px;font-size:.78rem;font-weight:750}
+.map-details{margin-bottom:0;min-height:0}.opening{font-size:1.06rem}.aims h2{font-size:1.65rem}.map-mode{margin-bottom:.45rem}.map-layout path[aria-label]{cursor:pointer}.controls{margin-top:16px}
+@media(max-width:700px){.map-layout{grid-template-columns:1fr;gap:8px}.map-side{grid-template-columns:repeat(2,minmax(0,1fr))}.map-side small{margin:2px 0 0}}
+details.data-table{margin:.6rem 0 0;font-size:.85rem;color:var(--soft)}details.data-table summary{cursor:pointer}
+details.data-table table{border-collapse:collapse;margin-top:.5rem;min-width:min(100%,420px)}
+details.data-table th,details.data-table td{padding:.25rem .7rem .25rem 0;border-bottom:1px solid var(--line);text-align:left;font-weight:normal}
+details.data-table th{font-weight:600;color:var(--ink)}details.data-table summary:focus-visible{outline:3px solid #a05424;outline-offset:2px}
+details.data-table .map-table-scroll{max-height:22rem;overflow:auto;margin-top:.5rem}
+.map-table-scroll:focus-visible{outline:3px solid #a05424;outline-offset:2px}
+.facts-block{margin:14px 0 4px}.facts-title{font-size:.9rem;font-weight:600;margin:0 0 .35rem;color:var(--ink)}
+dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 .4rem}
+dl.facts div{padding:10px 12px;border:1px solid var(--line);background:#fffdfa}dl.facts dt{font-size:.78rem;color:var(--soft);margin:0 0 .15rem}
+dl.facts dd{margin:0;font-size:1.15rem;font-weight:650}
+.hint{font-size:.85rem;color:var(--soft);margin:.3rem 0 0}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:8px 12px;z-index:50}.skip:focus{left:8px;top:8px}
+nav.jump{position:sticky;top:0;z-index:20;display:flex;gap:4px 18px;overflow-x:auto;white-space:nowrap;padding:10px 0;margin:20px 0 0;background:var(--paper);border-bottom:1px solid var(--line);font-size:.85rem}
+nav.jump a{color:var(--soft);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}nav.jump a:hover,nav.jump a:focus-visible{color:var(--ink);border-bottom-color:var(--accent)}
+section{scroll-margin-top:58px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.hero-stats .stat{padding:14px 16px;border:1px solid var(--line);border-top:4px solid var(--warn);background:#fffdfa}
+.hero-stats .stat:nth-child(3){border-top-color:var(--accent)}
+.hero-stats strong{display:block;font-family:Georgia,serif;font-size:clamp(1.9rem,5.6vw,2.9rem);line-height:1.05;letter-spacing:-.02em}
+.hero-stats span{display:block;margin-top:.2rem;font-size:.95rem}.hero-stats small{display:block;margin-top:.25rem;color:var(--soft);font-size:.8rem}
+@media(max-width:600px){.hero-stats{grid-template-columns:1fr}.hero-stats strong{font-size:2rem}}
+.meta{font-size:.8rem;color:var(--soft);margin:.4rem 0 .8rem}
+.chart-links{font-size:.82rem;color:var(--soft);margin:.5rem 0 0}.chart-links a{margin-right:.2rem}
+.lookup .controls{gap:.5rem 1rem}.lookup dl.facts{margin-top:.6rem}
+.lk-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0 0}.lk-buttons button{font:inherit;font-size:.9rem;padding:.5rem .9rem;border:1px solid var(--line);background:#fffdfa;color:var(--ink);cursor:pointer;border-radius:6px}.lk-buttons button:hover{border-color:var(--accent)}.lk-buttons button:focus-visible{outline:3px solid #d9642a;outline-offset:2px}
+footer.credits{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.map-layout{grid-template-columns:1fr !important}.map-side{order:-1;grid-template-columns:repeat(2,minmax(0,1fr)) !important;margin-bottom:10px}
+.chart-links{margin-top:.6rem}
+ul.pathbar{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 6px}
+ul.pathbar li{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);background:#fffdfa;border-radius:8px}
+ul.pathbar strong{font-size:.93rem}
+.chip{align-self:flex-start;font-style:normal;font-size:.75rem;font-weight:600;padding:.15rem .6rem;border-radius:999px}
+.chip-yes{background:#1d6f82;color:#fff;border:1px solid #1d6f82}
+.chip-part{background:#fff;color:#1d6f82;border:1px solid #1d6f82}
+.chip-no{background:#f1efe8;color:#5c5a52;border:1px dashed #8a8577}
+.pathnote{font-size:.92rem;color:var(--soft);margin:8px 0 0;max-width:70ch}
+figcaption p{margin:.45rem 0 0}figcaption p:first-child{margin-top:0}
+sup a{text-decoration:none;font-weight:600;padding:0 1px}sup a:focus-visible,ol.footnotes a:focus-visible{outline:3px solid #d9642a;outline-offset:1px}
+section h3{font-size:1.15rem;margin:1.3rem 0 .3rem}
+ol.footnotes{font-size:.86rem;color:var(--soft);padding-left:1.3rem;margin:.4rem 0}ol.footnotes li{margin:.35rem 0}ol.footnotes a{color:var(--soft)}
+section[id], li[id], sup a[id]{scroll-margin-top:64px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main id="content">
+<header>
+<h1>__TITLE__</h1>
+<p class="subtitle">__SUBTITLE__</p>
+<p class="meta"><strong>Draft for tutor review</strong> · Data: INEGI, CNGMD 2025 (reference year 2024). Page rebuilt on __BUILD_DATE__ from the scripts in the repository.</p>
+<p class="source">Oaxaca, 2024</p>
+<div class="pair">
+<article class="place"><p>Oaxaca de Juárez</p><p><strong>800 tonnes a day</strong></p><p>All reported collected waste was collected separately.</p></article>
+<article class="place"><p>San Juan Cotzocón</p><p><strong>No collection service</strong></p><p>Most populous of the 118 municipalities in Oaxaca that reported no service, using 2020 census populations.</p></article>
+</div>
+<p class="opening">{{opening}}</p>
+<p class="opening">{{law}}</p>
+<p class="source"><a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lgec.htm">Mexico’s General Circular Economy Law</a></p>
+<ul class="pathbar" aria-label="What this page measures along the path to a circular economy">
+<li><strong>Collection</strong><em class="chip chip-yes">Measured</em></li>
+<li><strong>Separate collection</strong><em class="chip chip-yes">Measured</em></li>
+<li><strong>Sorting</strong><em class="chip chip-part">Partly measured</em></li>
+<li><strong>Recycling and reuse</strong><em class="chip chip-no">Quantity not measured</em></li>
+</ul>
+<p class="pathnote">{{steps_note}}</p>
+
+</header>
+<nav class="jump" aria-label="Sections"><a href="#sec-aims">Aims</a><a href="#sec-how">Collection</a><a href="#sec-areas">Separate collection</a><a href="#sec-where">No service by state</a><a href="#sec-lookup">Look up</a><a href="#sec-oaxaca">Oaxaca map</a><a href="#sec-access">Access</a><a href="#sec-practices">Burning</a><a href="#sec-after">Transfer stations</a><a href="#sec-trend">Trend</a><a href="#sec-data">Data</a><a href="#sec-challenges">Challenges</a><a href="#sec-conclusions">Conclusions</a><a href="#sec-notes">Notes</a></nav>
+<section id="sec-aims" class="aims" aria-labelledby="aims">
+<h2 id="aims">Aims</h2>
+{{aims}}
+</section>
+<section id="sec-how">
+<h2>{{h:how}}</h2>
+<figure><div class="chart" id="national"></div>
+{{figcaption:how}}</figure>
+<p class="source"><a href="https://www.inegi.org.mx/contenidos/programas/cngmd/2025/doc/cngmd_2025_resultados_ve.pdf#page=17">INEGI, CNGMD 2025 executive report, pp. 17–18</a></p>
+</section>
+<section id="sec-areas">
+<h2>{{h:areas}}</h2>
+<figure><div class="chart" id="areas"></div>
+{{figcaption:areas}}</figure>
+<p class="source">INEGI, CNGMD 2025, municipal microdata (servicio_cngmd2025.csv) · 2022: <a href="https://en.www.inegi.org.mx/contenidos/programas/cngmd/2023/doc/cngmd2023_resultados_geogr_amb.pdf">INEGI, CNGMD 2023 results presentation</a></p>
+</section>
+<section id="sec-where">
+<h2>{{h:where}}</h2>
+<div class="controls"><label for="tile-mode">Map measure</label><select id="tile-mode"><option value="unserved">Share of municipalities without service</option><option value="separate">Separate collection by weight</option><option value="change">Change since 2022 (number of municipalities)</option></select></div>
+{{hint:where}}
+<ul class="legend" id="tile-legend" aria-label="Map key"></ul>
+<p class="map-details" id="tile-details" aria-live="polite"></p>
+<figure><div class="chart" id="tiles"></div>
+{{figcaption:where}}</figure>
+<p class="source">INEGI, CNGMD 2025, municipal microdata (servicio_cngmd2025.csv) · 2022: <a href="https://en.www.inegi.org.mx/contenidos/programas/cngmd/2023/doc/cngmd2023_resultados_geogr_amb.pdf">INEGI, CNGMD 2023 results presentation</a></p>
+</section>
+<section id="sec-lookup" class="lookup" aria-labelledby="lookup-h">
+<h2 id="lookup-h">{{h:lookup}}</h2>
+{{hint:lookup}}
+<div class="controls"><label for="lk-state">State</label><select id="lk-state"></select><label for="lk-mun">Municipality</label><select id="lk-mun"></select></div>
+<div class="lk-buttons"><button type="button" id="lk-random">Random municipality</button><button type="button" id="lk-none">Random municipality with no service</button></div>
+<dl class="facts" id="lk-result" aria-live="polite"></dl>
+<p class="source">INEGI, CNGMD 2025, municipal microdata (servicio_cngmd2025.csv) · <a href="source/mexico-municipal-waste-2024.csv">Data (CSV)</a></p>
+</section>
+<section id="sec-oaxaca">
+<h2>{{h:oaxaca}}</h2>
+<div class="controls map-mode"><label for="map-mode">Map measure</label><select id="map-mode"><option value="service">Collection service</option><option value="separate">Separate collection by weight</option><option value="access">Estimated population access</option><option value="people">Residents (circle area)</option></select></div>
+{{hint:oaxaca}}
+<ul class="legend" id="map-legend" aria-label="Map key"></ul>
+<figure>
+<div class="map-layout">
+<div class="chart" id="map"></div>
+<div class="map-side" aria-label="Municipalities in the opening comparison">
+<button type="button" data-place="20067" aria-pressed="true"><span class="pin">1</span>Oaxaca de Juárez<small>Collection service reported</small></button>
+<button type="button" data-place="20190" aria-pressed="false"><span class="pin">2</span>San Juan Cotzocón<small>No service reported</small></button>
+</div>
+</div>
+<div class="controls"><label for="municipality">Highlight a Oaxaca municipality on the map</label><select id="municipality"></select></div>
+<p class="map-details" id="map-details" aria-live="polite"></p>
+{{figcaption:oaxaca}}</figure>
+<p class="source"><a href="https://www.inegi.org.mx/programas/cngmd/2025/">INEGI, CNGMD 2025</a> · <a href="https://www.inegi.org.mx/servicios/catalogoUnico.html">INEGI, Marco Geoestadístico and 2020 population census</a></p>
+</section>
+<section id="sec-access">
+<h2>{{h:access}}</h2>
+<figure><div class="chart" id="scatter"></div>
+{{figcaption:access}}</figure>
+<p class="hint">Tip: drag a box on the chart to highlight those municipalities on the Oaxaca map above, and tick the box to show or hide the trend line.</p>
+<p class="source">INEGI, CNGMD 2025, municipal microdata (servicio_cngmd2025.csv) · <a href="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI, 2020 population census</a></p>
+</section>
+<section id="sec-practices">
+<h2>{{h:practices}}</h2>
+<figure><div class="chart" id="practices"></div>
+{{figcaption:practices}}</figure>
+<p class="source">INEGI, CNGMD 2025, municipal microdata (servicio_cngmd2025.csv) · 2022: <a href="https://en.www.inegi.org.mx/contenidos/programas/cngmd/2023/doc/cngmd2023_resultados_geogr_amb.pdf">INEGI, CNGMD 2023 results presentation</a></p>
+</section>
+<section id="sec-after">
+<h2>{{h:after}}</h2>
+<figure><div class="chart" id="stations"></div>
+{{figcaption:after}}</figure>
+<p class="source">INEGI, CNGMD 2025, transfer-station microdata (est_tran_cngmd2025.csv)</p>
+</section>
+<section id="sec-trend">
+<h2>{{h:trend}}</h2>
+<figure><div class="chart" id="trend"></div>{{figcaption:trend}}</figure>
+<p class="source"><a href="https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2022/EAP_MedAmb22.pdf#page=4">2010–2020, INEGI, Table 1, p. 4</a> · <a href="https://en.www.inegi.org.mx/contenidos/programas/cngmd/2023/doc/cngmd2023_resultados_geogr_amb.pdf#page=31">2022, INEGI, CNGMD 2023, slide 31</a> · <a href="https://www.inegi.org.mx/contenidos/programas/cngmd/2025/doc/cngmd_2025_resultados_ve.pdf#page=17">2024, INEGI, CNGMD 2025, p. 17</a></p>
+</section>
+<section id="sec-data" aria-labelledby="data">
+<h2 id="data">Data</h2>
+{{data}}
+<p class="source"><a href="https://www.inegi.org.mx/programas/cngmd/2025/">INEGI census data and documentation</a> · <a href="source/mexico-separate-collection-2024.ipynb">Replication notebook</a> · <a href="source/municipal_export.py">Municipal export script</a> · <a href="source/build_preview.py">Page build script</a></p>
+<p class="source"><a href="source/mexico-municipal-waste-2024.csv">Municipal data</a> · <a href="source/mexico-transfer-stations-2024.csv">Transfer-station data</a> · <a href="source/mexico-total-collection-2010-2024.csv">Historical collection data</a></p>
+</section>
+<section id="sec-challenges" aria-labelledby="challenges">
+<h2 id="challenges">Challenges</h2>
+{{challenges}}
+</section>
+<section id="sec-conclusions" aria-labelledby="conclusions">
+<h2 id="conclusions">Conclusions</h2>
+{{conclusions}}
+</section>
+<section id="sec-notes" aria-labelledby="notes-h">
+<h2 id="notes-h">Notes</h2>
+{{footnotes}}
+</section>
+<footer class="credits">
+<p class="source">Data: <a href="https://www.inegi.org.mx/programas/cngmd/2025/">INEGI, CNGMD 2025</a> · <a href="https://www.inegi.org.mx/programas/cngmd/2023/">INEGI, CNGMD 2023</a> · <a href="https://www.inegi.org.mx/programas/eic/2025/">INEGI, Intercensal Survey 2025</a> · <a href="https://www.gob.mx/conapo">CONAPO</a> · <a href="https://www.inegi.org.mx/servicios/catalogoUnico.html">INEGI, Marco Geoestadístico (December 2025)</a> · <a href="https://www.inegi.org.mx/programas/ccpv/2020/">INEGI, 2020 census</a> · <a href="https://www.gob.mx/cms/uploads/attachment/file/1078946/Diagn_stico_B_sico_Gesti_n_Integral_Residuos.pdf">SEMARNAT, DBGIR 2026</a> · Charts: <a href="https://vega.github.io/vega-lite/">Vega-Lite</a> · <a href="https://github.com/Claudia-Villanueva/Claudia-Villanueva.github.io">GitHub repository</a></p>
+
+</footer>
+</main>
+<script type="application/json" id="project-data">__PREVIEW_DATA__</script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5.33.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.23.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.29.0"></script>
+<script>
+const data = JSON.parse(document.getElementById("project-data").textContent);
+const C = {ink:"#17303a",soft:"#49616b",grid:"#e3e0d4",teal:"#1d6f82",tealL:"#86bdc6",tealD:"#0e4a5c",terra:"#d9642a",grey:"#8a8577",none:"#e9e5db",base:"#ece8de"};
+const ink = C.ink;
+const mobile = window.innerWidth < 700;
+const config = {view:{stroke:null},font:"system-ui",axis:{labelColor:ink,titleColor:ink,gridColor:C.grid,labelFontSize:11,titleFontSize:12},legend:{labelFontSize:11,labelColor:ink,symbolSize:110}};
+const common = {width:"container",background:null,autosize:{type:"fit-x",contains:"padding"},config};
+const hostWidth = id => Math.max(260, (document.getElementById(id) && document.getElementById(id).clientWidth) || 720);
+
+/* ---------- 1. two waffles, with clickable legends ---------- */
+const waffleW = Math.max(150, Math.min(400, Math.floor((hostWidth("national") - (mobile ? 14 : 48)) / 2)));
+const wafflePanel = p => ({width:waffleW,height:waffleW,data:{values:p.squares},
+  params:[{name:"pick_"+p.key,select:{type:"point",fields:["label"]},bind:"legend"}],
+  title:{text:p.title,subtitle:p.subtitle,anchor:"start",fontSize:mobile ? 15 : 20,subtitleFontSize:mobile ? 11 : 13,subtitleColor:C.soft,color:ink,offset:10},
+  mark:{type:"rect",cornerRadius:2},
+  encoding:{x:{field:"col",type:"ordinal",scale:{domain:Array.from({length:10},(_,k)=>k),paddingInner:.12,paddingOuter:0},axis:null},
+    y:{field:"row",type:"ordinal",scale:{domain:Array.from({length:10},(_,k)=>k),paddingInner:.12,paddingOuter:0},axis:null},
+    color:{field:"label",type:"nominal",scale:{domain:p.groups.map(g=>g.label),range:p.groups.map(g=>g.color)},legend:{title:null,orient:"bottom",direction:"vertical",symbolType:"square",labelFontSize:12,labelLimit:waffleW,rowPadding:4}},
+    opacity:{condition:{param:"pick_"+p.key,value:1},value:.2},
+    tooltip:[{field:"label",title:"Group (each square is 1 of 100)"}]}});
+const waffleSpec = {background:null,config,autosize:{type:"pad",contains:"padding"},
+  description:"Two small waffle charts of Mexico's 2,478 municipalities and boroughs in 2024, 100 squares each. "+data.waffle.panels.map(p=>p.title+" "+p.subtitle).join(". ")+". "+data.waffle.unspecified+" municipalities did not give a service status.",
+  hconcat:data.waffle.panels.map(wafflePanel),spacing:mobile ? 12 : 40,resolve:{scale:{color:"independent"}}};
+
+/* ---------- 2. separate collection by area ---------- */
+const withValue = (rows,field) => rows.map(d=>({...d,__v:d[field]}));
+const areasSpec = {...common,description:"Share of waste collected separately, by weight. "+data.areas.map(d=>d.label+" "+d.display).join("; ")+".",height:{step:46},
+  data:{values:withValue(data.areas,"share")},
+  encoding:{y:{field:"lines",type:"nominal",sort:data.areas.map(d=>d.lines),axis:{title:null,ticks:false,domain:false,labelLimit:230,labelExpr:"split(datum.label,'|')"}},
+    x:{field:"share",type:"quantitative",scale:{domain:[0,1],nice:false},axis:{title:"Share of waste collected separately, by weight",format:".0%",values:[0,.25,.5,.75,1]}}},
+  layer:[{params:[{name:"hov",select:{type:"point",on:"pointerover",clear:"pointerout"}}],mark:{type:"bar",size:26,cornerRadiusEnd:3},
+      encoding:{color:{field:"kind",type:"nominal",scale:{domain:["area","national","national2022"],range:["#4a9aa8","#0e4a5c","#cfc9b9"]},legend:null},
+        opacity:{condition:{param:"hov",value:1},value:.5},
+        tooltip:[{field:"label",title:"Area"},{field:"display",title:"Collected separately"},{field:"separateTonnes",type:"quantitative",title:"Separate (tonnes a day)",format:","},{field:"collectedTonnes",type:"quantitative",title:"All collected (tonnes a day)",format:","}]}},
+    {mark:{type:"text",align:"left",dx:7,fontSize:12,fontWeight:"bold",color:ink},encoding:{text:{field:"display"}}}]};
+
+/* ---------- 3. tile map of the states: three measures, hover and click ---------- */
+const tileMode = document.getElementById("tile-mode");
+const tileKey = document.getElementById("tile-legend");
+const tilePalette = {
+  unserved:[["None reported","#ece8dc"],["Under 2.5%","#fbd9bf"],["2.5% to under 5%","#f2a36f"],["5% to under 10%","#d9642a"],["10% or more","#8f3510"]],
+  separate:[["No separate collection","#e9e5db"],["Under 5%","#b8d9dc"],["5% to under 25%","#86bdc6"],["25% to under 75%","#4a9aa8"],["75% or more","#0e4a5c"]],
+  change:[["5 or more fewer","#1d6f82"],["1 to 4 fewer","#8cc3cd"],["No change","#ece8dc"],["1 to 3 more","#f2b48d"],["4 or more more","#d9642a"]]
+};
+function drawTileLegend() {
+  tileKey.replaceChildren();
+  for (const [label,color] of tilePalette[tileMode.value]) {
+    const item = document.createElement("li"), swatch = document.createElement("i");
+    swatch.style.backgroundColor = color; item.append(swatch, label); tileKey.append(item);
+  }
+}
+drawTileLegend();
+const tileFill = "tileMode === 'change' ? (datum.delta <= -5 ? '#1d6f82' : datum.delta < 0 ? '#8cc3cd' : datum.delta === 0 ? '#ece8dc' : datum.delta < 4 ? '#f2b48d' : '#d9642a') : tileMode === 'separate' ? (datum.sharePct <= 0 ? '#e9e5db' : datum.sharePct < 5 ? '#b8d9dc' : datum.sharePct < 25 ? '#86bdc6' : datum.sharePct < 75 ? '#4a9aa8' : '#0e4a5c') : (datum.rate <= 0 ? '#ece8dc' : datum.rate < 2.5 ? '#fbd9bf' : datum.rate < 5 ? '#f2a36f' : datum.rate < 10 ? '#d9642a' : '#8f3510')";
+const tileInk = "tileMode === 'change' ? (datum.delta <= -5 || datum.delta >= 4 ? 'white' : '#17303a') : tileMode === 'separate' ? (datum.sharePct >= 25 ? 'white' : '#17303a') : (datum.rate >= 5 ? 'white' : '#17303a')";
+const tileValue = "tileMode === 'change' ? (datum.delta === 0 ? (datum.without === 0 ? '–' : '0') : datum.delta > 0 ? '+' + datum.delta : '−' + abs(datum.delta)) : tileMode === 'separate' ? (datum.sharePct <= 0 ? '0' : datum.sharePct < 1 ? '<1%' : round(datum.sharePct) + '%') : (datum.without === 0 ? '–' : datum.rate < 10 ? format(datum.rate, '.1f') + '%' : round(datum.rate) + '%')";
+const tilesSpec = {...common,description:"Tile map of Mexico's 32 states, one tile each. Municipalities reporting no collection service: "+data.tiles.filter(d=>d.without>0).map(d=>d.name+" "+d.without+" of "+d.municipalities+" (2022: "+d.unserved2022+")").join(", ")+". Share of collected weight collected separately: "+data.tiles.filter(d=>d.sharePct>=5).map(d=>d.name+" "+d.sharePct.toFixed(1)+"%").join(", ")+".",
+  height:mobile ? 240 : 340,data:{values:data.tiles},
+  params:[{name:"tileMode",value:"unserved"}],
+  transform:[{calculate:"datum.without / datum.municipalities * 100",as:"rate"},{calculate:"datum.without - datum.unserved2022",as:"delta"},{calculate:tileFill,as:"fill"},{calculate:tileInk,as:"ink"},{calculate:tileValue,as:"value"}],
+  encoding:{x:{field:"col",type:"ordinal",scale:{domain:[0,1,2,3,4,5,6,7,8,9,10],paddingInner:.08,paddingOuter:0},axis:null},
+    y:{field:"row",type:"ordinal",scale:{domain:[0,1,2,3,4],paddingInner:.08,paddingOuter:0},axis:null}},
+  layer:[{params:[{name:"hoverTile",select:{type:"point",on:"pointerover",clear:"pointerout"}}],mark:{type:"rect",cornerRadius:4,stroke:"#17303a"},
+      encoding:{color:{field:"fill",type:"nominal",scale:null,legend:null},strokeWidth:{condition:{param:"hoverTile",empty:false,value:3},value:0},cursor:{value:"pointer"},
+        tooltip:[{field:"name",title:"State"},{field:"municipalities",title:"Municipalities"},{field:"without",title:"Without service, 2024"},{field:"rate",type:"quantitative",title:"Share without service (%)",format:".1f"},{field:"unserved2022",title:"Without service, 2022"},{field:"withSeparate",title:"Reporting separate collection"},{field:"sharePct",type:"quantitative",title:"Collected separately by weight (%)",format:".1f"}]}},
+    {mark:{type:"text",fontSize:10,fontWeight:"bold",dy:-6},encoding:{text:{field:"abbr"},color:{field:"ink",type:"nominal",scale:null}}},
+    {mark:{type:"text",fontSize:11,dy:8},encoding:{text:{field:"value"},color:{field:"ink",type:"nominal",scale:null}}}]};
+const tileDetails = document.getElementById("tile-details");
+function showTile(d) {
+  if (!tileDetails || !d) return;
+  const change = d.without - d.unserved2022;
+  tileDetails.textContent = d.name+" · "+d.without+" of "+d.municipalities+" municipalities without service in 2024 (2022: "+d.unserved2022+", change "+(change > 0 ? "+" : change < 0 ? "−" : "")+Math.abs(change)+") · "+d.sharePct.toFixed(1)+"% of collected weight collected separately";
+}
+showTile(data.tiles.find(d=>d.code==="20"));
+let setLookupState = () => {};
+
+/* ---------- 4. Oaxaca map: four views, hover, click ---------- */
+const dropdown = document.getElementById("municipality");
+const features = new Map(data.map.map(f=>[f.properties.cvegeo,f.properties]));
+for (const p of [...features.values()].sort((a,b)=>a.label.localeCompare(b.label,"es"))) dropdown.add(new Option(p.label,p.cvegeo));
+dropdown.value = "20067";
+const mode = document.getElementById("map-mode");
+const key = document.getElementById("map-legend");
+const serviceFeatures = [...features.values()].filter(p=>p.status==="Service reported");
+const accessBins = [["Under 50%",p=>p.access!==null&&p.access<50,"#b8d9dc"],["50% to under 80%",p=>p.access!==null&&p.access>=50&&p.access<80,"#86bdc6"],
+  ["80% to under 100%",p=>p.access!==null&&p.access>=80&&p.access<100,"#4a9aa8"],["100%",p=>p.access===100,"#0e4a5c"],["Access not reported",p=>p.access===null,"#e9e5db"]];
+const countStatus = s => [...features.values()].filter(p=>p.status===s).length;
+const accessKey = accessBins.map(([label,test,color])=>[label+" · "+serviceFeatures.filter(test).length,color])
+  .concat([["No service reported · "+countStatus("No service reported"),C.terra],["Unspecified · "+countStatus("Unspecified"),C.grey]]);
+const palette = {
+  people:[["Service reported",C.teal],["No service reported",C.terra],["Unspecified",C.grey]],
+  access:accessKey,
+  service:[["Service reported · "+countStatus("Service reported"),"#e6e1d4"],["No service reported · "+countStatus("No service reported"),C.terra],["Unspecified · "+countStatus("Unspecified"),C.grey]],
+  separate:[["No separate collection reported","#e9e5db"],["Under 25%","#b8d9dc"],["25% to under 75%","#4a9aa8"],["75% to 100%","#0e4a5c"],["No collection service",C.terra],["Unspecified",C.grey]]
+};
+function drawLegend() {
+  key.replaceChildren();
+  for (const [label,color] of palette[mode.value]) {
+    const item = document.createElement("li"), swatch = document.createElement("i");
+    swatch.style.backgroundColor = color; item.append(swatch, label); key.append(item);
+  }
+}
+function describeMunicipality() {
+  const p = features.get(dropdown.value);
+  const access = p.access === null ? (p.status === "Service reported" ? " · Access estimate not reported" : "") : " · "+p.access+"% estimated population access";
+  const separate = p.separate === null ? " · Separate collection share unavailable" : " · "+p.separate+"% collected separately by weight";
+  document.getElementById("map-details").textContent = p.name+" · "+p.status+(mode.value === "separate" ? separate : access)+" · "+p.population.toLocaleString("en")+" residents in 2020";
+}
+describeMunicipality(); drawLegend();
+const map = {...common,height:mobile ? 300 : 500,description:"Municipal collection service and separate collection in Oaxaca, 2024",
+  data:{values:data.map},projection:{type:"mercator"},
+  params:[{name:"selectedCode",value:"20067"},{name:"mapMode",value:"service"},{name:"highlightCodes",value:[]}],
+  layer:[
+    {params:[{name:"hoverMun",select:{type:"point",on:"pointerover",clear:"pointerout"}}],
+      transform:[{calculate:"mapMode === 'people' ? '#ece8de' : datum.properties.status === 'No service reported' ? '#d9642a' : datum.properties.status === 'Unspecified' ? '#8a8577' : mapMode === 'service' ? '#e6e1d4' : mapMode === 'access' ? (datum.properties.access === null ? '#e9e5db' : datum.properties.access < 50 ? '#b8d9dc' : datum.properties.access < 80 ? '#86bdc6' : datum.properties.access < 100 ? '#4a9aa8' : '#0e4a5c') : datum.properties.separate === null ? '#8a8577' : datum.properties.separate === 0 ? '#e9e5db' : datum.properties.separate < 25 ? '#b8d9dc' : datum.properties.separate < 75 ? '#4a9aa8' : '#0e4a5c'",as:"areaFill"},
+      {calculate:"length(highlightCodes) === 0 || indexof(highlightCodes, datum.properties.cvegeo) >= 0 ? 1 : 0.2",as:"fade"}],
+      mark:{type:"geoshape",cursor:"pointer"},
+      encoding:{color:{field:"areaFill",type:"nominal",scale:null,legend:null},opacity:{field:"fade",type:"quantitative",scale:null,legend:null},
+        stroke:{condition:{param:"hoverMun",empty:false,value:"#17303a"},value:"#fffdfa"},strokeWidth:{condition:{param:"hoverMun",empty:false,value:1.8},value:.45},
+        tooltip:[{field:"properties.name",title:"Municipality"},{field:"properties.status",title:"Collection service"},{field:"properties.access",type:"quantitative",title:"Estimated access (%)"},{field:"properties.separate",type:"quantitative",title:"Collected separately by weight (%)"},{field:"properties.population",type:"quantitative",title:"Residents (2020)",format:","}]}},
+    {data:{values:data.centroids},transform:[{calculate:"datum.status === 'No service reported' ? '#d9642a' : datum.status === 'Unspecified' ? '#8a8577' : '#1d6f82'",as:"dot"},
+        {calculate:"(mapMode === 'people' ? 0.85 : 0) * (length(highlightCodes) === 0 || indexof(highlightCodes, datum.code) >= 0 ? 1 : 0.18)",as:"op"}],
+      mark:{type:"circle",stroke:"#ffffff",strokeWidth:.5},encoding:{longitude:{field:"lon",type:"quantitative"},latitude:{field:"lat",type:"quantitative"},
+        size:{field:"pop",type:"quantitative",scale:{type:"sqrt",domain:[0,270955],range:[4,1000]},legend:null},color:{field:"dot",type:"nominal",scale:null,legend:null},opacity:{field:"op",type:"quantitative",scale:null,legend:null},
+        tooltip:[{field:"label",title:"Municipality"},{field:"pop",type:"quantitative",title:"Residents (2020)",format:","},{field:"status",title:"Collection service"}]}},
+    {transform:[{filter:"datum.properties.cvegeo === selectedCode"}],mark:{type:"geoshape",fillOpacity:0,stroke:"#17303a",strokeWidth:2.6}},
+    {data:{values:data.points},mark:{type:"circle",size:390,opacity:1,fill:"#17303a",stroke:"#fff",strokeWidth:1.8},encoding:{longitude:{field:"lon",type:"quantitative"},latitude:{field:"lat",type:"quantitative"}}},
+    {data:{values:data.points},mark:{type:"text",fontSize:11,fontWeight:"bold",color:"#fff"},encoding:{longitude:{field:"lon",type:"quantitative"},latitude:{field:"lat",type:"quantitative"},text:{field:"number"}}}]};
+
+/* ---------- 5. scatter: fitted line with a halo, clickable legend, brush linked to the map ---------- */
+const scatterRows = [...features.values()].map(p=>({label:p.label,pop:p.population,status:p.status,access:p.access,
+  y:p.status==="Service reported"?p.access:(p.status==="No service reported"?-9:-18),code:p.cvegeo,accessText:p.access===null?"Not reported":p.access+"%"}));
+const servedAccess = scatterRows.filter(d=>d.status==="Service reported" && d.access!==null).map(d=>d.access).sort((a,b)=>a-b);
+const medianAccess = servedAccess.length % 2 ? servedAccess[(servedAccess.length-1)/2] : (servedAccess[servedAccess.length/2-1]+servedAccess[servedAccess.length/2])/2;
+const trendSteps = [{filter:"datum.status === 'Service reported'"},{calculate:"log(datum.pop) / log(10)",as:"lp"},{loess:"access",on:"lp",bandwidth:.55},{calculate:"pow(10, datum.lp)",as:"popfit"}];
+const scatterSpec = {...common,description:"Scatter plot of Oaxaca's 570 municipalities. Horizontal axis: residents in 2020 on a log scale. Vertical axis: the municipality's own estimate of the share of residents with access to collection. Municipalities reporting no service or an unspecified status sit in bands below zero. "+scatterRows.filter(d=>d.status==="No service reported").length+" municipalities reported no service. The dashed line marks the median estimate among municipalities with service.",
+  height:mobile ? 300 : 400,data:{values:scatterRows},
+  params:[{name:"showTrend",value:true,bind:{input:"checkbox",name:"Show trend line (municipalities with service) "}}],
+  encoding:{x:{field:"pop",type:"quantitative",scale:{type:"log",domain:[60,400000]},axis:{title:"Residents in 2020 (log scale)",values:[100,300,1000,3000,10000,30000,100000,300000],format:",",grid:false}},
+    y:{field:"y",type:"quantitative",scale:{domain:[-26,106]},axis:{title:"Estimated access to collection (%)",values:[0,25,50,75,100]}}},
+  layer:[{params:[{name:"brush",select:{type:"interval"}},{name:"pick",select:{type:"point",fields:["status"]},bind:"legend"}],mark:{type:"point",filled:true,size:56,cursor:"crosshair"},
+      encoding:{opacity:{condition:{test:{and:[{param:"brush"},{param:"pick"}]},value:.8},value:.14},
+        color:{field:"status",type:"nominal",scale:{domain:["Service reported","No service reported","Unspecified"],range:[C.teal,C.terra,C.grey]},legend:{title:null,orient:"top",direction:"horizontal"}},
+        tooltip:[{field:"label",title:"Municipality"},{field:"pop",type:"quantitative",title:"Residents (2020)",format:","},{field:"status",title:"Service"},{field:"accessText",title:"Estimated access"}]}},
+    {transform:trendSteps,mark:{type:"line",color:"#ffffff",strokeWidth:10,strokeCap:"round",opacity:{expr:"showTrend ? 1 : 0"}},encoding:{x:{field:"popfit",type:"quantitative"},y:{field:"access",type:"quantitative"},tooltip:null}},
+    {transform:trendSteps,mark:{type:"line",color:"#0b2230",strokeWidth:4.5,strokeCap:"round",opacity:{expr:"showTrend ? 1 : 0"}},encoding:{x:{field:"popfit",type:"quantitative"},y:{field:"access",type:"quantitative"},tooltip:null}},
+    {data:{values:[{xmin:60,xmax:400000,y:medianAccess}]},mark:{type:"rule",strokeDash:[6,5],strokeWidth:1.5,color:"#17303a",opacity:.6},encoding:{x:{field:"xmin",type:"quantitative"},x2:{field:"xmax"},y:{field:"y",type:"quantitative"}}},
+    {data:{values:[{pop:400000,y:medianAccess,t:"Median: "+Math.round(medianAccess)+"%"}]},mark:{type:"text",align:"right",dx:-4,dy:-7,fontSize:11,fontWeight:"bold",color:"#17303a"},encoding:{x:{field:"pop",type:"quantitative"},y:{field:"y",type:"quantitative"},text:{field:"t"}}},
+    {data:{values:[{pop:400000,y:-9,t:"No service reported"},{pop:400000,y:-18,t:"Unspecified"}]},mark:{type:"text",align:"right",dx:-4,fontSize:10,color:C.soft},encoding:{x:{field:"pop",type:"quantitative"},y:{field:"y",type:"quantitative"},text:{field:"t"}}},
+    {transform:[{filter:"datum.code === '20067' || datum.code === '20190'"}],mark:{type:"point",size:230,fill:null,stroke:"#17303a",strokeWidth:2},encoding:{color:{value:"#17303a"}}},
+    {transform:[{filter:"datum.code === '20067'"}],mark:{type:"text",align:"right",dx:-12,dy:-2,fontSize:11,fontWeight:"bold",color:"#17303a"},encoding:{text:{field:"label"}}},
+    {transform:[{filter:"datum.code === '20190'"}],mark:{type:"text",align:"center",dy:-17,fontSize:11,fontWeight:"bold",color:"#17303a"},encoding:{text:{field:"label"}}}]};
+
+/* ---------- 6. practices: 2022 to 2024 dumbbells with change labels and a clickable year legend ---------- */
+const dumbRows = data.dumbbell.map(d=>{const dl = d.c2024 - d.c2022; return {...d,deltaText:dl === 0 ? "0" : (dl > 0 ? "+" : "−")+Math.abs(dl),xmax:Math.max(d.c2022,d.c2024)};});
+const practicesSpec = {...common,description:"Practices reported by municipalities with no collection service, 2022 and 2024, in number of municipalities. "+data.dumbbell.map(d=>d.label+": 2022 "+d.c2022+", 2024 "+d.c2024).join("; ")+".",height:{step:50},
+  data:{values:dumbRows},
+  encoding:{y:{field:"lines",type:"nominal",sort:data.dumbbell.map(d=>d.lines),axis:{title:null,ticks:false,domain:false,labelLimit:230,labelExpr:"split(datum.label,'|')"}}},
+  layer:[{mark:{type:"rule",strokeWidth:4,color:"#d8cfc0"},encoding:{x:{field:"c2022",type:"quantitative",scale:{domain:[-6,168],nice:false},axis:{title:"Municipalities reporting the practice (more than one answer possible)",values:[0,25,50,75,100,150]}},x2:{field:"c2024"}}},
+    {params:[{name:"pickYear",select:{type:"point",fields:["year"]},bind:"legend"}],transform:[{fold:["c2022","c2024"],as:["key","count"]},{calculate:"datum.key === 'c2022' ? '2022' : '2024'",as:"year"},{calculate:"datum.key === 'c2022' ? datum.d2022 : datum.d2024",as:"shown"}],
+      mark:{type:"point",filled:true,size:170,stroke:"#ffffff",strokeWidth:1.5},
+      encoding:{x:{field:"count",type:"quantitative"},opacity:{condition:{param:"pickYear",value:1},value:.2},color:{field:"year",type:"nominal",scale:{domain:["2022","2024"],range:["#d9b8a0",C.terra]},legend:{title:null,orient:"top",direction:"horizontal"}},
+        tooltip:[{field:"label",title:"Practice"},{field:"year",title:"Year"},{field:"shown",title:"Municipalities"}]}},
+    {transform:[{fold:["c2022","c2024"],as:["key","count"]},{filter:"datum.key === 'c2024'"}],mark:{type:"text",dy:-15,fontSize:11,fontWeight:"bold",color:ink},encoding:{x:{field:"count",type:"quantitative"},text:{field:"count"}}},
+    {transform:[{fold:["c2022","c2024"],as:["key","count"]},{filter:"datum.key === 'c2022'"}],mark:{type:"text",dy:17,fontSize:11,color:"#8a5a35"},encoding:{x:{field:"count",type:"quantitative"},text:{field:"count"}}},
+    {mark:{type:"text",align:"left",dx:18,fontSize:12,fontWeight:"bold",color:C.soft},encoding:{x:{field:"xmax",type:"quantitative"},text:{field:"deltaText"}}}]};
+
+/* ---------- 7. transfer stations: one dot per station ---------- */
+const stationStates = [...new Set(data.stationDots.map(d=>d.state))];
+const stationsSpec = {...common,description:"Each dot is one of 169 listed transfer stations, grouped by state. "+data.stationDots.filter(d=>d.sorting).length+" reported sorting. "+stationStates.map(s=>s+": "+data.stationDots.filter(d=>d.state===s&&d.sorting).length+" of "+data.stationDots.filter(d=>d.state===s).length).join("; ")+".",
+  height:{step:17},data:{values:data.stationDots},
+  encoding:{y:{field:"state",type:"nominal",sort:stationStates,axis:{title:null,ticks:false,domain:false,labelLimit:190}},
+    x:{field:"idx",type:"quantitative",scale:{domain:[0,Math.max(...data.stationDots.map(d=>d.idx))+1],nice:false},axis:{title:"Each dot is one listed transfer station",values:[0,5,10,15,20,25],grid:false}}},
+  layer:[{params:[{name:"pickStation",select:{type:"point",fields:["status"]},bind:"legend"}],mark:{type:"circle",size:105},
+      encoding:{opacity:{condition:{param:"pickStation",value:1},value:.18},color:{field:"status",type:"nominal",scale:{domain:["Reported sorting","Did not report sorting"],range:[C.teal,"#cfcabb"]},legend:{title:null,orient:"top",direction:"horizontal",labelLimit:260,columnPadding:24}},
+        tooltip:[{field:"state",title:"State"},{field:"status",title:"Station"}]}}]};
+
+/* ---------- 8. trend ---------- */
+const trend = {...common,description:"Reported average daily collection in Mexico, in thousand tonnes: "+data.trend.map(d=>d.year+" "+d.thousandTonnes.toFixed(1)).join(", ")+".",height:250,data:{values:data.trend},
+  encoding:{x:{field:"year",type:"quantitative",scale:{domain:[2010,2024],nice:false},axis:{title:null,values:[2010,2014,2018,2022,2024],format:"d",grid:false}},y:{field:"thousandTonnes",type:"quantitative",title:"Thousand tonnes a day",scale:{zero:true,domain:[0,130],nice:false},axis:{values:[0,20,40,60,80,100,120]}},tooltip:[{field:"year",type:"quantitative",title:"Year",format:"d"},{field:"thousandTonnes",type:"quantitative",title:"Thousand tonnes a day",format:".2f"}]},
+  layer:[{mark:{type:"area",color:C.teal,opacity:.12}},{mark:{type:"line",color:C.teal,strokeWidth:3.5,point:{filled:true,size:70,color:C.teal}}},
+    {transform:[{filter:"datum.year === 2010"}],mark:{type:"text",align:"left",dx:8,dy:17,fontSize:12,fontWeight:"bold",color:ink},encoding:{text:{field:"thousandTonnes",type:"quantitative",format:".1f"}}},
+    {transform:[{filter:"datum.year === 2024"}],mark:{type:"text",align:"right",dx:-8,dy:-13,fontSize:12,fontWeight:"bold",color:ink},encoding:{text:{field:"thousandTonnes",type:"quantitative",format:".1f"}}}]};
+const options = {actions:{export:true,source:false,compiled:false,editor:false},renderer:"svg"};
+const quiet = {actions:false,renderer:"svg"};
+
+function addTable(chartId, headers, rows, scrollable = false) {
+  const figure = document.getElementById(chartId)?.closest("figure");
+  if (!figure) return;
+  const details = document.createElement("details");
+  details.className = "data-table";
+  const label = document.createElement("summary");
+  label.textContent = "View the data as a table";
+  const table = document.createElement("table");
+  const head = table.createTHead().insertRow();
+  headers.forEach(text => { const th = document.createElement("th"); th.scope = "col"; th.textContent = text; head.append(th); });
+  const body = table.createTBody();
+  rows.forEach(row => { const tr = body.insertRow(); row.forEach(value => { tr.insertCell().textContent = value; }); });
+  details.append(label);
+  if (scrollable) {
+    const scroll = document.createElement("div");
+    scroll.className = "map-table-scroll";
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", "Oaxaca municipal data table");
+    scroll.append(table);
+    details.append(scroll);
+  } else {
+    details.append(table);
+  }
+  figure.append(details);
+}
+function addFacts(chartId, block) {
+  const figure = document.getElementById(chartId)?.closest("figure");
+  if (!figure || !block) return;
+  const wrap = document.createElement("div");
+  wrap.className = "facts-block";
+  const title = document.createElement("p");
+  title.className = "facts-title";
+  title.textContent = block.title;
+  const list = document.createElement("dl");
+  list.className = "facts";
+  block.items.forEach(item => {
+    const box = document.createElement("div");
+    const dt = document.createElement("dt"); dt.textContent = item.label;
+    const dd = document.createElement("dd"); dd.textContent = item.value;
+    box.append(dt, dd); list.append(box);
+  });
+  wrap.append(title, list);
+  const note = document.createElement("p");
+  note.className = "source";
+  block.source.forEach(([text, href], i) => {
+    if (i) note.append(" · ");
+    const a = document.createElement("a"); a.href = href; a.textContent = text; note.append(a);
+  });
+  wrap.append(note);
+  figure.append(wrap);
+}
+const chartLinks = {
+  national:[["Data (CSV)","source/mexico-municipal-waste-2024.csv"]],
+  areas:[["Data (CSV)","source/mexico-municipal-waste-2024.csv"],["2022 figures (CSV)","source/mexico-2022-comparison.csv"],["Household survey (CSV)","source/inegi-household-survey-2025.csv"]],
+  tiles:[["State data (CSV)","source/mexico-state-waste-2024.csv"],["2022 figures (CSV)","source/mexico-2022-comparison.csv"]],
+  map:[["Municipal data (CSV)","source/mexico-municipal-waste-2024.csv"],["Boundaries (GeoJSON)","source/oaxaca-slim.geojson"]],
+  scatter:[["Municipal data (CSV)","source/mexico-municipal-waste-2024.csv"]],
+  practices:[["2022 figures (CSV)","source/mexico-2022-comparison.csv"],["INEGI microdata (ZIP)","source/conjunto_de_datos_rec_rsu_cngmd2025_csv.zip"],["Household survey (CSV)","source/inegi-household-survey-2025.csv"]],
+  stations:[["Station data (CSV)","source/mexico-transfer-stations-2024.csv"],["SEMARNAT figures (CSV)","source/semarnat-dbgir-2026-figures.csv"]],
+  trend:[["Data (CSV)","source/mexico-total-collection-2010-2024.csv"]]
+};
+function addChartLinks() {
+  Object.entries(chartLinks).forEach(([id, links]) => {
+    const figure = document.getElementById(id)?.closest("figure");
+    if (!figure) return;
+    const p = document.createElement("p");
+    p.className = "chart-links";
+    [...links, ["Build script","source/build_preview.py"]].forEach(([text, href], i) => {
+      if (i) p.append(" · ");
+      const a = document.createElement("a"); a.href = href; a.textContent = text; p.append(a);
+    });
+    figure.append(p);
+  });
+}
+const charts = [["#national",waffleSpec,options],["#areas",areasSpec,options],["#tiles",tilesSpec,options],["#map",map,options],["#scatter",scatterSpec,options],["#practices",practicesSpec,options],["#stations",stationsSpec,options],["#trend",trend,options]];
+async function renderCharts(){
+  const results = await Promise.allSettled(charts.map(([id,spec,opt])=>vegaEmbed(id,spec,opt)));
+  results.forEach((r,i)=>{if(r.status==="rejected"){const el=document.querySelector(charts[i][0]); if(el) el.textContent="This chart could not load."; console.error(charts[i][0],r.reason);}});
+  const get = id => results[charts.findIndex(c=>c[0]===id)];
+  const mapResult = get("#map"), tileResult = get("#tiles"), scatterResult = get("#scatter");
+  addFacts("tiles", data.facts.states);
+  addFacts("areas", data.facts.hh_separation);
+  addFacts("practices", data.facts.hh_disposal);
+  addFacts("map", data.facts.map);
+  addFacts("stations", data.facts.stations);
+  const pct = v => v === null ? "Unavailable" : v + "%";
+  addTable("national",["Measure","Municipalities","Share of 2,478"],data.waffle.table.map(g=>[g.label,g.count.toLocaleString("en"),(100*g.share).toFixed(1)+"%"]));
+  addTable("areas",["Area","Share collected separately","Separate (tonnes a day)","All collected (tonnes a day)"],data.areas.map(d=>[d.label,d.display,d.separateTonnes.toLocaleString("en"),d.collectedTonnes.toLocaleString("en")]));
+  addTable("tiles",["State","Municipalities","Without service, 2024","Without service, 2022","Reporting separate collection","Collected separately by weight"],[...data.tiles].sort((a,b)=>b.without-a.without||a.name.localeCompare(b.name,"es")).map(d=>[d.name,d.municipalities,d.without,d.unserved2022,d.withSeparate,d.sharePct.toFixed(1)+"%"]));
+  addTable("map",["Municipality","Collection service","Estimated population access","Separate collection by weight"],[...features.values()].sort((a,b)=>a.label.localeCompare(b.label,"es")).map(p=>[p.label,p.status,pct(p.access),pct(p.separate)]),true);
+  addTable("practices",["Practice reported","2022","2024"],data.dumbbell.map(d=>[d.label,d.d2022,d.d2024]));
+  addTable("stations",["State","Listed stations","Reported sorting"],stationStates.map(s=>[s,data.stationDots.filter(d=>d.state===s).length,data.stationDots.filter(d=>d.state===s&&d.sorting).length]));
+  addTable("trend",["Year","Thousand tonnes a day"],data.trend.map(d=>[d.year,d.thousandTonnes.toFixed(2)]));
+  addChartLinks();
+
+  // tile map: selector, click to read a state and to set the lookup
+  tileMode.addEventListener("change",()=>{drawTileLegend(); if(tileResult.status==="fulfilled") tileResult.value.view.signal("tileMode",tileMode.value).runAsync();});
+  if (tileResult.status==="fulfilled") tileResult.value.view.addEventListener("click",(_,item)=>{const d = item && item.datum; if (d && d.code) {showTile(d); setLookupState(d.code);}});
+
+  // scatter: dragging a box highlights those municipalities on the map
+  if (scatterResult.status==="fulfilled" && mapResult.status==="fulfilled") {
+    try {
+      const scatterView = scatterResult.value.view;
+      scatterView.addSignalListener("brush",(_,value)=>{
+        try {
+          const x = (value && value.pop) || scatterView.signal("brush_pop");
+          const y = (value && value.y) || scatterView.signal("brush_y");
+          const codes = (x && y) ? scatterRows.filter(d=>d.pop>=Math.min(...x)&&d.pop<=Math.max(...x)&&d.y>=Math.min(...y)&&d.y<=Math.max(...y)).map(d=>d.code) : [];
+          mapResult.value.view.signal("highlightCodes",codes).runAsync();
+        } catch (error) { console.error(error); }
+      });
+    } catch (error) { console.error("Scatter-to-map link unavailable", error); }
+  }
+
+  // Oaxaca map: buttons, list, views and clicks
+  const buttons = [...document.querySelectorAll("[data-place]")];
+  function selectPlace() {
+    describeMunicipality();
+    buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.place===dropdown.value)));
+    if (mapResult.status==="fulfilled") mapResult.value.view.signal("selectedCode",dropdown.value).runAsync();
+  }
+  dropdown.addEventListener("change",selectPlace);
+  mode.addEventListener("change",()=>{
+    drawLegend(); describeMunicipality();
+    if (mapResult.status==="fulfilled") mapResult.value.view.signal("mapMode",mode.value).runAsync();
+  });
+  if (mapResult.status==="fulfilled") {
+    mapResult.value.view.addEventListener("click",(_,item)=>{
+      const code = item && item.datum && (item.datum.properties ? item.datum.properties.cvegeo : item.datum.code);
+      if (code && features.has(code)) {dropdown.value = code; selectPlace();}
+    });
+  }
+  buttons.forEach(button=>button.addEventListener("click",()=>{dropdown.value = button.dataset.place; selectPlace();}));
+}
+
+(function drawLookup(){
+  const stateSel = document.getElementById("lk-state"), munSel = document.getElementById("lk-mun"), out = document.getElementById("lk-result");
+  if (!stateSel) return;
+  const byState = new Map();
+  data.lookup.rows.forEach(r => { if (!byState.has(r[2])) byState.set(r[2], []); byState.get(r[2]).push(r); });
+  data.lookup.states.forEach(s => stateSel.add(new Option(s.name, s.code)));
+  const item = (label, value) => {
+    const box = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = label; dd.textContent = value; box.append(dt, dd); return box;
+  };
+  function show() {
+    const r = data.lookup.rows.find(x => x[0] === munSel.value);
+    if (!r) return;
+    const served = r[3] === "yes";
+    const status = served ? "Service reported" : (r[3] === "no" ? "No service reported" : "Not specified");
+    out.replaceChildren(
+      item("Collection service", status),
+      item("Estimated population access", r[4] === null ? "Not reported" : r[4] + "%"),
+      item("Waste collected, tonnes a day", served ? (r[5] / 1000).toLocaleString("en", {maximumFractionDigits: 1}) : "–"),
+      item("Collected separately, share of its collection", !served ? "–" : (r[7] === "yes" ? (r[6] === null ? "Reported" : r[6] + "%") : "Not reported")));
+    const f = features.get(r[0]);
+    if (f) out.append(item("Residents, 2020 census", f.population.toLocaleString("en")));
+  }
+  function fillMunicipalities(preferred) {
+    munSel.replaceChildren();
+    const rows = [...byState.get(stateSel.value)].sort((a, b) => a[1].localeCompare(b[1], "es"));
+    const seen = new Set(), dup = new Set();
+    rows.forEach(r => { if (seen.has(r[1])) dup.add(r[1]); seen.add(r[1]); });
+    rows.forEach(r => munSel.add(new Option(dup.has(r[1]) ? r[1] + " (" + r[0] + ")" : r[1], r[0])));
+    if (preferred) munSel.value = preferred;
+    show();
+  }
+  stateSel.addEventListener("change", () => fillMunicipalities());
+  munSel.addEventListener("change", show);
+  stateSel.value = "20";
+  fillMunicipalities("20067");
+  setLookupState = code => { stateSel.value = code; fillMunicipalities(); };
+  const pickFrom = rows => { const r = rows[Math.floor(Math.random() * rows.length)]; stateSel.value = r[2]; fillMunicipalities(r[0]); };
+  document.getElementById("lk-random").addEventListener("click", () => pickFrom(data.lookup.rows));
+  document.getElementById("lk-none").addEventListener("click", () => pickFrom(data.lookup.rows.filter(r => r[3] === "no")));
+})();
+renderCharts();
+</script>
+</body>
+</html>

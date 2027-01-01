@@ -1,0 +1,25 @@
+topic,item,value,unit,reference_year,page,original_source,note
+generation_estimate,Mexico,139902,tonnes per day,2022,31,SEMARNAT estimate (per-capita method),Estimate from 185 municipal studies; not an INEGI measurement
+collected,Mexico,108146,tonnes per day,2022,31,INEGI CNGMD 2023,Matches INEGI's 108 146 272 kg per day
+collection_coverage_of_generation,Mexico,0.773,share,2022,31,SEMARNAT calculation using INEGI data,Tonnes collected divided by estimated generation; not the same as population access
+population,Mexico,129960600,people,2022,31,CONAPO mid-year projection,Used by SEMARNAT as the 2022 population
+transfer_stations,Mexico,132,facilities,2022,55,INEGI CNGMD 2023,In 112 municipalities of 25 states
+transfer_stations_transfer_only,Mexico,37,facilities,2022,55,INEGI CNGMD 2023,
+transfer_stations_with_separation,Mexico,43,facilities,2022,55,INEGI CNGMD 2023,
+transfer_stations_with_temporary_storage,Mexico,60,facilities,2022,55,INEGI CNGMD 2023,
+transfer_stations_with_compaction,Mexico,13,facilities,2022,55,INEGI CNGMD 2023,
+sorting_plants,Mexico,39,facilities,2022,31,INEGI CNGMD 2023,A different facility type from transfer stations; in 37 municipalities of 19 states
+composting_facilities,Mexico,14,facilities,2022,31,INEGI CNGMD 2023,In 14 municipalities of 7 states
+collection_centres,Mexico,18573,facilities,2022,31,INEGI DENUE 2022 and CNGMD 2023,99.6% private
+final_disposal_sites,Mexico,2250,facilities,2022,31,INEGI CNGMD 2023,Receive 98 047 tonnes per day in 1 675 municipalities
+final_disposal_inflow,Mexico,98047,tonnes per day,2022,31,INEGI CNGMD 2023,
+sanitary_landfills,Mexico,52,facilities,2022,31,SEMARNAT classification under NOM-083-SEMARNAT-2003,All other sites classed as not controlled
+sanitary_landfill_inflow,Mexico,15254.605,tonnes per day,2022,31,SEMARNAT classification,DBGIR says 15.6% of waste generated; 15254.605 divided by 98047 gives 15.6%; divided by 139902 gives 10.9% - check the table before quoting
+separate_collection_tonnes,Mexico,14679.24,tonnes per day,2022,50,INEGI CNGMD 2023,INEGI's deck gives 14 687 242 kg per day; SEMARNAT's table total differs slightly
+separate_collection_mexico_city,Mexico City,12676.21,tonnes per day,2022,50,INEGI CNGMD 2023,81.48% of separately collected weight
+separate_collection_oaxaca,Oaxaca,257.90,tonnes per day,2022,50,INEGI CNGMD 2023,11.00% of Oaxaca's collected weight in 2022; compare with 50.9% in 2024 only with care
+unserved_jurisdictions,Mexico,150,municipalities,2022,49,INEGI CNGMD 2023,
+unserved_waste_estimate,Mexico,528.3,tonnes per day,2022,49,SEMARNAT estimate,Estimated generation in municipalities without service
+unserved_waste_estimate,Oaxaca,340.09,tonnes per day,2022,49,SEMARNAT estimate,127 municipalities
+traceability_statement,Mexico,,,2022,29,SEMARNAT,The diagnostic says flows after collection (collection centres; recycling; composting; informal recovery) are not fully documented so a national mass balance is not possible
+federal_budget_statement,Mexico,,,2022,32,SEMARNAT,No federal budget line for solid-waste management after 2013-2018; Banobras is the only financing source

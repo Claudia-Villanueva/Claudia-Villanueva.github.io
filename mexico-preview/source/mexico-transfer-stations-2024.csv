@@ -1,0 +1,27 @@
+state_code,state,stations,with_sorting
+01,Aguascalientes,5,0
+02,Baja California,6,0
+05,Coahuila de Zaragoza,9,0
+06,Colima,1,0
+07,Chiapas,6,1
+08,Chihuahua,2,0
+09,Ciudad de México,27,0
+10,Durango,1,1
+11,Guanajuato,1,1
+13,Hidalgo,8,3
+14,Jalisco,13,5
+15,Estado de México,22,5
+16,Michoacán de Ocampo,2,1
+17,Morelos,6,4
+19,Nuevo León,6,0
+20,Oaxaca,17,12
+21,Puebla,2,1
+22,Querétaro,4,2
+23,Quintana Roo,2,0
+24,San Luis Potosí,4,0
+26,Sonora,2,0
+27,Tabasco,1,1
+28,Tamaulipas,4,0
+30,Veracruz de Ignacio de la Llave,15,2
+31,Yucatán,2,0
+32,Zacatecas,1,0

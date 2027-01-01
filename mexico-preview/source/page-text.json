@@ -1,0 +1,99 @@
+{
+  "title": "Mexico’s Uneven Path to a Circular Economy",
+  "subtitle": "For some people, having their waste collected is part of daily life. Others have to manage it themselves.",
+  "description": "A baseline for municipal waste collection in Mexico, with an interactive map of Oaxaca, separate collection data and a 2010–2024 collection trend.",
+  "caption_style": "long",
+  "opening": "In 2024, Oaxaca de Juárez, the capital of Oaxaca in southern Mexico, reported collecting an average of 800 tonnes of waste a day,[^1] all of it collected separately.[^2] In the same state, San Juan Cotzocón reported no collection service. Using 2020 census populations,[^3] it was the largest by population of the 118 Oaxaca municipalities[^4] that reported no service in 2024. How common was this across Mexico, and where was waste collected separately?",
+  "law": "In January 2026, Mexico published its General Circular Economy Law,[^5] which seeks to keep products and materials in use for longer and to reduce waste. The 2024 figures describe collection before the law and provide a baseline for later comparison.",
+  "steps_note": "This page covers the first three steps, which the municipal census measures. The quantity recycled or reused is not measured.",
+  "aims": [
+    "In a circular economy, products and materials stay in use for longer. Collecting waste, keeping it apart and sorting it are part of that process, and this page examines those steps to show where the path is uneven.",
+    "I compare municipalities across Mexico by whether they reported a collection service in 2024 and the proportion of their waste collected separately, and I map the pattern in Oaxaca. I then examine what municipalities reported that residents do where there is no service, including burning. I also count the transfer stations that reported sorting, and I trace reported daily collection from 2010 to 2024."
+  ],
+  "headings": {
+    "how": "Collection was widespread. Separate collection was less common.",
+    "areas": "Mexico City stands out for separate collection",
+    "where": "Oaxaca had 118 of the 143 municipalities with no collection service",
+    "lookup": "Look up any municipality",
+    "oaxaca": "118 Oaxaca municipalities reported no collection service",
+    "access": "About half of Oaxaca's municipalities with collection estimated access at 76% or less",
+    "practices": "Burning was the leading reported practice where there was no collection",
+    "after": "About one in four transfer stations reported sorting",
+    "trend": "More waste was collected in 2024 than in 2010"
+  },
+  "captions_long": {
+    "how": [
+      "Percentage of Mexico's 2,478 municipalities in 2024, including Mexico City's 16 boroughs. Separate collection is included in general collection and refers to organic and inorganic waste kept apart at the source. Thirteen municipalities did not report their service status.",
+      "Each panel has 100 squares, and each square represents about 1% of municipalities. The 13 municipalities without a reported status (0.5%) are not shown."
+    ],
+    "areas": [
+      "In 2024, Mexico City reported that 86.4% of the waste it collected was collected separately, by weight. In the rest of Mexico, the figure was 3.7%. Oaxaca reported 50.9%, falling to 29.9% when Oaxaca de Juárez is excluded. Each percentage is based on the weight collected in that area.",
+      "In 2022, Mexico reported collecting about 108,146 tonnes of waste a day, of which 13.6% was collected separately.[^6] The figure was 15.4% in 2024. The comparison should be read with care, because reporting coverage differed between editions.",
+      "Household figures measure a different step. In INEGI's 2025 Intercensal Survey, 47.4% of occupied homes reported separating organic and inorganic waste.[^7] The survey measures what homes do, while the chart measures the percentage of collected waste, by weight."
+    ],
+    "where_hint": "Use the selector to switch between the three measures. Hover over a tile to see its figures, or select it to read them below. Percentages and counts refer to municipalities, which differ widely in population.",
+    "where": [
+      "INEGI recorded 127 Oaxaca municipalities reporting no service in 2022 and 118 in 2024.[^8] Population figures for the earlier count use CONAPO's 2022 estimates, and those for 2024 use INEGI's 2020 census, so they should not be read as a change in the number of residents affected."
+    ],
+    "lookup_hint": "Select a state and then a municipality, or try a random one.",
+    "oaxaca_hint": "Choose a view, then select a municipality on the map or in the list. In the residents view, circle area shows the number of residents.",
+    "oaxaca": [
+      "The separate collection view shows the proportion of each municipality's reported collection, by weight. The access view uses each municipality's own estimate of the proportion of its population with general collection. Ten municipalities did not report their service status, including Huautla de Jiménez, which had 31,710 residents in the 2020 census. Municipal boundaries are from December 2025."
+    ],
+    "access": [
+      "Each dot is an Oaxaca municipality. The horizontal axis shows population in 2020 on a log scale, so equal steps represent multiples of population. The vertical axis shows each municipality's own estimate of access. Municipalities that reported no service, or did not report their status, appear in two separate bands below the percentage scale. The dashed line marks the median, 76%."
+    ],
+    "practices": [
+      "Each pair of dots shows how many municipalities reported a practice in 2022 and in 2024, and the line connects the two counts. Municipalities could report several practices. Burning was the leading reported practice in both years, cited by 133 of the 150 municipalities without collection in 2022[^9] and 124 of 143 in 2024.",
+      "In INEGI's 2025 Intercensal Survey, 28.9% of occupied homes in Oaxaca reported burning or burying waste.[^10] This estimate covers occupied homes across the state, while the chart counts municipalities that reported having no service."
+    ],
+    "after": [
+      "Of the 169 listed transfer stations, 39 reported sorting materials in 2024. A transfer station is where waste moves from collection vehicles into larger vehicles for onward transport. The figures count stations that reported a sorting function, not the quantity sorted or recycled."
+    ],
+    "trend": [
+      "Reported average daily collection across Mexico, in thousands of tonnes. The series measures total collection, including both mixed and separately collected waste."
+    ]
+  },
+  "captions_short": {
+    "how": [
+      "Collection was widespread. Percentage of Mexico's 2,478 municipalities in 2024, including Mexico City's 16 boroughs. Thirteen did not report their status and are not shown."
+    ],
+    "areas": [
+      "Mexico City stands out. Mexico City reported 86.4% of its collected waste as collected separately, against 3.7% in the rest of Mexico. Nationally, the figure was 13.6% in 2022 and 15.4% in 2024, though reporting coverage differed."
+    ],
+    "where": [
+      "Oaxaca had 118 of the 143. INEGI recorded 127 Oaxaca municipalities without service in 2022 and 118 in 2024, using different population years."
+    ],
+    "oaxaca": [
+      "Oaxaca map. Circle area shows residents in the 2020 census. Access is each municipality's own estimate. Ten did not report their status."
+    ],
+    "access": [
+      "Scatter. Each dot is an Oaxaca municipality, with population on a log scale. Access is the municipality's own estimate. Those without a service or status sit below the scale."
+    ],
+    "practices": [
+      "Burning. Each pair of dots shows municipalities reporting a practice in 2022 and 2024. Burning led in both years, with 133 of 150 and 124 of 143. In Oaxaca, 28.9% of occupied homes reported burning or burying waste."
+    ],
+    "after": [
+      "Transfer stations. A transfer station moves waste from collection vehicles into larger ones. The figures count stations reporting sorting, not the quantity sorted."
+    ],
+    "trend": [
+      "Trend. Reported average daily collection, in thousands of tonnes, mixed and separate."
+    ]
+  },
+  "data": "I used the municipal government census of INEGI, Mexico's national statistics office, to examine waste collection in 2024. For each municipality and Mexico City borough, it records whether a collection service was reported, the proportion of the population estimated to have access, and the weight collected separately. Municipalities report these figures themselves, so they describe what each reported. The 2023 census, covering 2022, and INEGI's published series for 2010 to 2024 provide the comparisons over time. The 2025 Intercensal Survey of households, CONAPO's 2022 population estimates and SEMARNAT's figures on transfer stations, sorting plants and disposal sites provide context. For the Oaxaca map, I linked the census records to INEGI's municipal boundaries and used 2020 census populations. Python scripts read the original files, check the national totals and rebuild the page.",
+  "challenges": "The sources refer to different years and units. The collection data describe 2024, the population counts come from 2020, and the map uses boundaries from December 2025. To combine them, I matched all 570 Oaxaca municipalities using their five-digit codes and converted kilograms and tonnes into a single unit before calculating proportions. Municipalities that did not report their service status are kept separate from those that reported no service. A small number of places account for a large proportion of the tonnage, so I show separate collection with and without Mexico City and Oaxaca de Juárez.",
+  "conclusions": "In 2024, 143 of Mexico's 2,478 municipalities (5.8%) reported no collection service, and 118 of them were in Oaxaca. Separate collection was also concentrated, but in a different place. Mexico City reported 86.4% of its collected waste as collected separately, against 3.7% in the rest of Mexico, and it accounted for about 79% of the weight collected separately nationwide. Burning was the leading reported practice where there was no collection, cited by 124 of the 143 municipalities. Mexico's path is therefore uneven in the reach of collection and in its separation.",
+  "recommendations": "Two priorities follow. Where there is no service, state and local authorities could begin by assessing options for basic collection, using population figures and local information to establish the number of people affected and the places where burning is common. Where collection exists, future surveys could track the proportion collected separately, the quantity sorted and where it ends up. Repeating these measures would allow later results to be compared with the 2024 baseline.",
+  "footnotes": [
+    "INEGI (Instituto Nacional de Estadística y Geografía, Mexico's national statistics office), Censo Nacional de Gobiernos Municipales y Demarcaciones Territoriales de la Ciudad de México (CNGMD) 2025, municipal microdata, reference year 2024.",
+    "Separate collection means that households divide their waste into organic and inorganic, and the two are collected apart. INEGI, CNGMD 2025 executive report, pp. 17–18.",
+    "INEGI, 2020 population census.",
+    "A municipality is a local government. In this page the term also includes Mexico City's 16 boroughs.",
+    "Ley General de Economía Circular, Diario Oficial de la Federación, 19 January 2026.",
+    "INEGI, CNGMD 2023 results presentation, for the 2022 figures. The 2024 figure is from INEGI, CNGMD 2025.",
+    "INEGI, Encuesta Intercensal 2025, housing results, solid waste.",
+    "INEGI, CNGMD 2023 results presentation (2022) and CNGMD 2025 (2024). Population estimates for 2022 from CONAPO (Consejo Nacional de Población). Population counts for 2020 from INEGI, 2020 population census.",
+    "INEGI, CNGMD 2023 results presentation (2022) and CNGMD 2025 (2024).",
+    "INEGI, Encuesta Intercensal 2025, housing results, solid waste, Oaxaca."
+  ]
+}
