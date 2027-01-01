@@ -71,6 +71,19 @@ sup a{text-decoration:none;font-weight:600;padding:0 1px}sup a:focus-visible,ol.
 section h3{font-size:1.15rem;margin:1.3rem 0 .3rem}
 ol.footnotes{font-size:.86rem;color:var(--soft);padding-left:1.3rem;margin:.4rem 0}ol.footnotes li{margin:.35rem 0}ol.footnotes a{color:var(--soft)}
 section[id], li[id], sup a[id]{scroll-margin-top:64px}
+/* centred layout: a centred reading column, a centred title block, wide charts */
+:root{--col:46rem}
+h1,.subtitle,.meta,.kicker{margin-left:auto;margin-right:auto;text-align:center}
+.pathnote{text-align:center;margin-left:auto;margin-right:auto}
+ul.pathbar{justify-content:center}
+header p.opening,header p.source:not(.kicker),main > section > p,main > section > h2,main > section > h3,figcaption,.hint,.map-details{max-width:var(--col);margin-left:auto;margin-right:auto}
+nav.jump{justify-content:safe center}
+.facts-title,.facts-block .source,.chart-links,main > section > p.source{text-align:center;max-width:var(--col);margin-left:auto;margin-right:auto}
+details.data-table{max-width:var(--col);margin-left:auto;margin-right:auto;overflow-x:auto}
+.facts-title{margin-bottom:.5rem}
+footer.credits p{max-width:52rem;margin-left:auto;margin-right:auto;text-align:center}
+main > section > h2,main > section > h3{text-align:center}
+@media(max-width:540px){main{padding-left:20px;padding-right:20px}h1{font-size:clamp(2.2rem,10.5vw,3rem)}}
 </style>
 </head>
 <body>
@@ -79,12 +92,11 @@ section[id], li[id], sup a[id]{scroll-margin-top:64px}
 <header>
 <h1>Mexico’s Uneven Path to a Circular Economy</h1>
 <p class="subtitle">For some people, having their waste collected is part of daily life. Others have to manage it themselves.</p>
-<p class="meta"><strong>Draft for tutor review</strong> · Data: INEGI, CNGMD 2025 (reference year 2024). Page rebuilt on 1 January 2027 from the scripts in the repository.</p>
-<p class="source">Oaxaca, 2024</p>
 <div class="pair">
 <article class="place"><p>Oaxaca de Juárez</p><p><strong>800 tonnes a day</strong></p><p>All reported collected waste was collected separately.</p></article>
-<article class="place"><p>San Juan Cotzocón</p><p><strong>No collection service</strong></p><p>Most populous of the 118 municipalities in Oaxaca that reported no service, using 2020 census populations.</p></article>
+<article class="place"><p>San Juan Cotzocón</p><p><strong>No collection service</strong></p><p>It had the largest population of the 118 Oaxaca municipalities that reported no collection service, based on the 2020 census.</p></article>
 </div>
+<p class="source kicker">Oaxaca, 2024 · INEGI municipal census, 2025 edition</p>
 <p class="opening">In 2024, Oaxaca de Juárez, the capital of Oaxaca in southern Mexico, reported collecting an average of 800 tonnes of waste a day,<sup><a href="#fn-1" id="ref-1" aria-label="Note 1">1</a></sup> all of it collected separately.<sup><a href="#fn-2" id="ref-2" aria-label="Note 2">2</a></sup> In the same state, San Juan Cotzocón reported no collection service. Using 2020 census populations,<sup><a href="#fn-3" id="ref-3" aria-label="Note 3">3</a></sup> it was the largest by population of the 118 Oaxaca municipalities<sup><a href="#fn-4" id="ref-4" aria-label="Note 4">4</a></sup> that reported no service in 2024. How common was this across Mexico, and where was waste collected separately?</p>
 <p class="opening">In January 2026, Mexico published its General Circular Economy Law,<sup><a href="#fn-5" id="ref-5" aria-label="Note 5">5</a></sup> which seeks to keep products and materials in use for longer and to reduce waste. The 2024 figures describe collection before the law and provide a baseline for later comparison.</p>
 <p class="source"><a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lgec.htm">Mexico’s General Circular Economy Law</a></p>
